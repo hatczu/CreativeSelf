@@ -93,7 +93,7 @@ const rowClass =
 
       <button
         type="button"
-        class="w-full py-3 bg-[#1A1A28] hover:bg-[#33C4F0] hover:text-[#1A1A28] text-white text-xs font-extrabold transition cursor-pointer shadow-xs"
+        class="w-full py-3 bg-[#1aa8d6] hover:bg-[#1592bb] text-white text-xs font-extrabold transition cursor-pointer shadow-xs"
         style="border-radius: 20px 20px 48px 20px; font-family: Century Gothic, sans-serif"
         @click="activeView = 'menu'"
       >
@@ -164,7 +164,7 @@ const rowClass =
 
         <button
           type="button"
-          class="px-3.5 py-1.5 bg-[#33C4F0] hover:bg-[#1AB0DC] text-[#1A1A28] font-extrabold text-xs transition flex items-center gap-1.5 cursor-pointer shrink-0 shadow-md z-10"
+          class="px-3.5 py-1.5 bg-[#1aa8d6] hover:bg-[#1592bb] text-white font-extrabold text-xs transition flex items-center gap-1.5 cursor-pointer shrink-0 shadow-md z-10"
           style="border-radius: 14px 14px 28px 14px"
           @click="app.regStep = 4"
         >

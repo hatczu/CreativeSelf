@@ -68,14 +68,8 @@ const toggleExpand = (id: string) => {
 };
 const bookingKey = (bk: ProviderBooking) => bk.id || bk.session;
 
-const gridDayClass = (dayNum: number) => [
-  'h-10 flex flex-col items-center justify-center text-[13px] font-bold transition relative cursor-pointer border-0',
-  selectedDateNum.value === dayNum
-    ? 'bg-[#1AB0DC] text-white shadow-xs'
-    : hasBookingOnDate(dayNum)
-      ? 'bg-[#ECFEFF] text-[#007595] hover:bg-[#E0F2FE]'
-      : 'bg-transparent text-[#1A1A28] hover:bg-slate-100',
-];
+const gridDayClass = (dayNum: number) =>
+  calendarDayClass({ selected: selectedDateNum.value === dayNum, marked: hasBookingOnDate(dayNum), clickable: true });
 const stripTextClass = (date: number, hasBooking: boolean, base: string, idle: string) => [
   base,
   selectedDateNum.value === date ? 'text-white' : hasBooking ? 'text-[#1AB0DC]' : idle,
@@ -153,22 +147,18 @@ const stripTextClass = (date: number, hasBooking: boolean, base: string, idle: s
       <!-- INLINE FULL MONTH CALENDAR VIEW -->
       <div v-if="isFullCalendarOpen" class="bg-white/90 p-3.5 border border-slate-100/80 space-y-2.5 rounded-2xl animate-in fade-in duration-200 shadow-2xs">
         <div class="grid grid-cols-7 gap-1 text-center">
-          <span v-for="d in ['MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT', 'SUN']" :key="d" class="text-[9px] font-semibold text-[#64748B]" style="font-family: Poppins, sans-serif">
-            {{ d }}
-          </span>
+          <span v-for="(w, i) in CALENDAR_WEEKDAYS" :key="i" :class="CALENDAR_WEEKDAY_CLASS">{{ w }}</span>
         </div>
 
-        <div class="grid grid-cols-7 gap-1.5">
+        <div class="grid grid-cols-7 gap-y-1.5">
           <button
             v-for="dayNum in 31"
             :key="dayNum"
             type="button"
             :class="gridDayClass(dayNum)"
-            style="border-radius: 14px 14px 28px 14px; font-family: Century Gothic, sans-serif"
             @click="toggleDate(dayNum)"
           >
-            <span>{{ dayNum }}</span>
-            <span v-if="hasBookingOnDate(dayNum)" :class="['w-1.5 h-1.5 rounded-full mt-0.5', selectedDateNum === dayNum ? 'bg-white' : 'bg-[#EF4444]']" />
+            {{ dayNum }}
           </button>
         </div>
 
@@ -371,7 +361,7 @@ const stripTextClass = (date: number, hasBooking: boolean, base: string, idle: s
 
           <button
             type="button"
-            class="px-3.5 py-2 bg-[#1A1A28] hover:bg-[#33C4F0] hover:text-[#1A1A28] text-white text-[11px] font-semibold transition flex items-center justify-center gap-1 cursor-pointer shadow-2xs"
+            class="px-3.5 py-2 bg-[#1aa8d6] hover:bg-[#1592bb] text-white text-[11px] font-semibold transition flex items-center justify-center gap-1 cursor-pointer shadow-2xs"
             style="border-radius: 14px 14px 28px 14px"
             title="Scan Pass"
             @click="app.showQRScanner = true"

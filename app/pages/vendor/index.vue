@@ -4,7 +4,7 @@ import { PhCheck, PhCaretRight, PhPlus, PhSparkle, PhX, PhImages } from '@phosph
 
 const samplePhotos = [
   'https://images.unsplash.com/photo-1510832842230-87253f48d74f?auto=format&fit=crop&w=800&q=80',
-  'https://images.unsplash.com/photo-1579783902614-a3fb3927b675?auto=format&fit=crop&w=800&q=80',
+  'https://images.unsplash.com/photo-1499892477393-f675706cbe6e?auto=format&fit=crop&w=800&q=80',
   'https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=800&q=80',
   'https://images.unsplash.com/photo-1545205597-3d9d02c29597?auto=format&fit=crop&w=800&q=80',
 ];
@@ -63,7 +63,7 @@ const openComposer = () => {
     <VendorRail active="overview" />
 
     <div
-      class="mx-auto grid max-w-[1320px] gap-6 px-5 pt-6 pb-28 sm:px-8 sm:pt-8 lg:gap-8 lg:py-10 lg:pb-14 lg:pl-[104px] lg:pr-10 lg:grid-cols-[200px_minmax(0,1fr)] xl:grid-cols-[200px_minmax(0,1fr)_260px] 2xl:max-w-[1550px] 2xl:gap-7 2xl:py-12 2xl:grid-cols-[220px_minmax(0,1fr)_280px]"
+      class="mx-auto grid max-w-[1320px] gap-6 px-5 pt-6 pb-28 sm:px-8 sm:pt-8 lg:gap-8 lg:py-10 lg:pb-14 lg:pl-[104px] lg:pr-10 lg:grid-cols-[200px_minmax(0,1fr)] xl:grid-cols-[200px_minmax(0,1fr)_260px] 2xl:max-w-[1600px] 2xl:gap-7 2xl:py-12 2xl:grid-cols-[280px_minmax(0,1fr)_280px]"
     >
       <aside class="hidden lg:block">
         <VendorProfileCard>
@@ -87,25 +87,25 @@ const openComposer = () => {
                 Your service profile is live and reaching teams looking for a creative reset.
               </p>
             </div>
-            <button type="button" class="inline-flex items-center gap-2 rounded-brand-sm bg-[#1a1a28] px-4 py-3 text-xs font-extrabold text-white" @click="openComposer">
+            <button type="button" class="inline-flex items-center gap-2 rounded-brand-sm bg-[#1aa8d6] hover:bg-[#1592bb] transition px-4 py-3 text-xs font-extrabold text-white" @click="openComposer">
               <PhPlus :size="16" />New service
             </button>
           </div>
         </header>
 
-        <section class="mt-6 overflow-hidden bg-[#1a1a28] p-5 text-white shadow-[0_16px_42px_rgba(28,118,155,.14)]" style="border-radius: 20px 20px 64px 20px">
+        <section class="mt-6 overflow-hidden border border-white/70 p-5 text-[#1a1a28] shadow-[0_16px_42px_rgba(0,124,190,.10)]" style="border-radius: 20px 20px 64px 20px; background: linear-gradient(120deg, #dff0fa 0%, #e9f6f1 55%, #fff9d9 100%)">
           <div class="flex flex-wrap items-start justify-between gap-4">
             <div>
-              <p class="text-xs font-bold uppercase tracking-[.16em] text-white/45">Marketplace pulse</p>
+              <p class="text-xs font-bold uppercase tracking-[.16em] text-[#147c9e]">Marketplace pulse</p>
               <p class="mt-1 text-lg font-extrabold">You are getting noticed.</p>
             </div>
-            <p class="text-xs leading-5 text-white/50">Compared with the last 30 days</p>
+            <p class="text-xs leading-5 text-[#717182]">Compared with the last 30 days</p>
           </div>
           <div class="mt-5 grid gap-3 sm:grid-cols-3">
-            <div v-for="stat in marketplacePulse" :key="stat.label" class="rounded-[20px_20px_64px_20px] border border-white/10 bg-white/[.07] p-4">
-              <p class="text-2xl font-extrabold text-[#33c4f0]">{{ stat.value }}</p>
+            <div v-for="(stat, i) in marketplacePulse" :key="stat.label" class="rounded-[20px_20px_64px_20px] border border-white bg-white/80 shadow-[0_6px_18px_rgba(28,118,155,.06)] p-4">
+              <p class="text-2xl font-extrabold" :style="{ color: ['#1aa8d6', '#d6336c', '#7c4dff'][i % 3] }">{{ stat.value }}</p>
               <p class="mt-1 text-xs font-bold">{{ stat.label }}</p>
-              <p class="mt-1 text-[11px] text-white/50">{{ stat.detail }}</p>
+              <p class="mt-1 text-[11px] text-[#717182]">{{ stat.detail }}</p>
             </div>
           </div>
         </section>
@@ -191,7 +191,7 @@ const openComposer = () => {
                 >
                   <PhImages :size="12" />{{ listing.images.length }} photos
                 </span>
-                <span class="absolute bottom-3 left-4 grid h-9 w-9 place-items-center rounded-xl bg-white/90 text-xl shadow-md backdrop-blur">
+                <span class="absolute bottom-3 left-4 grid h-9 w-9 place-items-center rounded-brand-sm bg-white/90 text-xl shadow-md backdrop-blur">
                   {{ listing.emoji }}
                 </span>
               </div>
@@ -216,7 +216,7 @@ const openComposer = () => {
             <p class="text-xs font-bold uppercase tracking-[.14em] text-[#717182]">Action queue</p>
             <p class="mt-3 text-3xl font-extrabold">3</p>
             <p class="mt-1 text-sm leading-6 text-[#717182]">Booking requests need a response before they can be confirmed.</p>
-            <button type="button" class="mt-5 rounded-brand-sm bg-[#1a1a28] px-4 py-2 text-xs font-extrabold text-white">Review requests</button>
+            <button type="button" class="mt-5 rounded-brand-sm bg-[#1aa8d6] hover:bg-[#1592bb] transition px-4 py-2 text-xs font-extrabold text-white">Review requests</button>
           </div>
           <div class="border border-[#33c4f0]/18 bg-[#e8f9ff] p-5 text-[#1a1a28]" style="border-radius: 20px 20px 64px 20px">
             <p class="text-xs font-bold uppercase tracking-[.14em] text-[#147c9e]">Acumen suggestion</p>
@@ -231,7 +231,7 @@ const openComposer = () => {
     </div>
 
     <div v-if="showComposer" class="fixed inset-0 z-50 grid place-items-center bg-[#1a1a28]/45 p-5" role="dialog" aria-modal="true" aria-label="Create a service">
-      <div class="relative w-full max-w-xl bg-white p-7 shadow-2xl sm:p-8" style="border-radius: 20px 20px 64px 20px">
+      <div class="relative w-full max-w-2xl bg-white p-7 shadow-2xl sm:p-8" style="border-radius: 20px 20px 64px 20px">
         <button
           type="button"
           class="absolute right-5 top-5 grid h-9 w-9 place-items-center rounded-brand-sm bg-[#f2fbfe]"
@@ -244,7 +244,7 @@ const openComposer = () => {
           <div class="mx-auto grid h-16 w-16 place-items-center rounded-full bg-[#10b981]/15"><PhCheck class="text-[#10b981]" /></div>
           <h2 class="mt-6 text-3xl font-extrabold">Service saved.</h2>
           <p class="mx-auto mt-3 text-sm leading-6 text-[#717182]">It is ready for your final review before it goes live in the marketplace.</p>
-          <button type="button" class="mt-7 rounded-brand bg-[#1a1a28] px-5 py-3 text-sm font-extrabold text-white" @click="showComposer = false">
+          <button type="button" class="mt-7 rounded-brand bg-[#1aa8d6] hover:bg-[#1592bb] transition px-5 py-3 text-sm font-extrabold text-white" @click="showComposer = false">
             Back to workspace
           </button>
         </div>
@@ -264,7 +264,7 @@ const openComposer = () => {
             class="mt-2 min-h-24 w-full rounded-[16px_16px_40px_16px] border border-[#33c4f0]/25 bg-[#f9fdff] p-4 text-sm"
             placeholder="What will this experience make possible for a team?"
           />
-          <button type="button" class="mt-7 inline-flex items-center gap-2 rounded-brand bg-[#1a1a28] px-6 py-3 text-sm font-extrabold text-white" @click="submitted = true">
+          <button type="button" class="mt-7 inline-flex items-center gap-2 rounded-brand bg-[#1aa8d6] hover:bg-[#1592bb] transition px-6 py-3 text-sm font-extrabold text-white" @click="submitted = true">
             <PhSparkle :size="16" />Save service
           </button>
         </template>
@@ -272,7 +272,7 @@ const openComposer = () => {
     </div>
 
     <div v-if="selectedBooking" class="fixed inset-0 z-50 grid place-items-center bg-[#1a1a28]/45 p-5" role="dialog" aria-modal="true" aria-label="Review booking">
-      <div class="relative w-full max-w-md bg-white p-7 shadow-2xl" style="border-radius: 20px 20px 64px 20px">
+      <div class="relative w-full max-w-xl bg-white p-7 shadow-2xl" style="border-radius: 20px 20px 64px 20px">
         <button
           type="button"
           class="absolute right-5 top-5 grid h-9 w-9 place-items-center rounded-brand-sm bg-[#f2fbfe]"
@@ -287,7 +287,7 @@ const openComposer = () => {
           HiNote Consulting would like to bring 18 people together for this session on Tuesday, Aug 13.
         </p>
         <div class="mt-7 flex gap-3">
-          <button type="button" class="rounded-brand bg-[#1a1a28] px-5 py-3 text-sm font-extrabold text-white" @click="selectedBooking = null">
+          <button type="button" class="rounded-brand bg-[#1aa8d6] hover:bg-[#1592bb] transition px-5 py-3 text-sm font-extrabold text-white" @click="selectedBooking = null">
             Confirm request
           </button>
           <button type="button" class="rounded-brand border border-[#33c4f0]/25 px-5 py-3 text-sm font-extrabold" @click="selectedBooking = null">

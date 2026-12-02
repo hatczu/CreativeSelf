@@ -33,7 +33,7 @@ const optionClass = (selected: boolean) => [
 ];
 const checkClass = (selected: boolean) => [
   'w-5 h-5 rounded-full border flex items-center justify-center',
-  selected ? 'bg-[#33C4F0] border-[#33C4F0] text-white' : 'border-slate-300',
+  selected ? 'bg-[#1aa8d6] border-[#33C4F0] text-white' : 'border-slate-300',
 ];
 
 const goBack = () => {
@@ -71,7 +71,7 @@ const planCheckClass = (plan: (typeof plans)[number]) => [
   app.selectedPlanId === plan.id
     ? plan.popular
       ? 'bg-white text-[#00B0D9] border-white'
-      : 'bg-[#33C4F0] text-white border-[#33C4F0]'
+      : 'bg-[#1aa8d6] text-white border-[#33C4F0]'
     : 'border-slate-300',
 ];
 </script>

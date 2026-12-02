@@ -44,7 +44,7 @@ const stateClass = (state: ContentItem['state']) => (state === 'Reported' ? 'bg-
   <section class="mt-7 space-y-6">
     <div
       v-if="removedToast"
-      class="flex items-center justify-between rounded-2xl border border-red-200 bg-red-50 p-4 text-xs font-bold text-red-800 shadow-sm transition-all"
+      class="flex items-center justify-between rounded-brand border border-red-200 bg-red-50 p-4 text-xs font-bold text-red-800 shadow-sm transition-all"
     >
       <span>{{ removedToast }}</span>
       <button type="button" class="text-red-600 hover:text-red-900" @click="removedToast = null">
@@ -99,7 +99,7 @@ const stateClass = (state: ContentItem['state']) => (state === 'Reported' ? 'bg-
           <!-- Image Thumbnail with Overlay -->
           <div class="flex gap-4 items-start flex-1 min-w-[280px]">
             <div
-              class="group relative h-24 w-32 shrink-0 cursor-pointer overflow-hidden rounded-2xl bg-[#eef1f3] shadow-inner transition transform hover:scale-[1.02]"
+              class="group relative h-24 w-32 shrink-0 cursor-pointer overflow-hidden rounded-brand bg-[#eef1f3] shadow-inner transition transform hover:scale-[1.02]"
               @click="openPreview(item)"
             >
               <ImageWithFallback :src="item.image" :alt="item.title" class="h-full w-full object-cover transition duration-300 group-hover:scale-110" />
@@ -111,7 +111,7 @@ const stateClass = (state: ContentItem['state']) => (state === 'Reported' ? 'bg-
               </div>
               <div
                 v-if="(item.additionalImages?.length || 0) > 0"
-                class="absolute bottom-1.5 right-1.5 rounded-md bg-[#1a1a28]/80 px-1.5 py-0.5 text-[9px] font-extrabold text-white backdrop-blur"
+                class="absolute bottom-1.5 right-1.5 rounded-brand-sm bg-[#1a1a28]/80 px-1.5 py-0.5 text-[9px] font-extrabold text-white backdrop-blur"
               >
                 +{{ item.additionalImages?.length }}
               </div>
@@ -144,7 +144,7 @@ const stateClass = (state: ContentItem['state']) => (state === 'Reported' ? 'bg-
 
             <button
               type="button"
-              class="flex items-center gap-1.5 rounded-brand-sm bg-[#e8f9ff] px-3.5 py-2 text-xs font-extrabold text-[#147c9e] transition hover:bg-[#33c4f0] hover:text-[#1a1a28]"
+              class="flex items-center gap-1.5 rounded-brand-sm bg-[#e8f9ff] px-3.5 py-2 text-xs font-extrabold text-[#147c9e] transition hover:bg-[#1aa8d6] hover:text-white"
               title="Preview content image"
               @click="openPreview(item)"
             >
@@ -168,11 +168,11 @@ const stateClass = (state: ContentItem['state']) => (state === 'Reported' ? 'bg-
 
     <!-- Full Image Preview Modal -->
     <div v-if="previewItem" class="fixed inset-0 z-50 flex items-center justify-center bg-[#1a1a28]/60 p-4 backdrop-blur-sm">
-      <div class="relative flex flex-col md:flex-row w-full max-w-4xl max-h-[90vh] overflow-hidden bg-white shadow-2xl" style="border-radius: 24px 24px 64px 24px">
+      <div class="relative flex flex-col md:flex-row w-full max-w-5xl max-h-[90vh] overflow-hidden bg-white shadow-2xl" style="border-radius: 24px 24px 64px 24px">
         <!-- Close Button -->
         <button
           type="button"
-          class="absolute right-4 top-4 z-20 grid h-9 w-9 place-items-center rounded-brand-sm bg-white/80 text-[#19242a] backdrop-blur transition hover:bg-[#1a1a28] hover:text-white"
+          class="absolute right-4 top-4 z-20 grid h-9 w-9 place-items-center rounded-brand-sm bg-white/80 text-[#19242a] backdrop-blur transition hover:bg-[#1aa8d6] hover:text-white"
           @click="previewItem = null"
         >
           <PhX :size="18" />
@@ -180,11 +180,11 @@ const stateClass = (state: ContentItem['state']) => (state === 'Reported' ? 'bg-
 
         <!-- Left: Main Image & Gallery Selector -->
         <div class="flex-1 bg-[#1a1a28] p-6 flex flex-col items-center justify-center relative min-h-[280px] md:min-h-[420px]">
-          <div class="relative w-full h-full flex items-center justify-center overflow-hidden rounded-2xl">
+          <div class="relative w-full h-full flex items-center justify-center overflow-hidden rounded-brand">
             <ImageWithFallback
               :src="previewImages[activeImageIdx] || previewItem.image"
               :alt="previewItem.title"
-              class="max-h-[380px] w-full object-contain rounded-xl"
+              class="max-h-[380px] w-full object-contain rounded-brand-sm"
             />
           </div>
 
@@ -195,7 +195,7 @@ const stateClass = (state: ContentItem['state']) => (state === 'Reported' ? 'bg-
               :key="idx"
               type="button"
               :class="[
-                'h-12 w-16 overflow-hidden rounded-lg border-2 transition',
+                'h-12 w-16 overflow-hidden rounded-brand-sm border-2 transition',
                 activeImageIdx === idx ? 'border-[#33c4f0] scale-105' : 'border-transparent opacity-60 hover:opacity-100',
               ]"
               @click="activeImageIdx = idx"
@@ -221,7 +221,7 @@ const stateClass = (state: ContentItem['state']) => (state === 'Reported' ? 'bg-
               <p class="mt-1 text-[11px] text-[#717182]">Posted {{ previewItem.date }}</p>
             </div>
 
-            <div class="rounded-2xl border border-[#dfe5e7] bg-[#f9fdff] p-4 text-xs text-[#536168] leading-relaxed">{{ previewItem.snippet }}</div>
+            <div class="rounded-brand border border-[#dfe5e7] bg-[#f9fdff] p-4 text-xs text-[#536168] leading-relaxed">{{ previewItem.snippet }}</div>
 
             <div class="flex items-center justify-between text-xs font-bold text-[#717182] px-1">
               <span class="flex items-center gap-1.5"> <PhHeart :size="16" class="text-[#ef4444]" /> {{ previewItem.likes || 0 }} likes </span>

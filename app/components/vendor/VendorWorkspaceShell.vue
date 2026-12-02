@@ -33,10 +33,7 @@ const calendarDays = Array.from({ length: 31 }, (_, index) => index + 1);
 const dayClass = (day: number) => {
   const confirmed = day === 8 || day === 16 || day === 21;
   const pending = day === 13;
-  return [
-    'grid h-7 place-items-center rounded-brand-sm text-xs font-bold',
-    confirmed ? 'bg-[#33c4f0] text-[#1a1a28]' : pending ? 'bg-[#f59e0b]/25 text-[#9a5d00]' : 'text-[#414153]',
-  ];
+  return calendarDayClass({ selected: confirmed, pending });
 };
 </script>
 
@@ -44,7 +41,7 @@ const dayClass = (day: number) => {
   <div class="min-h-screen bg-[#f7fcff] text-[#1a1a28]" style="font-family: 'Century Gothic', CenturyGothic, AppleGothic, sans-serif">
     <VendorRail :active="page" />
     <div
-      class="mx-auto grid max-w-[1320px] gap-6 px-5 pt-6 pb-28 sm:px-8 sm:pt-8 lg:gap-8 lg:py-10 lg:pb-14 lg:pl-[104px] lg:pr-10 lg:grid-cols-[200px_minmax(0,1fr)] xl:grid-cols-[200px_minmax(0,1fr)_260px] 2xl:max-w-[1550px] 2xl:gap-7 2xl:py-12 2xl:grid-cols-[220px_minmax(0,1fr)_280px]"
+      class="mx-auto grid max-w-[1320px] gap-6 px-5 pt-6 pb-28 sm:px-8 sm:pt-8 lg:gap-8 lg:py-10 lg:pb-14 lg:pl-[104px] lg:pr-10 lg:grid-cols-[200px_minmax(0,1fr)] xl:grid-cols-[200px_minmax(0,1fr)_260px] 2xl:max-w-[1600px] 2xl:gap-7 2xl:py-12 2xl:grid-cols-[280px_minmax(0,1fr)_280px]"
     >
       <aside class="hidden lg:block">
         <VendorProfileCard />
@@ -61,7 +58,7 @@ const dayClass = (day: number) => {
             <button
               v-if="page === 'services'"
               type="button"
-              class="inline-flex items-center gap-2 rounded-brand-sm bg-[#1a1a28] px-4 py-3 text-xs font-extrabold text-white"
+              class="inline-flex items-center gap-2 rounded-brand-sm bg-[#1aa8d6] hover:bg-[#1592bb] transition px-4 py-3 text-xs font-extrabold text-white"
               @click="emit('newService')"
             >
               <PhPlus :size="16" />New service
@@ -83,10 +80,11 @@ const dayClass = (day: number) => {
                 </div>
                 <PhCalendarBlank :size="18" class="text-[#33c4f0]" />
               </div>
-              <div class="mt-5 grid grid-cols-7 gap-1 text-center text-[10px] font-bold text-[#9aa1ae]">
-                <span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span>
+              <div class="mt-5 grid grid-cols-7 gap-1 text-center">
+                <span v-for="(w, i) in CALENDAR_WEEKDAYS" :key="i" :class="CALENDAR_WEEKDAY_CLASS">{{ w }}</span>
               </div>
-              <div class="mt-2 grid grid-cols-7 gap-1">
+              <div class="mt-2 grid grid-cols-7 gap-y-1.5">
+                <span v-for="n in CALENDAR_OFFSET" :key="`pad-${n}`" />
                 <div v-for="day in calendarDays" :key="day" :class="dayClass(day)">{{ day }}</div>
               </div>
               <div class="mt-5 space-y-2 border-t border-[#33c4f0]/15 pt-4 text-xs font-bold text-[#717182]">

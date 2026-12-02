@@ -15,7 +15,7 @@ const seatsCount = ref(1);
 const isBookedSuccess = ref(false);
 
 const activity = computed(() => app.selectedActivity);
-const isSubscribedToBrand = computed(() => sub.selectedBrand?.id === activity.value?.vendorId);
+const isSubscribedToBrand = computed(() => !!activity.value && sub.isBrandSelected(activity.value.vendorId));
 const isSaved = computed(() => !!activity.value && app.savedActivityIds.includes(activity.value.id));
 
 const timeSlots = ['09:30 AM - 11:00 AM', '02:00 PM - 03:30 PM', '05:00 PM - 06:30 PM'];
@@ -23,11 +23,20 @@ const timeSlots = ['09:30 AM - 11:00 AM', '02:00 PM - 03:30 PM', '05:00 PM - 06:
 const handleSimpleBooking = () => {
   const act = activity.value;
   if (!act) return;
+  // Services can only come from brands in the plan: ask to add the brand first (confirm pop-up).
   if (!isSubscribedToBrand.value) {
     const vendor = mockVendors.find((v) => v.id === act.vendorId);
     if (vendor) {
-      sub.selectBrand({ id: vendor.id, name: vendor.name, rating: vendor.rating, specialty: vendor.specialty, color: vendor.color, avatar: vendor.avatar });
+      sub.requestAddBrand({
+        id: vendor.id,
+        name: vendor.name,
+        rating: vendor.rating,
+        specialty: vendor.specialty,
+        color: vendor.color,
+        avatar: vendor.avatar,
+      });
     }
+    return;
   }
   app.handleConfirmBooking(act);
   isBookedSuccess.value = true;
@@ -168,7 +177,7 @@ const clearCustomDate = () => {
               </p>
               <button
                 type="button"
-                class="px-4 py-2 bg-[#33C4F0] hover:bg-[#1AB0DC] text-[#1A1A28] text-xs font-extrabold rounded-brand-sm transition cursor-pointer"
+                class="px-4 py-2 bg-[#1aa8d6] hover:bg-[#1592bb] text-white text-xs font-extrabold rounded-brand-sm transition cursor-pointer"
                 @click="isBookedSuccess = false"
               >
                 Book Another Slot
@@ -263,7 +272,7 @@ const clearCustomDate = () => {
               <!-- Primary CTA -->
               <button
                 type="button"
-                class="w-full py-3.5 bg-[#33C4F0] hover:bg-[#1AB0DC] text-[#1A1A28] text-xs font-black rounded-brand-sm shadow-lg transition active:scale-[0.98] flex items-center justify-center gap-2 cursor-pointer mt-2"
+                class="w-full py-3.5 bg-[#1aa8d6] hover:bg-[#1592bb] text-white text-xs font-black rounded-brand-sm shadow-lg transition active:scale-[0.98] flex items-center justify-center gap-2 cursor-pointer mt-2"
                 @click="handleSimpleBooking"
               >
                 <PhSparkle :size="16" weight="fill" class="text-[#1A1A28]" />
@@ -301,15 +310,15 @@ const clearCustomDate = () => {
               <span>August 2026</span>
               <span class="text-[10px] font-bold text-[#33C4F0]">Select Day</span>
             </div>
-            <div class="grid grid-cols-7 gap-1">
+            <div class="grid grid-cols-7 gap-1 text-center">
+              <span v-for="(w, i) in CALENDAR_WEEKDAYS" :key="i" :class="CALENDAR_WEEKDAY_CLASS">{{ w }}</span>
+            </div>
+            <div class="grid grid-cols-7 gap-y-1.5">
               <button
                 v-for="d in 31"
                 :key="d"
                 type="button"
-                :class="[
-                  'h-7 rounded-lg text-xs font-bold transition',
-                  selectedCustomDay === d ? 'bg-[#33C4F0] text-white shadow-xs' : 'bg-white text-slate-700 hover:bg-slate-100 border border-slate-100',
-                ]"
+                :class="calendarDayClass({ selected: selectedCustomDay === d, clickable: true })"
                 @click="selectedCustomDay = d"
               >
                 {{ d }}
@@ -338,7 +347,7 @@ const clearCustomDate = () => {
 
           <button
             type="button"
-            class="w-full py-3 bg-[#33C4F0] hover:bg-[#1AB0DC] text-[#1A1A28] font-extrabold text-xs rounded-brand-sm shadow-md transition flex items-center justify-center gap-1.5 cursor-pointer mt-2"
+            class="w-full py-3 bg-[#1aa8d6] hover:bg-[#1592bb] text-white font-extrabold text-xs rounded-brand-sm shadow-md transition flex items-center justify-center gap-1.5 cursor-pointer mt-2"
             @click="handleSelectCustomDate"
           >
             <PhCheck :size="16" weight="bold" /> Confirm Custom Date

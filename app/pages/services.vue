@@ -105,13 +105,13 @@ const categorySections = computed(() => {
           :animate="{ opacity: 1, y: 0 }"
           :exit="{ opacity: 0, y: -20 }"
           :transition="{ duration: 0.4 }"
-          class="bg-white rounded-3xl p-6 sm:p-10 border border-slate-200 shadow-xl space-y-8"
+          class="bg-white rounded-brand-lg p-6 sm:p-10 border border-slate-200 shadow-xl space-y-8"
         >
           <!-- Category Header Banner -->
           <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-6 border-b border-slate-100">
             <div class="flex items-center gap-4">
               <div
-                class="w-14 h-14 rounded-2xl flex items-center justify-center text-3xl shadow-md"
+                class="w-14 h-14 rounded-brand flex items-center justify-center text-3xl shadow-md"
                 :style="{ background: `${category.color}15`, border: `2px solid ${category.color}30` }"
               >
                 {{ category.symbol }}
@@ -151,9 +151,9 @@ const categorySections = computed(() => {
               <div
                 v-for="vendor in vendors"
                 :key="vendor.id"
-                class="p-4 rounded-2xl bg-slate-50 border border-slate-200 flex items-start gap-4 hover:border-cyan-400 transition"
+                class="p-4 rounded-brand bg-slate-50 border border-slate-200 flex items-start gap-4 hover:border-cyan-400 transition"
               >
-                <img :src="vendor.image" :alt="vendor.name" class="w-16 h-16 rounded-xl object-cover shrink-0 border border-slate-200" />
+                <img :src="vendor.image" :alt="vendor.name" class="w-16 h-16 rounded-brand-sm object-cover shrink-0 border border-slate-200" />
                 <div class="flex-1 space-y-1">
                   <div class="flex items-center justify-between">
                     <h4 class="font-bold text-slate-900 text-sm">{{ vendor.name }}</h4>
@@ -184,7 +184,7 @@ const categorySections = computed(() => {
               <div
                 v-for="activity in activities"
                 :key="activity.id"
-                class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col hover:shadow-md transition duration-200 group"
+                class="bg-white rounded-brand border border-slate-200 shadow-sm overflow-hidden flex flex-col hover:shadow-md transition duration-200 group"
               >
                 <div class="relative h-44 overflow-hidden">
                   <img
@@ -232,7 +232,7 @@ const categorySections = computed(() => {
                 </div>
               </div>
             </div>
-            <div v-else class="p-6 rounded-2xl bg-slate-50 text-center text-slate-500 text-sm font-medium">
+            <div v-else class="p-6 rounded-brand bg-slate-50 text-center text-slate-500 text-sm font-medium">
               No activities match your search query for this theme.
             </div>
           </div>
@@ -243,7 +243,7 @@ const categorySections = computed(() => {
     <!-- AI Recommendation Banner -->
     <section class="max-w-6xl mx-auto px-6 mt-16">
       <div
-        class="p-8 rounded-3xl bg-gradient-to-r from-slate-900 via-purple-950 to-cyan-950 text-white shadow-2xl border border-purple-800/40 flex flex-col md:flex-row items-center justify-between gap-6"
+        class="p-8 rounded-brand-lg bg-gradient-to-r from-slate-900 via-purple-950 to-cyan-950 text-white shadow-2xl border border-purple-800/40 flex flex-col md:flex-row items-center justify-between gap-6"
       >
         <div class="space-y-2">
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-brand-sm bg-cyan-500/20 text-cyan-300 text-xs font-bold uppercase">

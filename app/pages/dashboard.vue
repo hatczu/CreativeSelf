@@ -64,32 +64,32 @@ const toggleComposer = () => {
     >
       <aside class="hidden lg:block">
         <div
-          class="sticky top-8 overflow-hidden bg-[#15343d] p-5 text-white shadow-[0_12px_36px_rgba(28,118,155,.12)]"
-          style="border-radius: 20px 20px 64px 20px"
+          class="sticky top-8 overflow-hidden [text-shadow:0_1px_2px_rgba(0,70,110,.28)] p-5 text-white shadow-[0_16px_40px_rgba(26,150,212,.20)]"
+          style="border-radius: 20px 20px 64px 20px; background: radial-gradient(270px circle at calc(100% + 30px) calc(100% + 30px), rgba(255,247,174,1) 0%, rgba(255,247,174,.6) 35%, rgba(255,247,174,.2) 65%, rgba(255,247,174,0) 100%), linear-gradient(150deg, #1a96d4 0%, #2fa3c8 50%, #3aa8b0 100%)"
         >
           <template v-if="!hrMode">
-            <p class="text-xs font-bold uppercase tracking-[.14em] text-white/45">Your creative compass</p>
-            <div class="mt-5 grid h-16 w-16 place-items-center rounded-[22px_22px_32px_22px] bg-[#33c4f0] text-3xl">🧭</div>
+            <p class="text-xs font-bold uppercase tracking-[.14em] text-white/95">Your creative compass</p>
+            <div class="mt-5 grid h-16 w-16 place-items-center rounded-[22px_22px_32px_22px] bg-white text-3xl shadow-md">🧭</div>
             <p class="mt-5 text-2xl font-extrabold">The Explorer</p>
-            <p class="mt-3 text-sm leading-6 text-white/65">
+            <p class="mt-3 text-sm leading-6 text-white">
               New places, perspectives, and possibilities keep your creativity moving.
             </p>
             <button
               type="button"
-              class="mt-6 inline-flex items-center gap-1 text-xs font-extrabold text-[#33c4f0]"
+              class="mt-6 inline-flex items-center gap-1 text-xs font-extrabold text-[#fff7ae] underline decoration-[#fff7ae]/40 underline-offset-4 hover:decoration-[#fff7ae]"
               @click="personalityOpen = true"
             >
               View your profile <PhCaretRight :size="14" />
             </button>
-            <div class="mt-7 border-t border-white/10 pt-5">
-              <p class="text-xs font-bold text-white/45">THIS MONTH</p>
+            <div class="mt-7 border-t border-white/20 pt-5">
+              <p class="text-xs font-bold text-white/95">THIS MONTH</p>
               <p class="mt-2 text-sm font-bold">2 sessions still to explore</p>
             </div>
           </template>
           <template v-else>
-            <p class="text-xs font-bold uppercase tracking-[.14em] text-white/45">Team wellbeing</p>
+            <p class="text-xs font-bold uppercase tracking-[.14em] text-white/95">Team wellbeing</p>
             <p class="mt-5 text-2xl font-extrabold">The good kind of momentum.</p>
-            <p class="mt-3 text-sm leading-6 text-white/65">
+            <p class="mt-3 pr-10 text-sm leading-6 text-white">
               Discover sessions that make room for energy, connection, and fresh ideas.
             </p>
           </template>
@@ -113,7 +113,7 @@ const toggleComposer = () => {
             <button
               v-if="hrMode"
               type="button"
-              class="shrink-0 rounded-brand bg-[#1a1a28] p-3 text-white"
+              class="shrink-0 rounded-brand bg-[#1aa8d6] hover:bg-[#1592bb] transition p-3 text-white"
               aria-label="Publish a post"
               @click="toggleComposer"
             >
@@ -125,46 +125,46 @@ const toggleComposer = () => {
 
         <section
           v-if="!hrMode"
-          class="mb-6 overflow-hidden bg-[#1a1a28] p-5 text-white shadow-[0_16px_42px_rgba(28,118,155,.14)]"
-          style="border-radius: 20px 20px 64px 20px"
+          class="mb-6 overflow-hidden border border-white/70 p-5 text-[#1a1a28] shadow-[0_16px_42px_rgba(0,124,190,.10)]"
+          style="border-radius: 20px 20px 64px 20px; background: linear-gradient(120deg, #dff0fa 0%, #e9f6f1 55%, #fff9d9 100%)"
         >
           <div class="flex flex-wrap items-start justify-between gap-4">
             <div>
-              <p class="text-xs font-bold uppercase tracking-[.16em] text-white/45">Your creative plan</p>
+              <p class="text-xs font-bold uppercase tracking-[.16em] text-[#147c9e]">Your creative plan</p>
               <p class="mt-1 text-lg font-extrabold">
                 Advanced Creative
-                <span class="ml-2 rounded-brand-sm bg-[#33c4f0] px-2.5 py-1 text-[10px] text-[#1a1a28]">Active</span>
+                <span class="ml-2 rounded-brand-sm bg-[#1aa8d6] px-2.5 py-1 text-[10px] text-white">Active</span>
               </p>
             </div>
-            <p class="max-w-[13rem] text-right text-xs leading-5 text-white/50">Your plan renews on 31 Aug.</p>
+            <p class="max-w-[13rem] text-right text-xs leading-5 text-[#717182]">Your plan renews on 31 Aug.</p>
           </div>
           <div class="mt-5 grid gap-3 sm:grid-cols-3">
             <NuxtLink
               to="/bookings"
-              class="rounded-[20px_20px_48px_20px] border border-white/10 bg-white/[.07] p-4 no-underline transition hover:bg-white/[.12]"
+              class="rounded-[20px_20px_48px_20px] border border-white bg-white/80 shadow-[0_6px_18px_rgba(28,118,155,.06)] p-4 no-underline transition hover:bg-white"
             >
-              <p class="text-2xl font-extrabold text-[#33c4f0]">2</p>
-              <p class="mt-1 text-xs font-bold text-white">Upcoming bookings</p>
-              <p class="mt-1 text-[11px] text-white/50">Next: Watercolour · Aug 8</p>
+              <p class="text-2xl font-extrabold text-[#1aa8d6]">2</p>
+              <p class="mt-1 text-xs font-bold text-[#1a1a28]">Upcoming bookings</p>
+              <p class="mt-1 text-[11px] text-[#717182]">Next: Watercolour · Aug 8</p>
             </NuxtLink>
             <NuxtLink
               to="/discover/services"
-              class="rounded-[20px_20px_48px_20px] border border-white/10 bg-white/[.07] p-4 no-underline transition hover:bg-white/[.12]"
+              class="rounded-[20px_20px_48px_20px] border border-white bg-white/80 shadow-[0_6px_18px_rgba(28,118,155,.06)] p-4 no-underline transition hover:bg-white"
             >
-              <p class="text-2xl font-extrabold text-[#33c4f0]">2</p>
-              <p class="mt-1 text-xs font-bold text-white">Services remaining</p>
-              <p class="mt-1 text-[11px] text-white/50">Use them before month end</p>
+              <p class="text-2xl font-extrabold text-[#d6336c]">2</p>
+              <p class="mt-1 text-xs font-bold text-[#1a1a28]">Services remaining</p>
+              <p class="mt-1 text-[11px] text-[#717182]">Use them before month end</p>
             </NuxtLink>
             <NuxtLink
               to="/discover/providers"
-              class="rounded-[20px_20px_48px_20px] border border-white/10 bg-white/[.07] p-4 no-underline transition hover:bg-white/[.12]"
+              class="rounded-[20px_20px_48px_20px] border border-white bg-white/80 shadow-[0_6px_18px_rgba(28,118,155,.06)] p-4 no-underline transition hover:bg-white"
             >
               <div class="flex -space-x-2">
-                <span class="grid h-7 w-7 place-items-center rounded-full border-2 border-[#1a1a28] bg-[#ef4444]/70 text-xs">🎨</span>
-                <span class="grid h-7 w-7 place-items-center rounded-full border-2 border-[#1a1a28] bg-[#10b981]/70 text-xs">🧘</span>
+                <span class="grid h-7 w-7 place-items-center rounded-full border-2 border-white bg-[#ef4444]/70 text-xs">🎨</span>
+                <span class="grid h-7 w-7 place-items-center rounded-full border-2 border-white bg-[#10b981]/70 text-xs">🧘</span>
               </div>
-              <p class="mt-2 text-xs font-bold text-white">2 subscribed providers</p>
-              <p class="mt-1 text-[11px] text-white/50">Heart of Art + Athletic Fanatics</p>
+              <p class="mt-2 text-xs font-bold text-[#1a1a28]">2 subscribed providers</p>
+              <p class="mt-1 text-[11px] text-[#717182]">Heart of Art + Athletic Fanatics</p>
             </NuxtLink>
           </div>
         </section>
@@ -200,7 +200,7 @@ const toggleComposer = () => {
               <button
                 type="button"
                 :disabled="!providerTitle.trim()"
-                class="rounded-brand-sm bg-[#33c4f0] px-4 py-2 text-xs font-extrabold text-[#1a1a28] disabled:cursor-not-allowed disabled:opacity-40"
+                class="rounded-brand-sm bg-[#1aa8d6] px-4 py-2 text-xs font-extrabold text-white disabled:cursor-not-allowed disabled:opacity-40"
                 @click="published = true"
               >
                 Publish to feed
@@ -216,9 +216,9 @@ const toggleComposer = () => {
             type="button"
             class="shrink-0 rounded-brand-sm border px-4 py-2 text-xs font-bold transition"
             :style="{
-              background: filter === item ? '#1a1a28' : '#fff',
+              background: filter === item ? '#1aa8d6' : '#fff',
               color: filter === item ? '#fff' : '#717182',
-              borderColor: filter === item ? '#1a1a28' : 'rgba(51,196,240,.2)',
+              borderColor: filter === item ? '#1aa8d6' : 'rgba(51,196,240,.2)',
             }"
             @click="filter = item"
           >
@@ -274,21 +274,21 @@ const toggleComposer = () => {
               </div>
             </div>
 
-            <div class="px-6 pb-6 pt-5">
+            <div class="px-6 pb-8 pt-5">
               <p class="text-xs font-extrabold uppercase tracking-[.15em]" :style="{ color: post.color }">{{ post.date }}</p>
               <h2 class="mt-2 text-2xl font-extrabold leading-tight transition group-hover:text-[#147c9e]">{{ post.title }}</h2>
               <p class="mt-3 text-sm leading-6 text-[#717182] line-clamp-2">{{ post.copy }}</p>
-              <div class="mt-5 flex flex-wrap items-center justify-between gap-2">
-                <div class="flex flex-wrap items-center gap-2 text-xs font-bold text-[#717182]">
-                  <span class="rounded-brand-sm bg-[#f2fbfe] px-3 py-2">
-                    <PhCalendarBlank class="mr-1 inline" :size="14" />
-                    {{ post.duration }}
-                  </span>
-                  <span class="rounded-brand-sm bg-[#f2fbfe] px-3 py-2">{{ post.seats }}</span>
-                </div>
-                <span class="text-xs font-extrabold text-[#33c4f0] opacity-0 group-hover:opacity-100 transition">View post details →</span>
+              <div class="mt-5 flex flex-wrap items-center gap-2 text-xs font-bold text-[#717182]">
+                <span class="rounded-brand-sm bg-[#f2fbfe] px-3 py-2">
+                  <PhCalendarBlank class="mr-1 inline" :size="14" />
+                  {{ post.duration }}
+                </span>
+                <span class="rounded-brand-sm bg-[#f2fbfe] px-3 py-2">{{ post.seats }}</span>
               </div>
-              <div class="mt-6 flex flex-wrap items-center justify-between gap-4">
+              <div
+                class="mt-6 flex flex-wrap items-center justify-between gap-4"
+                :class="post.featured ? 'pr-10' : 'pr-5'"
+              >
                 <div class="flex items-center gap-4">
                   <button
                     type="button"
@@ -354,7 +354,7 @@ const toggleComposer = () => {
       aria-modal="true"
       aria-label="Your creative personality"
     >
-      <div class="relative w-full max-w-lg overflow-hidden bg-white p-7 shadow-2xl sm:p-9" style="border-radius: 20px 20px 64px 20px">
+      <div class="relative w-full max-w-2xl overflow-hidden bg-white p-7 shadow-2xl sm:p-9" style="border-radius: 20px 20px 64px 20px">
         <button
           type="button"
           class="absolute right-5 top-5 grid h-9 w-9 place-items-center rounded-brand-sm bg-[#f2fbfe] text-[#1a1a28]"
@@ -376,7 +376,7 @@ const toggleComposer = () => {
         </div>
         <NuxtLink
           to="/discover/services"
-          class="mt-7 inline-flex items-center gap-2 rounded-brand bg-[#1a1a28] px-5 py-3 text-sm font-extrabold text-white no-underline"
+          class="mt-7 inline-flex items-center gap-2 rounded-brand bg-[#1aa8d6] hover:bg-[#1592bb] transition px-5 py-3 text-sm font-extrabold text-white no-underline"
           @click="personalityOpen = false"
         >
           Explore your matches <PhCaretRight :size="16" />

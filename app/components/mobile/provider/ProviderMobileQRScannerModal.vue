@@ -76,7 +76,7 @@ const close = () => {
 
         <button
           type="button"
-          class="w-full py-3 bg-[#33C4F0] hover:bg-[#1AB0DC] text-[#1A1A28] text-xs font-extrabold transition cursor-pointer shadow-md"
+          class="w-full py-3 bg-[#1aa8d6] hover:bg-[#1592bb] text-white text-xs font-extrabold transition cursor-pointer shadow-md"
           style="border-radius: 14px 14px 28px 14px"
           @click="scannedResult = null"
         >
@@ -94,7 +94,7 @@ const close = () => {
 
         <button
           type="button"
-          class="mt-6 px-6 py-3 bg-[#33C4F0] text-[#1A1A28] text-xs font-extrabold transition flex items-center gap-2 hover:bg-white cursor-pointer shadow-lg"
+          class="mt-6 px-6 py-3 bg-[#1aa8d6] text-white text-xs font-extrabold transition flex items-center gap-2 hover:bg-white hover:text-[#147c9e] cursor-pointer shadow-lg"
           style="border-radius: 14px 14px 28px 14px"
           @click="handleSimulateScan"
         >

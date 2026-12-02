@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
-import { PhCheck, PhMagnifyingGlass, PhSparkle, PhStar, PhEye } from '@phosphor-icons/vue';
+import { PhCaretRight, PhCheck, PhMagnifyingGlass, PhSparkle, PhStar } from '@phosphor-icons/vue';
 import { mockVendors, mockActivities, themeCategories, type Vendor } from '~/data/subscriptionData';
 
 // Services and providers share the same brand-discovery view.
@@ -33,7 +33,8 @@ const activeThemeObj = computed(() => themeCategories.find((t) => t.id === selec
 const vendorActivities = (vendorId: string) => mockActivities.filter((a) => a.vendorId === vendorId);
 
 const handleSelect = (vendor: Vendor) => {
-  sub.selectBrand({
+  // Always confirms in a pop-up.
+  sub.requestAddBrand({
     id: vendor.id,
     name: vendor.name,
     rating: vendor.rating,
@@ -41,7 +42,6 @@ const handleSelect = (vendor: Vendor) => {
     color: vendor.color,
     avatar: vendor.avatar,
   });
-  navigateTo(`/discover/providers/${vendor.id}`);
 };
 </script>
 
@@ -55,7 +55,29 @@ const handleSelect = (vendor: Vendor) => {
     >
       <!-- Navigation Sidebar -->
       <aside class="hidden lg:block">
-        <SubscriptionEntitlementHeader variant="sidebar" :show-logo="true" />
+        <div class="sticky top-8 space-y-6">
+          <!-- Experience Themes filter -->
+          <div class="bg-white p-5 shadow-[0_12px_36px_rgba(28,118,155,.07)]" style="border-radius: 20px 20px 64px 20px">
+            <span class="text-sm font-extrabold text-[#1a1a28]">Experience Themes</span>
+            <div class="mt-3 space-y-2">
+              <button
+                v-for="theme in themeCategories"
+                :key="theme.id"
+                type="button"
+                :class="[
+                  'flex w-full items-center justify-between rounded-brand-sm px-3 py-2 text-left text-xs font-bold transition',
+                  selectedTheme === theme.id ? 'bg-[#1aa8d6] text-white' : 'text-[#717182] hover:bg-[#e8f9ff]',
+                ]"
+                @click="selectedTheme = theme.id"
+              >
+                <span class="flex items-center gap-2">
+                  <span>{{ theme.symbol }}</span>
+                  <span>{{ theme.name }}</span>
+                </span>
+              </button>
+            </div>
+          </div>
+        </div>
       </aside>
 
       <!-- Main Content Area -->
@@ -68,17 +90,8 @@ const handleSelect = (vendor: Vendor) => {
         <header class="overflow-hidden bg-white p-6 shadow-[0_16px_42px_rgba(28,118,155,.08)]" style="border-radius: 20px 20px 64px 20px">
           <div class="flex flex-wrap items-start justify-between gap-4">
             <div>
-              <div
-                class="inline-flex items-center gap-1.5 rounded-brand-sm bg-purple-50 border border-purple-200/60 px-3 py-1 text-xs font-extrabold text-purple-700 mb-2"
-              >
-                <PhSparkle :size="13" class="text-purple-600 animate-pulse" />
-                Acumen AI Recommendation Engine Active
-              </div>
-              <h1 class="mt-1 text-3xl font-extrabold leading-tight">Choose a Service Brand for your {{ sub.planName }} plan</h1>
-              <p class="mt-2.5 max-w-2xl text-sm leading-6 text-[#717182]">
-                Acumen AI has analyzed your creative personality and team goals to recommend top-rated service brands and
-                photo activities.
-              </p>
+              <h1 class="text-3xl font-extrabold leading-tight">Choose your brands</h1>
+              <p class="mt-1.5 text-sm text-[#717182]">Picked for your team by Acumen AI.</p>
             </div>
 
             <div class="rounded-brand-sm bg-[#e8f9ff] px-4 py-2 text-xs font-bold text-[#147c9e]">1 Brand Entitlement</div>
@@ -103,38 +116,22 @@ const handleSelect = (vendor: Vendor) => {
 
             <button
               type="button"
+              :aria-pressed="showAiOnly"
+              title="Only show brands Acumen AI rates as a 95%+ match"
               :class="[
-                'flex items-center gap-2 rounded-brand-sm px-4 py-3 text-xs font-extrabold transition shadow-sm',
-                showAiOnly ? 'bg-purple-600 text-white' : 'bg-white border border-purple-200 text-purple-700 hover:bg-purple-50',
+                'inline-flex h-[46px] items-center gap-2 rounded-brand px-4 text-xs font-extrabold transition',
+                showAiOnly
+                  ? 'bg-[#7c4dff] text-white shadow-[0_8px_20px_rgba(124,77,255,.28)] hover:bg-[#6a3cf0]'
+                  : 'bg-[#f4f0ff] text-[#6a3cf0] hover:bg-[#ebe4ff]',
               ]"
               @click="showAiOnly = !showAiOnly"
             >
-              <PhSparkle :size="14" />
-              {{ showAiOnly ? 'Showing Top AI Matches (95%+)' : 'Filter 95%+ Acumen AI Matches' }}
+              <PhCheck v-if="showAiOnly" :size="14" weight="bold" />
+              <PhSparkle v-else :size="14" weight="fill" />
+              Top matches 95%+
             </button>
           </div>
 
-          <!-- Theme Category Filter Pills -->
-          <div class="mt-4 border-t border-gray-100 pt-4">
-            <p class="text-xs font-extrabold uppercase tracking-[.14em] text-[#717182]">Experience Themes</p>
-            <div class="mt-2.5 flex flex-wrap gap-2">
-              <button
-                v-for="theme in themeCategories"
-                :key="theme.id"
-                type="button"
-                :class="[
-                  'flex items-center gap-2 rounded-brand-sm px-4 py-1.5 text-xs font-extrabold transition',
-                  selectedTheme === theme.id
-                    ? 'bg-[#33c4f0] text-[#1a1a28] shadow-sm'
-                    : 'bg-white border border-gray-200 text-[#717182] hover:bg-gray-50',
-                ]"
-                @click="selectedTheme = theme.id"
-              >
-                <span>{{ theme.symbol }}</span>
-                <span>{{ theme.name }}</span>
-              </button>
-            </div>
-          </div>
         </header>
 
         <!-- Category Subheader -->
@@ -165,39 +162,17 @@ const handleSelect = (vendor: Vendor) => {
               />
               <div class="absolute inset-0 bg-gradient-to-t from-[#1a1a28]/80 via-[#1a1a28]/30 to-transparent"></div>
 
-              <!-- Acumen AI Match Badge Top Right -->
-              <div class="absolute top-4 right-4 flex items-center gap-2">
-                <span
-                  class="inline-flex items-center gap-1 rounded-brand-sm bg-purple-900/80 px-3 py-1 text-xs font-extrabold text-purple-200 border border-purple-400/40 backdrop-blur shadow-md"
+              <div class="absolute bottom-4 left-6 right-6 flex items-center gap-3">
+                <div
+                  class="grid h-12 w-12 shrink-0 place-items-center bg-white text-2xl shadow-md"
+                  style="border-radius: 14px 14px 22px 14px"
                 >
-                  <PhSparkle :size="12" weight="fill" class="text-purple-300" />
-                  {{ aiMatchScore(vendor.id) }}% Acumen Match
-                </span>
-              </div>
-
-              <div class="absolute left-6 bottom-4 right-6 flex items-end justify-between">
-                <div class="flex items-center gap-3">
-                  <div class="grid h-12 w-12 place-items-center rounded-2xl bg-white text-2xl shadow-md">{{ vendor.avatar }}</div>
-                  <div>
-                    <span class="inline-block rounded-brand-sm bg-white/20 px-3 py-0.5 text-[10px] font-extrabold uppercase text-white backdrop-blur">
-                      {{ vendor.theme }}
-                    </span>
-                    <h3 class="text-xl font-extrabold text-white">{{ vendor.name }}</h3>
-                  </div>
+                  {{ vendor.avatar }}
                 </div>
-
-                <span
-                  v-if="sub.selectedBrand?.id === vendor.id"
-                  class="rounded-brand-sm bg-[#10b981] px-3.5 py-1 text-xs font-extrabold text-white shadow-sm"
-                >
-                  ✓ Selected Brand
-                </span>
-                <span v-else-if="sub.selectedBrand !== null" class="rounded-brand-sm bg-amber-500/90 px-3.5 py-1 text-xs font-bold text-white backdrop-blur">
-                  Other Brand Selected
-                </span>
-                <span v-else class="rounded-brand-sm bg-[#33c4f0] px-3.5 py-1 text-xs font-extrabold text-[#1a1a28] shadow-sm">
-                  Available in Plan
-                </span>
+                <div class="min-w-0">
+                  <p class="text-[10px] font-extrabold uppercase tracking-[.14em] text-white/70">{{ vendor.theme }}</p>
+                  <h3 class="truncate text-xl font-extrabold text-white">{{ vendor.name }}</h3>
+                </div>
               </div>
             </div>
 
@@ -212,70 +187,64 @@ const handleSelect = (vendor: Vendor) => {
                     </div>
                     <span>•</span>
                     <span>{{ vendor.location }}</span>
+                    <span>•</span>
+                    <span
+                      class="inline-flex items-center gap-1 font-extrabold text-purple-600"
+                      title="Acumen Insight: matches Explorer &amp; Original personality profiles"
+                    >
+                      <PhSparkle :size="12" weight="fill" />
+                      {{ aiMatchScore(vendor.id) }}% match
+                    </span>
                   </div>
                   <p class="mt-1.5 text-sm leading-6 text-[#414153]">{{ vendor.specialty }}</p>
-
-                  <!-- Acumen AI Match Reason Tag -->
-                  <div
-                    class="mt-2.5 inline-flex items-center gap-1.5 rounded-lg bg-purple-50 px-2.5 py-1 text-[11px] font-bold text-purple-700 border border-purple-100"
-                  >
-                    <PhSparkle :size="12" class="text-purple-600" />
-                    Acumen Insight: Matches Explorer &amp; Original personality profiles
-                  </div>
                 </div>
 
-                <div class="flex flex-row items-center gap-2.5">
-                  <div
-                    v-if="sub.selectedBrand?.id === vendor.id"
-                    class="inline-flex items-center justify-center gap-1.5 rounded-brand-sm bg-[#10b981] px-4 py-2 text-xs font-extrabold text-white"
-                  >
-                    <PhCheck :size="15" /> Selected
-                  </div>
-                  <button
-                    v-else
-                    type="button"
-                    class="inline-flex items-center justify-center gap-1.5 rounded-brand-sm bg-[#1a1a28] px-5 py-2 text-xs font-extrabold text-white transition hover:bg-[#33c4f0] hover:text-[#1a1a28]"
-                    @click="handleSelect(vendor)"
-                  >
-                    Select
-                  </button>
-
+                <div class="flex shrink-0 flex-row items-center gap-2">
                   <NuxtLink
                     :to="`/discover/providers/${vendor.id}`"
-                    class="inline-flex items-center justify-center gap-1.5 rounded-brand-sm border border-[#33c4f0]/30 bg-[#f8fdff] px-5 py-2 text-xs font-extrabold text-[#147c9e] no-underline transition hover:bg-[#e8f9ff]"
+                    class="inline-flex h-9 items-center justify-center rounded-brand-sm border border-[#d9e6ea] bg-white px-4 text-xs font-bold text-[#414153] no-underline transition hover:border-[#1a1a28]/30 hover:text-[#1a1a28]"
                   >
-                    <PhEye :size="15" /> Preview
+                    View brand
                   </NuxtLink>
+                  <span
+                    v-if="sub.isBrandSelected(vendor.id)"
+                    class="inline-flex h-9 items-center justify-center gap-1.5 rounded-brand-sm bg-[#10b981]/10 px-4 text-xs font-extrabold text-[#059669]"
+                  >
+                    <PhCheck :size="14" weight="bold" /> In your plan
+                  </span>
+                  <HintTooltip v-else :text="sub.addBrandBlockReason(vendor.id)">
+                    <button
+                      type="button"
+                      :disabled="!sub.canAddBrand"
+                      class="inline-flex h-9 items-center justify-center rounded-brand-sm bg-[#1aa8d6] px-5 text-xs font-extrabold text-white transition hover:bg-[#1592bb] disabled:cursor-not-allowed disabled:bg-[#eef2f5] disabled:text-[#a0a4b0]"
+                      @click="handleSelect(vendor)"
+                    >
+                      Add to plan
+                    </button>
+                  </HintTooltip>
                 </div>
               </div>
 
-              <!-- Services Preview Grid with Photos -->
-              <div class="mt-5 border-t border-[#33c4f0]/15 pt-4">
-                <p class="text-[11px] font-extrabold uppercase tracking-[.14em] text-[#717182]">
-                  Included Services Photo Preview ({{ vendorActivities(vendor.id).length }} available):
-                </p>
-
-                <div class="mt-3 grid gap-3 sm:grid-cols-2 md:grid-cols-3">
-                  <NuxtLink
-                    v-for="act in vendorActivities(vendor.id)"
+              <!-- Included services: a quiet summary, the brand stays the focus -->
+              <NuxtLink
+                :to="`/discover/providers/${vendor.id}`"
+                class="group mt-5 flex items-center gap-3 border-t border-[#33c4f0]/12 pt-4 no-underline"
+              >
+                <div class="flex shrink-0 -space-x-2">
+                  <span
+                    v-for="act in vendorActivities(vendor.id).slice(0, 3)"
                     :key="act.id"
-                    :to="`/discover/services/${act.id}`"
-                    class="group flex overflow-hidden rounded-xl border border-[#33c4f0]/20 bg-[#f8fdff] no-underline transition hover:border-[#33c4f0] hover:shadow-md"
+                    class="h-8 w-8 overflow-hidden rounded-brand-sm border-2 border-white bg-[#e8f9ff] shadow-sm"
                   >
-                    <div class="h-16 w-16 shrink-0 overflow-hidden bg-gray-200">
-                      <ImageWithFallback
-                        :src="act.image"
-                        :alt="act.name"
-                        class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-110"
-                      />
-                    </div>
-                    <div class="flex flex-1 flex-col justify-center p-2.5">
-                      <span class="font-extrabold text-[#1a1a28] group-hover:text-[#147c9e] truncate max-w-[130px]">{{ act.name }}</span>
-                      <span class="mt-0.5 text-[10px] font-bold text-[#717182]">{{ act.duration }}</span>
-                    </div>
-                  </NuxtLink>
+                    <ImageWithFallback :src="act.image" :alt="act.name" class="h-full w-full object-cover" />
+                  </span>
                 </div>
-              </div>
+                <p class="min-w-0 flex-1 truncate text-xs text-[#5b6472]">
+                  <span class="font-semibold text-[#1a1a28]">{{ vendorActivities(vendor.id).length }} services</span>
+                  · {{ vendorActivities(vendor.id).map((a) => a.name).join(', ') }}
+                </p>
+                <PhCaretRight :size="14" class="shrink-0 text-[#a0a4b0] transition group-hover:translate-x-0.5 group-hover:text-[#147c9e]" />
+              </NuxtLink>
             </div>
           </article>
         </section>
@@ -284,50 +253,7 @@ const handleSelect = (vendor: Vendor) => {
       <!-- Right Sidebar Filters & Acumen AI Curator -->
       <aside class="min-w-0 lg:col-start-2 xl:col-start-auto">
         <div class="sticky top-8 space-y-6">
-          <!-- Card 1: Acumen AI Curator Widget -->
-          <div class="overflow-hidden bg-[#15343d] p-5 text-white shadow-[0_12px_36px_rgba(28,118,155,.12)]" style="border-radius: 20px 20px 64px 20px">
-            <div class="flex items-center gap-2 text-[#33c4f0] mb-2">
-              <PhSparkle :size="16" weight="fill" />
-              <span class="text-[10px] font-extrabold uppercase tracking-[.18em] text-white/50">ACUMEN AI CURATOR</span>
-            </div>
-            <h3 class="text-lg font-extrabold text-white">Smart Match of the Month</h3>
-            <p class="mt-2 text-xs leading-5 text-white/70 font-medium">
-              Acumen AI recommends <strong class="text-[#33c4f0]">Studio Lumen</strong> (98% match) based on your team
-              restoration goals.
-            </p>
-
-            <div class="mt-4 rounded-xl bg-white/10 p-3 border border-white/10">
-              <div class="flex items-center justify-between text-xs font-bold">
-                <span class="text-white/60">Match Confidence</span>
-                <span class="text-[#33c4f0]">98% High</span>
-              </div>
-              <div class="mt-1.5 h-1.5 w-full rounded-full bg-white/20 overflow-hidden">
-                <div class="h-full rounded-full bg-[#33c4f0] w-[98%]" />
-              </div>
-            </div>
-          </div>
-
-          <!-- Card 2: Experience Themes List -->
-          <div class="bg-white p-5 shadow-[0_12px_36px_rgba(28,118,155,.07)]" style="border-radius: 20px 20px 64px 20px">
-            <span class="text-sm font-extrabold text-[#1a1a28]">Experience Themes</span>
-            <div class="mt-3 space-y-2">
-              <button
-                v-for="theme in themeCategories"
-                :key="theme.id"
-                type="button"
-                :class="[
-                  'flex w-full items-center justify-between rounded-brand-sm px-3 py-2 text-left text-xs font-bold transition',
-                  selectedTheme === theme.id ? 'bg-[#33c4f0] text-[#1a1a28]' : 'text-[#717182] hover:bg-[#e8f9ff]',
-                ]"
-                @click="selectedTheme = theme.id"
-              >
-                <span class="flex items-center gap-2">
-                  <span>{{ theme.symbol }}</span>
-                  <span>{{ theme.name }}</span>
-                </span>
-              </button>
-            </div>
-          </div>
+          <PlanSummaryCard compact />
         </div>
       </aside>
     </div>

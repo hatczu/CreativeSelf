@@ -368,27 +368,27 @@ const handleAddComment = () => {
 
         <!-- Interactive Session Booking Section -->
         <div class="p-4 space-y-3">
-          <div class="bg-[#1A1A28] p-5 text-white shadow-xl relative overflow-hidden" style="border-radius: 20px 20px 56px 20px">
+          <div class="relative overflow-hidden p-5 text-white [text-shadow:0_1px_2px_rgba(0,70,110,.28)] shadow-[0_14px_34px_rgba(26,150,212,.25)]" style="border-radius: 20px 20px 56px 20px; background: radial-gradient(270px circle at calc(100% + 30px) calc(100% + 30px), rgba(255,247,174,1) 0%, rgba(255,247,174,.6) 35%, rgba(255,247,174,.2) 65%, rgba(255,247,174,0) 100%), linear-gradient(150deg, #1a96d4 0%, #2fa3c8 50%, #3aa8b0 100%)">
             <div v-if="bookingSent" class="py-4 text-center space-y-3">
-              <div class="mx-auto w-12 h-12 rounded-full bg-[#10B981]/20 text-[#10B981] flex items-center justify-center">
+              <div class="mx-auto w-12 h-12 rounded-full bg-white/25 text-white flex items-center justify-center">
                 <PhCheck :size="24" weight="bold" />
               </div>
               <h3 class="text-base font-extrabold">Booking Request Sent!</h3>
-              <p class="text-xs text-white/70">{{ post.provider }} will confirm availability for {{ selectedDate }}. Added to your Bookings tab.</p>
-              <button type="button" class="rounded-brand-sm bg-[#33C4F0] px-4 py-2 text-xs font-extrabold text-[#1A1A28]" @click="bookingSent = false">
+              <p class="text-xs text-white/90">{{ post.provider }} will confirm availability for {{ selectedDate }}. Added to your Bookings tab.</p>
+              <button type="button" class="rounded-brand-sm bg-white px-4 py-2 text-xs font-extrabold text-[#007cbe] [text-shadow:none] transition hover:bg-[#fff7ae]" @click="bookingSent = false">
                 Book Another Slot
               </button>
             </div>
             <template v-else>
               <div class="flex items-center justify-between">
-                <p class="text-[10px] font-extrabold uppercase tracking-widest text-[#33C4F0]">Book Experience</p>
-                <span class="rounded-brand-sm bg-[#33C4F0]/20 px-2.5 py-0.5 text-[9px] font-extrabold text-[#33C4F0]">Instant Request</span>
+                <p class="text-[10px] font-extrabold uppercase tracking-widest text-white/90">Book Experience</p>
+                <span class="rounded-brand-sm bg-white/20 px-2.5 py-0.5 text-[9px] font-extrabold text-white">Instant Request</span>
               </div>
 
               <h3 class="mt-1 text-lg font-extrabold">Book this session</h3>
-              <p class="text-xs text-white/70 leading-relaxed">Select your preferred date &amp; team size to confirm availability.</p>
+              <p class="text-xs text-white/90 leading-relaxed">Select your preferred date &amp; team size to confirm availability.</p>
 
-              <label class="mt-4 block text-[10px] font-extrabold text-white/70 uppercase tracking-wider">PREFERRED DATE</label>
+              <label class="mt-4 block text-[10px] font-extrabold text-white/90 uppercase tracking-wider">PREFERRED DATE</label>
               <div class="mt-1.5 flex flex-wrap gap-2">
                 <button
                   v-for="d in dates"
@@ -396,8 +396,8 @@ const handleAddComment = () => {
                   type="button"
                   class="rounded-brand-sm px-3 py-1.5 text-xs font-bold transition"
                   :style="{
-                    background: selectedDate === d ? brandColor : 'rgba(255, 255, 255, 0.1)',
-                    color: selectedDate === d ? '#1A1A28' : '#FFFFFF',
+                    background: selectedDate === d ? '#ffffff' : 'rgba(255, 255, 255, 0.18)',
+                    color: selectedDate === d ? '#007cbe' : '#ffffff', textShadow: selectedDate === d ? 'none' : undefined,
                   }"
                   @click="selectedDate = d"
                 >
@@ -405,10 +405,10 @@ const handleAddComment = () => {
                 </button>
               </div>
 
-              <label class="mt-3 block text-[10px] font-extrabold text-white/70 uppercase tracking-wider">ESTIMATED TEAM SIZE</label>
+              <label class="mt-3 block text-[10px] font-extrabold text-white/90 uppercase tracking-wider">ESTIMATED TEAM SIZE</label>
               <select
                 v-model="teamSize"
-                class="mt-1.5 w-full rounded-brand border border-white/20 bg-white/10 px-3.5 py-2 text-xs font-bold text-white focus:outline-none"
+                class="mt-1.5 w-full rounded-brand border border-white/35 bg-white/15 px-3.5 py-2 text-xs font-bold text-white focus:outline-none"
               >
                 <option class="text-[#1A1A28]">10 people</option>
                 <option class="text-[#1A1A28]">15 people</option>
@@ -418,7 +418,7 @@ const handleAddComment = () => {
               <button
                 type="button"
                 class="mt-5 w-full py-3 text-xs font-extrabold rounded-brand-sm text-white shadow-lg transition active:scale-[0.98] flex items-center justify-center gap-2 cursor-pointer"
-                :style="{ background: brandColor }"
+                :style="{ background: '#ffffff', color: '#007cbe', textShadow: 'none' }"
                 @click="handleConfirmSessionBooking"
               >
                 <PhPaperPlaneRight :size="16" weight="bold" />
@@ -428,7 +428,7 @@ const handleAddComment = () => {
               <div class="pt-2 text-center">
                 <button
                   type="button"
-                  class="w-full py-2.5 bg-white/10 hover:bg-white/20 text-[#33C4F0] border border-[#33C4F0]/40 text-xs font-extrabold rounded-brand-sm transition flex items-center justify-center gap-1.5 cursor-pointer"
+                  class="w-full py-2.5 bg-white/15 hover:bg-white/25 text-white border border-white/40 text-xs font-extrabold rounded-brand-sm transition flex items-center justify-center gap-1.5 cursor-pointer"
                   @click="showWizardModal = true"
                 >
                   <PhSparkle :size="15" weight="fill" />
@@ -480,7 +480,7 @@ const handleAddComment = () => {
               placeholder="Add a comment..."
               class="flex-1 px-3.5 py-2.5 bg-slate-100 rounded-brand-sm text-xs font-medium text-[#1A1A28] focus:outline-none focus:bg-white border border-transparent focus:border-[#33C4F0]"
             />
-            <button type="submit" class="p-2.5 bg-[#33C4F0] text-white rounded-brand hover:bg-[#1AB0DC] transition shadow-xs shrink-0">
+            <button type="submit" class="p-2.5 bg-[#1aa8d6] text-white rounded-brand hover:bg-[#1592bb] transition shadow-xs shrink-0">
               <PhPaperPlaneRight :size="14" weight="bold" />
             </button>
           </form>

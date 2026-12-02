@@ -34,7 +34,7 @@ const handleSubmit = () => {
       bookings: '0',
       color: '#33C4F0',
       emoji: '✨',
-      image: 'https://images.unsplash.com/photo-1579783902614-a3fb3927b675?auto=format&fit=crop&w=800&q=80',
+      image: 'https://images.unsplash.com/photo-1499892477393-f675706cbe6e?auto=format&fit=crop&w=800&q=80',
     });
     submitted.value = false;
     title.value = '';
@@ -122,7 +122,7 @@ const inputClass = 'w-full bg-slate-50 border border-slate-200 p-3 text-xs font-
 
         <button
           type="submit"
-          class="w-full py-3.5 bg-[#1A1A28] hover:bg-[#33C4F0] hover:text-[#1A1A28] text-white text-xs font-extrabold transition flex items-center justify-center gap-2 cursor-pointer shadow-md mt-4"
+          class="w-full py-3.5 bg-[#1aa8d6] hover:bg-[#1592bb] text-white text-xs font-extrabold transition flex items-center justify-center gap-2 cursor-pointer shadow-md mt-4"
           style="border-radius: 16px 16px 36px 16px; font-family: Century Gothic, sans-serif"
         >
           <PhSparkle :size="16" weight="fill" class="text-[#33C4F0]" />

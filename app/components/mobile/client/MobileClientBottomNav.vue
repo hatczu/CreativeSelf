@@ -45,7 +45,7 @@ const itemColor = (active: boolean) => (active ? '#33C4F0' : isDark.value ? '#94
       <span class="text-[10px]" :style="{ color: app.activeTab === tab.id ? '#33C4F0' : '#6A7282' }">{{ tab.label }}</span>
       <span
         v-if="tab.badge"
-        class="absolute top-0 right-2.5 w-4 h-4 bg-[#33C4F0] text-white text-[9px] font-black rounded-full flex items-center justify-center"
+        class="absolute top-0 right-2.5 w-4 h-4 bg-[#1aa8d6] text-white text-[9px] font-black rounded-full flex items-center justify-center"
       >
         {{ tab.badge }}
       </span>

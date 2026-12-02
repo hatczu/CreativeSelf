@@ -26,7 +26,7 @@ const filteredVendors = computed(() => {
 const activitiesFor = (vendorId: string) => mockActivities.filter((a) => a.vendorId === vendorId);
 
 const selectedVendor = computed(() => mockVendors.find((v) => v.id === app.selectedBrandId) || mockVendors[0]!);
-const isSubscribedToSelectedVendor = computed(() => sub.selectedBrand?.id === selectedVendor.value.id);
+const isSubscribedToSelectedVendor = computed(() => sub.isBrandSelected(selectedVendor.value.id));
 const matchScore = computed(() => (selectedVendor.value.id === 'studio-lumen' ? 98 : selectedVendor.value.id === 'cocoa-collective' ? 95 : 92));
 
 const openActivity = (vendor: Vendor, act: Activity) => {
@@ -36,7 +36,7 @@ const openActivity = (vendor: Vendor, act: Activity) => {
 
 const subscribeToSelected = () => {
   const v = selectedVendor.value;
-  sub.selectBrand({ id: v.id, name: v.name, rating: v.rating, specialty: v.specialty, color: v.color, avatar: v.avatar });
+  sub.requestAddBrand({ id: v.id, name: v.name, rating: v.rating, specialty: v.specialty, color: v.color, avatar: v.avatar });
 };
 </script>
 
@@ -123,7 +123,7 @@ const subscribeToSelected = () => {
 
             <div class="flex items-center gap-1.5 shrink-0">
               <span
-                v-if="sub.selectedBrand?.id === vendor.id"
+                v-if="sub.isBrandSelected(vendor.id)"
                 class="text-[10px] font-semibold text-[#059669] bg-[#ECFDF5] px-3 py-1 flex items-center gap-1 border border-[#10B981]/30"
                 style="border-radius: 20px 20px 48px 20px; font-family: Poppins, sans-serif"
               >
@@ -280,7 +280,7 @@ const subscribeToSelected = () => {
           </p>
           <button
             type="button"
-            class="w-full h-[36px] bg-[#1A1A28] hover:bg-[#33C4F0] text-white text-[12px] font-semibold flex items-center justify-center gap-2 rounded-brand-sm transition shadow-xs"
+            class="w-full h-[36px] bg-[#1aa8d6] hover:bg-[#1592bb] text-white text-[12px] font-semibold flex items-center justify-center gap-2 rounded-brand-sm transition shadow-xs"
             style="font-family: Century Gothic, sans-serif"
             @click="subscribeToSelected"
           >

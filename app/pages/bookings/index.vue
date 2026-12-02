@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
-import { PhCalendarBlank, PhCheck, PhClock, PhMapPin, PhMagnifyingGlass, PhUsers, PhPlus, PhLock } from '@phosphor-icons/vue';
+import { PhCalendarBlank, PhCaretRight, PhCheck, PhMagnifyingGlass } from '@phosphor-icons/vue';
 
 interface UpcomingSession {
   id: string;
@@ -13,6 +13,10 @@ interface UpcomingSession {
   emoji: string;
   guests: string;
   isDynamic?: boolean;
+  /** Day of the month for the calendar (null when no session is picked yet). */
+  day: number | null;
+  /** People attending (corporate plans). */
+  teamSize?: number;
 }
 
 interface PastSession {
@@ -33,7 +37,8 @@ const defaultUpcoming: UpcomingSession[] = [
     place: 'Lumen Studio, Shoreditch',
     color: '#EF4444',
     emoji: '🎨',
-    guests: 'Included in Basic Creative',
+    guests: 'Included in your plan',
+    day: 8,
   },
 ];
 
@@ -45,18 +50,6 @@ const past: PastSession[] = [
 const sub = useSubscription();
 const tab = ref<'upcoming' | 'past'>('upcoming');
 
-// Modal State for Employee Invites / Slot Manager
-const isSlotModalOpen = ref(false);
-const selectedActivityForModal = ref({
-  id: sub.selectedActivities[0]?.id || 'ceramic-pottery-workshop',
-  name: sub.selectedActivities[0]?.name || 'Ceramic Pottery Workshop',
-});
-
-const handleOpenInviteModal = (actId: string, actName: string) => {
-  if (!sub.isVendorConfirmed(actId)) return;
-  selectedActivityForModal.value = { id: actId, name: actName };
-  isSlotModalOpen.value = true;
-};
 
 // Format selected activities from subscription state into upcoming sessions
 const allUpcoming = computed<UpcomingSession[]>(() => {
@@ -64,32 +57,51 @@ const allUpcoming = computed<UpcomingSession[]>(() => {
     id: act.id,
     title: act.name,
     provider: `${act.vendorName} · ${act.category}`,
-    date: 'Confirmed for this month',
-    time: act.duration,
+    date: act.session?.date ?? 'Date to be arranged',
+    time: act.session ? `${act.session.time} · ${act.duration}` : act.duration,
     place: act.location,
     color: act.color || '#33C4F0',
     emoji: act.symbol || '🎨',
     guests: `Included in ${sub.planName}`,
     isDynamic: true,
+    day: dayOfMonth(act.session?.date),
+    teamSize: act.teamSize,
   }));
-  return [...dynamicUpcoming, ...defaultUpcoming.filter((d) => !dynamicUpcoming.some((dyn) => dyn.id === d.id))];
+  const all = [...dynamicUpcoming, ...defaultUpcoming.filter((d) => !dynamicUpcoming.some((dyn) => dyn.id === d.id))];
+  // Soonest first; sessions without a date go last.
+  return all.sort((a, b) => (a.day ?? 99) - (b.day ?? 99));
 });
 
-const calendarDays = Array.from({ length: 31 }, (_, index) => index + 1);
+const calendarDays = Array.from({ length: CALENDAR_DAYS }, (_, index) => index + 1);
+const calendarOffset = CALENDAR_OFFSET;
+/** Booked sessions per day of the month, for highlighting the calendar. */
+const bookedByDay = computed(() => {
+  const map = new Map<number, string[]>();
+  for (const x of allUpcoming.value) {
+    if (x.day) map.set(x.day, [...(map.get(x.day) ?? []), x.title]);
+  }
+  return map;
+});
+const undatedCount = computed(() => allUpcoming.value.filter((x) => !x.day).length);
 
 const sessionStats = (actId: string) => {
   const isConfirmed = sub.isVendorConfirmed(actId);
   const activityInvites = sub.employeeInvites.filter((i) => i.activityId === actId && i.status !== 'Cancelled');
   const used = activityInvites.length;
-  const capacity = sub.employeeSlotsPerActivity || 8;
+  // The team size chosen when the service was added, else the plan's seats per activity.
+  const capacity = sub.selectedActivities.find((a) => a.id === actId)?.teamSize ?? (sub.employeeSlotsPerActivity || 8);
   const percent = Math.min(100, Math.round((used / capacity) * 100));
   const going = activityInvites.filter((i) => i.status === 'Going').length;
   return { isConfirmed, used, capacity, percent, going };
 };
 
 const tabButtonClass = (value: 'upcoming' | 'past') => [
-  'flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-xs font-bold transition',
-  tab.value === value ? 'bg-[#33c4f0] text-[#15343d] shadow-sm' : 'text-white/70 hover:bg-white/10 hover:text-white',
+  'flex w-full items-center justify-between rounded-brand-sm px-3 py-2 text-left text-xs font-bold transition',
+  tab.value === value ? 'bg-[#1aa8d6] text-white' : 'text-[#717182] hover:bg-[#e8f9ff]',
+];
+const countClass = (value: 'upcoming' | 'past') => [
+  'rounded-brand-sm px-1.5 py-0.5 text-[10px] font-extrabold',
+  tab.value === value ? 'bg-white/25 text-white' : 'bg-[#f2fbfe] text-[#717182]',
 ];
 </script>
 
@@ -97,222 +109,160 @@ const tabButtonClass = (value: 'upcoming' | 'past') => [
   <div class="min-h-screen bg-[#f7fcff] text-[#1a1a28]" style="font-family: 'Century Gothic', CenturyGothic, AppleGothic, sans-serif">
     <UniversalSidebar />
 
-    <EmployeeSlotManagerModal
-      :is-open="isSlotModalOpen"
-      :activity-id="selectedActivityForModal.id"
-      :activity-name="selectedActivityForModal.name"
-      @close="isSlotModalOpen = false"
-    />
 
     <div
       class="mx-auto grid max-w-[1320px] gap-6 px-5 pt-6 pb-28 sm:px-8 sm:pt-8 lg:gap-8 lg:py-10 lg:pb-14 lg:pl-[104px] lg:pr-10 lg:grid-cols-[200px_minmax(0,1fr)] xl:grid-cols-[200px_minmax(0,1fr)_260px] 2xl:max-w-[1600px] 2xl:gap-7 2xl:py-12 2xl:grid-cols-[280px_minmax(0,1fr)_280px]"
     >
+      <!-- Left: view filter (same pattern as Experience Themes on Discover) -->
       <aside class="hidden lg:block">
-        <SubscriptionEntitlementHeader variant="sidebar" :show-logo="true" :hide-counters="true">
-          <template #top>
-            <div class="mt-3.5 space-y-1.5 border-t border-white/10 pt-3">
-              <p class="text-[10px] font-bold uppercase tracking-[.14em] text-white/45 mb-1.5">Your Calendar View</p>
-              <button type="button" :class="tabButtonClass('upcoming')" @click="tab = 'upcoming'">
-                <span class="flex items-center gap-2"> <PhCalendarBlank :size="14" /> Upcoming </span>
-                <span class="rounded-brand-sm bg-white/20 px-2 py-0.5 text-[9px] font-black">{{ allUpcoming.length }}</span>
-              </button>
-              <button type="button" :class="tabButtonClass('past')" @click="tab = 'past'">
-                <span class="flex items-center gap-2"> <PhCheck :size="14" /> Past sessions </span>
-                <span class="rounded-brand-sm bg-white/20 px-2 py-0.5 text-[9px] font-black">{{ past.length }}</span>
-              </button>
-            </div>
-          </template>
-        </SubscriptionEntitlementHeader>
+        <div class="sticky top-8 bg-white p-5 shadow-[0_12px_36px_rgba(28,118,155,.07)]" style="border-radius: 20px 20px 64px 20px">
+          <p class="text-sm font-extrabold text-[#1a1a28]">Your calendar</p>
+          <div class="mt-3 space-y-2">
+            <button type="button" :class="tabButtonClass('upcoming')" @click="tab = 'upcoming'">
+              <span class="flex items-center gap-2"><PhCalendarBlank :size="14" /> Upcoming</span>
+              <span :class="countClass('upcoming')">{{ allUpcoming.length }}</span>
+            </button>
+            <button type="button" :class="tabButtonClass('past')" @click="tab = 'past'">
+              <span class="flex items-center gap-2"><PhCheck :size="14" /> Past sessions</span>
+              <span :class="countClass('past')">{{ past.length }}</span>
+            </button>
+          </div>
+        </div>
       </aside>
 
       <main class="min-w-0">
-        <!-- Mobile view subscription entitlement header -->
-        <div class="lg:hidden mb-6">
-          <SubscriptionEntitlementHeader variant="horizontal" />
+        <!-- Mobile: plan summary + view toggle -->
+        <div class="mb-6 space-y-4 lg:hidden">
+          <PlanSummaryCard compact />
+          <div class="flex gap-2">
+            <button type="button" :class="tabButtonClass('upcoming')" @click="tab = 'upcoming'">Upcoming · {{ allUpcoming.length }}</button>
+            <button type="button" :class="tabButtonClass('past')" @click="tab = 'past'">Past · {{ past.length }}</button>
+          </div>
         </div>
 
         <header class="overflow-hidden bg-white p-6 shadow-[0_16px_42px_rgba(28,118,155,.08)]" style="border-radius: 20px 20px 64px 20px">
-          <p class="text-xs font-extrabold uppercase tracking-[.18em] text-[#33c4f0]">Your creative calendar</p>
-          <div class="mt-2 flex flex-wrap items-end justify-between gap-4">
+          <div class="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <h1 class="text-3xl font-extrabold leading-tight">
-                {{ tab === 'upcoming' ? 'Your Subscription Activities' : 'The moments you made time for' }}
-              </h1>
-              <p class="mt-3 max-w-xl text-sm leading-6 text-[#717182]">
-                {{
-                  tab === 'upcoming'
-                    ? 'Activities selected as part of your Basic Creative monthly allowance.'
-                    : 'A small record of creative time well spent.'
-                }}
+              <h1 class="text-3xl font-extrabold leading-tight">{{ tab === 'upcoming' ? 'My bookings' : 'Past sessions' }}</h1>
+              <p class="mt-1.5 text-sm text-[#717182]">
+                {{ tab === 'upcoming' ? `Booked with your ${sub.planName} plan.` : 'The moments you made time for.' }}
               </p>
             </div>
-            <div class="rounded-brand-sm bg-[#e8f9ff] px-4 py-2 text-xs font-bold text-[#147c9e]">{{ allUpcoming.length }} sessions selected</div>
+            <span class="rounded-brand-sm bg-[#e8f9ff] px-3 py-1.5 text-xs font-semibold text-[#147c9e]">
+              {{ tab === 'upcoming' ? allUpcoming.length : past.length }}
+              {{ (tab === 'upcoming' ? allUpcoming.length : past.length) === 1 ? 'session' : 'sessions' }}
+            </span>
           </div>
         </header>
 
-        <!-- Subscription Sessions List -->
         <div class="mt-6 space-y-4">
+          <!-- Past -->
           <template v-if="tab === 'past'">
             <article
               v-for="session in past"
               :key="session.title"
-              class="flex items-center gap-4 bg-white p-5 rounded-3xl border border-gray-100/80 shadow-sm"
+              class="flex items-center gap-4 bg-white p-5 shadow-[0_12px_36px_rgba(28,118,155,.07)]"
+              style="border-radius: 20px 20px 48px 20px"
             >
-              <div class="grid h-12 w-12 place-items-center rounded-2xl text-xl shadow-sm border border-gray-100" :style="{ background: `${session.color}15` }">
+              <div class="grid h-12 w-12 shrink-0 place-items-center text-xl" style="border-radius: 14px 14px 26px 14px" :style="{ background: `${session.color}15` }">
                 {{ session.emoji }}
               </div>
-              <div>
-                <p class="text-xs font-extrabold uppercase tracking-[.14em]" :style="{ color: session.color }">{{ session.date }}</p>
-                <h2 class="mt-0.5 text-base font-extrabold text-gray-900">{{ session.title }}</h2>
-                <p class="text-xs text-gray-500 font-medium">{{ session.provider }}</p>
+              <div class="min-w-0">
+                <p class="text-[11px] font-semibold uppercase tracking-[.14em] text-[#147c9e]">{{ session.date }}</p>
+                <h2 class="mt-0.5 truncate text-base font-extrabold text-[#1a1a28]">{{ session.title }}</h2>
+                <p class="text-xs text-[#717182]">{{ session.provider }}</p>
               </div>
             </article>
           </template>
 
+          <!-- Upcoming -->
           <template v-else>
-            <article
+            <NuxtLink
               v-for="session in allUpcoming"
-              :key="session.title"
-              class="bg-white p-6 rounded-3xl border border-gray-100/80 shadow-sm hover:shadow-md transition-all space-y-4"
+              :key="session.id"
+              :to="`/bookings/${session.id}`"
+              class="group flex items-center gap-4 bg-white p-5 no-underline shadow-[0_12px_36px_rgba(28,118,155,.07)] transition hover:-translate-y-0.5 hover:shadow-[0_18px_48px_rgba(28,118,155,.12)] sm:p-6"
+              style="border-radius: 20px 20px 48px 20px"
             >
-              <!-- Top Header Row -->
-              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div class="flex items-center gap-4">
-                  <div
-                    class="grid h-12 w-12 shrink-0 place-items-center rounded-2xl text-2xl shadow-sm border border-gray-100"
-                    :style="{ background: `${session.color}15` }"
-                  >
-                    {{ session.emoji }}
-                  </div>
-
-                  <div>
-                    <div class="flex items-center gap-2 flex-wrap">
-                      <h3 class="font-extrabold text-[#1a1a28] text-lg leading-snug">{{ session.title }}</h3>
-                      <span class="rounded-brand-sm bg-gray-100 px-2.5 py-0.5 text-[11px] font-extrabold text-gray-700">{{ session.provider }}</span>
-                    </div>
-
-                    <div class="flex items-center gap-3 text-xs font-medium text-gray-500 mt-1 flex-wrap">
-                      <span class="flex items-center gap-1 font-semibold text-gray-700">
-                        <PhClock :size="13" class="text-[#33c4f0]" /> {{ session.time }}
-                      </span>
-                      <span>•</span>
-                      <span class="flex items-center gap-1"> <PhMapPin :size="13" class="text-[#33c4f0]" /> {{ session.place }} </span>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- Status & View Details -->
-                <div class="flex items-center gap-3 shrink-0 sm:self-center">
-                  <span
-                    v-if="sessionStats(session.id).isConfirmed"
-                    class="inline-flex items-center gap-1 rounded-brand-sm bg-emerald-50 border border-emerald-200/80 px-3 py-1 text-xs font-extrabold text-emerald-700"
-                  >
-                    <PhCheck :size="12" /> Confirmed by Vendor
-                  </span>
-                  <span
-                    v-else
-                    class="inline-flex items-center gap-1 rounded-brand-sm bg-amber-50 border border-amber-200 px-3 py-1 text-xs font-extrabold text-amber-800"
-                  >
-                    <PhClock :size="12" /> Awaiting Confirmation
-                  </span>
-
-                  <NuxtLink
-                    :to="session.id ? `/bookings/${session.id}` : '/bookings'"
-                    class="rounded-brand-sm border border-gray-200 bg-white px-3.5 py-1.5 text-center text-xs font-extrabold text-[#1a1a28] no-underline hover:bg-gray-50 transition"
-                  >
-                    View Details
-                  </NuxtLink>
-
-                  <button
-                    v-if="session.isDynamic"
-                    type="button"
-                    class="text-[10px] font-bold text-rose-500 hover:underline px-1"
-                    @click="sub.unselectActivity(session.id)"
-                  >
-                    Remove
-                  </button>
-                </div>
+              <div
+                class="grid h-12 w-12 shrink-0 place-items-center text-2xl"
+                style="border-radius: 14px 14px 26px 14px"
+                :style="{ background: `${session.color}15` }"
+              >
+                {{ session.emoji }}
               </div>
 
-              <!-- Single-Row Capacity & Manage Invites Bar -->
-              <div v-if="sub.planType === 'corporate'" class="pt-3 border-t border-gray-100 flex flex-wrap items-center justify-between gap-3 text-xs">
-                <div class="flex flex-wrap items-center gap-x-3 gap-y-2 flex-1 min-w-0 sm:min-w-[240px]">
-                  <div class="flex items-center gap-1.5 font-bold text-gray-800 shrink-0">
-                    <PhUsers :size="14" class="text-[#147c9e]" />
-                    <span>{{ sessionStats(session.id).used }}/{{ sessionStats(session.id).capacity }} Corporate Slots</span>
-                    <span class="text-emerald-600 font-extrabold">({{ sessionStats(session.id).going }} Going)</span>
-                  </div>
-
-                  <div class="w-full sm:w-48 h-2 bg-gray-100 rounded-full overflow-hidden sm:shrink-0">
-                    <div
-                      :class="[
-                        'h-full rounded-full transition-all',
-                        !sessionStats(session.id).isConfirmed
-                          ? 'bg-gray-300'
-                          : sessionStats(session.id).percent >= 100
-                            ? 'bg-amber-500'
-                            : 'bg-gradient-to-r from-[#33c4f0] to-[#10b981]',
-                      ]"
-                      :style="{ width: sessionStats(session.id).isConfirmed ? `${sessionStats(session.id).percent}%` : '0%' }"
-                    />
-                  </div>
-                </div>
-
-                <button
-                  v-if="sessionStats(session.id).isConfirmed"
-                  type="button"
-                  class="inline-flex items-center gap-1.5 rounded-brand-sm bg-cyan-50/80 hover:bg-cyan-100/80 px-3.5 py-1.5 text-xs font-extrabold text-[#147c9e] border border-cyan-200/60 transition shadow-sm shrink-0"
-                  @click="handleOpenInviteModal(session.id, session.title)"
-                >
-                  <PhPlus :size="13" />
-                  Manage Invites ({{ sessionStats(session.id).used }}/{{ sessionStats(session.id).capacity }})
-                </button>
-                <button
-                  v-else
-                  type="button"
-                  disabled
-                  title="Vendor confirmation pending."
-                  class="inline-flex items-center gap-1.5 rounded-brand-sm bg-gray-100 px-3 py-1.5 text-xs font-extrabold text-gray-400 border border-gray-200 shrink-0 cursor-not-allowed"
-                >
-                  <PhLock :size="13" />
-                  Invites Locked
-                </button>
+              <div class="min-w-0 flex-1">
+                <p class="text-[11px] font-semibold uppercase tracking-[.14em] text-[#147c9e]">{{ session.provider }}</p>
+                <h3 class="mt-0.5 truncate text-lg font-extrabold leading-snug text-[#1a1a28] transition group-hover:text-[#147c9e]">
+                  {{ session.title }}
+                </h3>
+                <p class="mt-1 flex flex-wrap items-center gap-x-2 text-xs text-[#5b6472]">
+                  <span :class="session.day ? 'font-semibold text-[#1a1a28]' : 'font-semibold text-[#92590a]'">{{ session.date }}</span>
+                  <span>·</span><span>{{ session.time }}</span>
+                  <template v-if="sub.planType === 'corporate'">
+                    <span>·</span>
+                    <span>{{ sessionStats(session.id).used }}/{{ sessionStats(session.id).capacity }} seats filled</span>
+                  </template>
+                </p>
               </div>
-            </article>
+
+              <div class="flex shrink-0 items-center gap-3">
+                <span
+                  :class="[
+                    'hidden items-center gap-1.5 text-xs font-medium sm:inline-flex',
+                    sessionStats(session.id).isConfirmed ? 'text-[#059669]' : 'text-[#92590a]',
+                  ]"
+                >
+                  <span :class="['h-2 w-2 rounded-full', sessionStats(session.id).isConfirmed ? 'bg-[#10b981]' : 'bg-[#f59e0b]']" />
+                  {{ sessionStats(session.id).isConfirmed ? 'Confirmed' : 'Awaiting confirmation' }}
+                </span>
+                <PhCaretRight :size="16" class="text-[#a0a4b0] transition group-hover:translate-x-0.5 group-hover:text-[#147c9e]" />
+              </div>
+            </NuxtLink>
           </template>
         </div>
 
         <NuxtLink
           to="/discover/services"
-          class="mt-7 inline-flex items-center gap-2 rounded-brand bg-[#1a1a28] px-5 py-3 text-sm font-extrabold text-white no-underline transition hover:bg-[#33c4f0] hover:text-[#1a1a28]"
+          class="mt-7 inline-flex items-center gap-2 rounded-brand bg-[#1aa8d6] px-5 py-3 text-sm font-semibold text-white no-underline transition hover:bg-[#1592bb]"
         >
           <PhMagnifyingGlass :size="16" /> Discover another experience
         </NuxtLink>
       </main>
 
+      <!-- Right: plan + calendar -->
       <aside class="min-w-0 lg:col-start-2 xl:col-start-auto">
-        <div class="sticky top-8 bg-white p-5 shadow-[0_12px_36px_rgba(28,118,155,.07)]" style="border-radius: 20px 20px 64px 20px">
-          <div class="flex items-center justify-between">
-            <div>
-              <p class="text-sm font-extrabold">August 2024</p>
-              <p class="mt-1 text-xs text-[#717182]">Your booked moments</p>
+        <div class="sticky top-8 space-y-6">
+          <PlanSummaryCard compact class="hidden lg:block" />
+          <div class="bg-white p-5 shadow-[0_12px_36px_rgba(28,118,155,.07)]" style="border-radius: 20px 20px 64px 20px">
+            <div class="flex items-baseline justify-between gap-2">
+              <p class="text-xs font-semibold text-[#1a1a28]">{{ CALENDAR_MONTH_LABEL }}</p>
+              <p class="text-[11px] text-[#717182]">Your booked days</p>
             </div>
-            <PhCalendarBlank :size="18" class="text-[#33c4f0]" />
-          </div>
-          <div class="mt-5 grid grid-cols-7 gap-1 text-center text-[10px] font-bold text-[#9aa1ae]">
-            <span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span>
-          </div>
-          <div class="mt-2 grid grid-cols-7 gap-1">
-            <div
-              v-for="day in calendarDays"
-              :key="day"
-              :class="[
-                'grid h-7 place-items-center rounded-full text-xs font-bold',
-                day === 8 || day === 14 ? 'bg-[#33c4f0] text-[#1a1a28]' : 'text-[#414153]',
-              ]"
-            >
-              {{ day }}
+            <div class="mt-3 grid grid-cols-7 gap-1 text-center">
+              <span v-for="(w, i) in CALENDAR_WEEKDAYS" :key="i" :class="CALENDAR_WEEKDAY_CLASS">{{ w }}</span>
             </div>
+            <div class="mt-2 grid grid-cols-7 gap-y-1.5">
+              <span v-for="n in calendarOffset" :key="`pad-${n}`" />
+              <div
+                v-for="day in calendarDays"
+                :key="day"
+                :title="bookedByDay.get(day)?.join(', ')"
+                :class="calendarDayClass({ selected: bookedByDay.has(day) })"
+              >
+                {{ day }}
+                <span
+                  v-if="(bookedByDay.get(day)?.length ?? 0) > 1"
+                  class="absolute -right-0.5 -top-0.5 grid h-3.5 w-3.5 place-items-center rounded-full bg-[#7c4dff] text-[8px] text-white"
+                >
+                  {{ bookedByDay.get(day)?.length }}
+                </span>
+              </div>
+            </div>
+            <p v-if="undatedCount" class="mt-4 text-[11px] text-[#92590a]">
+              {{ undatedCount }} {{ undatedCount === 1 ? 'booking has' : 'bookings have' }} no date yet.
+            </p>
           </div>
         </div>
       </aside>

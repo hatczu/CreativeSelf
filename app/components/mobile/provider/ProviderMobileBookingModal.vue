@@ -92,7 +92,7 @@ const handleDecline = () => {
         <div class="flex gap-2.5 pt-2">
           <button
             type="button"
-            class="flex-1 py-3 bg-[#1A1A28] hover:bg-[#33C4F0] hover:text-[#1A1A28] text-white text-xs font-extrabold transition flex items-center justify-center gap-1.5 cursor-pointer shadow-sm"
+            class="flex-1 py-3 bg-[#1aa8d6] hover:bg-[#1592bb] text-white text-xs font-extrabold transition flex items-center justify-center gap-1.5 cursor-pointer shadow-sm"
             style="border-radius: 14px 14px 28px 14px"
             @click="handleConfirm"
           >

@@ -1,7 +1,5 @@
 <script setup lang="ts">
-import { ref } from 'vue';
 import {
-  PhArrowsLeftRight,
   PhChartBar,
   PhBuildings,
   PhClipboardText,
@@ -28,7 +26,6 @@ const nav = [
   { id: 'audit', label: 'Audit log', icon: PhClipboardText },
 ] as const;
 
-const roleOpen = ref(false);
 </script>
 
 <template>
@@ -47,7 +44,7 @@ const roleOpen = ref(false);
         :aria-label="item.label"
         :class="[
           'grid h-9 w-9 shrink-0 place-items-center rounded-brand-sm transition',
-          section === item.id ? 'bg-[#33c4f0] text-[#1a1a28]' : 'text-[#717182] hover:bg-[#e8f9ff] hover:text-[#1a1a28]',
+          section === item.id ? 'bg-[#1aa8d6] text-white' : 'text-[#717182] hover:bg-[#e8f9ff] hover:text-[#1a1a28]',
         ]"
       >
         <component :is="item.icon" :size="16" />
@@ -57,34 +54,10 @@ const roleOpen = ref(false);
       <button type="button" title="Settings" class="grid h-10 w-10 shrink-0 place-items-center rounded-brand-sm text-[#717182] transition hover:bg-[#e8f9ff]">
         <PhGear :size="18" />
       </button>
-      <NuxtLink to="/" title="Log out" class="grid h-10 w-10 shrink-0 place-items-center rounded-brand-sm text-[#717182] transition hover:bg-[#1a1a28] hover:text-white">
+      <NuxtLink to="/" title="Log out" class="grid h-10 w-10 shrink-0 place-items-center rounded-brand-sm text-[#717182] transition hover:bg-[#1aa8d6] hover:text-white">
         <PhSignOut :size="18" />
       </NuxtLink>
-      <button
-        type="button"
-        title="Switch role"
-        aria-label="Switch role"
-        class="grid h-10 w-10 shrink-0 place-items-center rounded-brand-sm border border-[#33c4f0]/25 text-[#147c9e] transition hover:bg-[#e8f9ff]"
-        @click="roleOpen = !roleOpen"
-      >
-        <PhArrowsLeftRight :size="17" />
-      </button>
-      <div
-        v-if="roleOpen"
-        class="absolute bottom-14 right-0 lg:bottom-0 lg:left-14 lg:right-auto w-44 overflow-hidden border border-[#dfe5e7] bg-white py-2 shadow-xl"
-        style="border-radius: 20px 20px 64px 20px"
-      >
-        <p class="px-4 pb-2 pt-1 text-[10px] font-extrabold uppercase tracking-[.14em] text-[#717182]">Switch workspace</p>
-        <NuxtLink to="/dashboard" class="block px-4 py-2 text-sm font-bold text-[#19242a] no-underline hover:bg-[#f3f5f6]" @click="roleOpen = false">
-          Client
-        </NuxtLink>
-        <NuxtLink to="/vendor" class="block px-4 py-2 text-sm font-bold text-[#19242a] no-underline hover:bg-[#f3f5f6]" @click="roleOpen = false">
-          Vendor
-        </NuxtLink>
-        <NuxtLink to="/admin" class="block bg-[#e8f9ff] px-4 py-2 text-sm font-bold text-[#147c9e] no-underline" @click="roleOpen = false">
-          Admin
-        </NuxtLink>
-      </div>
+      <RoleSwitcher active-role="admin" />
     </div>
   </aside>
 </template>

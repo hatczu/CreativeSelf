@@ -74,7 +74,7 @@ const viewStudio = () => {
       <!-- Bottom Story Card Overlay -->
       <div class="relative z-20 p-5 space-y-4 bg-gradient-to-t from-black via-black/80 to-transparent pt-12">
         <div class="space-y-2">
-          <span class="text-[10px] font-semibold tracking-wider uppercase px-2.5 py-1 rounded-brand-sm bg-[#33C4F0] text-slate-950 inline-block shadow-sm">
+          <span class="text-[10px] font-semibold tracking-wider uppercase px-2.5 py-1 rounded-brand-sm bg-[#1aa8d6] text-white inline-block shadow-sm">
             {{ currentStory.name }} Studio Experience
           </span>
           <h2 class="text-xl font-black text-white leading-tight drop-shadow-md">{{ currentStory.title }}</h2>

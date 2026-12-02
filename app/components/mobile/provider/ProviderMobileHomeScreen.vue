@@ -206,7 +206,7 @@ const stats = [
 
         <button
           type="button"
-          class="px-3.5 py-2 bg-[#33C4F0] hover:bg-[#1AB0DC] text-[#1A1A28] font-bold text-[11px] transition flex items-center gap-1 cursor-pointer shrink-0 shadow-md z-10"
+          class="px-3.5 py-2 bg-[#1aa8d6] hover:bg-[#1592bb] text-white font-bold text-[11px] transition flex items-center gap-1 cursor-pointer shrink-0 shadow-md z-10"
           style="border-radius: 14px 14px 28px 14px; font-family: Poppins, sans-serif"
           @click="app.showServiceModal = true"
         >

@@ -56,7 +56,7 @@ export const brandStories: BrandStory[] = [
     vendorId: 'abc-creative-studio',
     vendorName: 'Studio Lumen',
     title: 'Watercolour & Expressive Painting Masterclass',
-    image: 'https://images.unsplash.com/photo-1579783902614-a3fb3927b675?auto=format&fit=crop&w=1200&q=80',
+    image: 'https://images.unsplash.com/photo-1499892477393-f675706cbe6e?auto=format&fit=crop&w=1200&q=80',
     gradient: 'from-purple-500 via-pink-400 to-[#33C4F0]',
     quote: 'Express yourself freely without worrying about perfection.',
     category: 'Art',

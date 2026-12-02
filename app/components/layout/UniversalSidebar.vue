@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue';
-import { PhSquaresFour, PhCompass, PhCalendarBlank, PhGear, PhSignOut, PhDeviceMobile } from '@phosphor-icons/vue';
+import { PhSquaresFour, PhCompass, PhCalendarBlank, PhGear, PhSignOut } from '@phosphor-icons/vue';
 
 const route = useRoute();
 const pathname = computed(() => route.path);
@@ -10,11 +10,10 @@ const isDiscoverActive = computed(
   () => pathname.value === '/discover/services' || pathname.value.startsWith('/discover/services/'),
 );
 const isBookingsActive = computed(() => pathname.value.startsWith('/bookings'));
-const isMobileActive = computed(() => pathname.value.startsWith('/mobile'));
 
 const navClass = (active: boolean) => [
   'grid h-10 w-10 shrink-0 place-items-center rounded-brand-sm transition',
-  active ? 'bg-[#33c4f0] text-[#1a1a28] shadow-sm' : 'text-[#717182] hover:bg-[#e8f9ff] hover:text-[#1a1a28]',
+  active ? 'bg-[#1aa8d6] text-white shadow-sm' : 'text-[#717182] hover:bg-[#e8f9ff] hover:text-[#1a1a28]',
 ];
 </script>
 
@@ -51,21 +50,6 @@ const navClass = (active: boolean) => [
       <NuxtLink to="/bookings" title="Bookings" aria-label="Bookings" :class="navClass(isBookingsActive)">
         <PhCalendarBlank :size="18" />
       </NuxtLink>
-
-      <!-- Module 4: Client Mobile App -->
-      <NuxtLink
-        to="/mobile"
-        title="Client Mobile App"
-        aria-label="Client Mobile App"
-        :class="[
-          'grid h-10 w-10 shrink-0 place-items-center rounded-brand-sm transition',
-          isMobileActive
-            ? 'bg-[#147c9e] text-white shadow-sm'
-            : 'text-[#147c9e] bg-[#e8f9ff] hover:bg-[#33c4f0] hover:text-[#1a1a28]',
-        ]"
-      >
-        <PhDeviceMobile :size="18" weight="bold" />
-      </NuxtLink>
     </nav>
 
     <div class="flex shrink-0 flex-row items-center gap-1 lg:mt-auto lg:flex-col lg:gap-3">
@@ -81,7 +65,7 @@ const navClass = (active: boolean) => [
         to="/"
         title="Log out"
         aria-label="Log out"
-        class="grid h-10 w-10 shrink-0 place-items-center rounded-brand-sm text-[#717182] transition hover:bg-[#1a1a28] hover:text-white"
+        class="grid h-10 w-10 shrink-0 place-items-center rounded-brand-sm text-[#717182] transition hover:bg-[#1aa8d6] hover:text-white"
       >
         <PhSignOut :size="18" />
       </NuxtLink>

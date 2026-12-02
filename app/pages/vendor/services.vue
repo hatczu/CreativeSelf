@@ -36,7 +36,7 @@ const toggleLive = (name: string) => {
                 class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
               />
               <div class="absolute inset-0 bg-gradient-to-t from-[#1a1a28]/60 via-transparent to-transparent" />
-              <span class="absolute bottom-2 left-2 grid h-8 w-8 place-items-center rounded-xl bg-white/90 text-lg shadow-sm backdrop-blur">
+              <span class="absolute bottom-2 left-2 grid h-8 w-8 place-items-center rounded-brand-sm bg-white/90 text-lg shadow-sm backdrop-blur">
                 {{ service.emoji }}
               </span>
               <span
@@ -63,7 +63,7 @@ const toggleLive = (name: string) => {
                 type="button"
                 :class="[
                   'rounded-brand-sm px-5 py-2.5 text-xs font-extrabold transition',
-                  service.live ? 'bg-[#e8f9ff] text-[#147c9e] hover:bg-[#d4f2fc]' : 'bg-[#1a1a28] text-white hover:bg-[#33c4f0] hover:text-[#1a1a28]',
+                  service.live ? 'bg-[#e8f9ff] text-[#147c9e] hover:bg-[#d4f2fc]' : 'bg-[#1aa8d6] text-white hover:bg-[#1592bb]',
                 ]"
                 @click="toggleLive(service.name)"
               >
@@ -76,7 +76,7 @@ const toggleLive = (name: string) => {
     </section>
 
     <div v-if="showComposer" class="fixed inset-0 z-50 grid place-items-center bg-[#1a1a28]/45 p-5" role="dialog" aria-modal="true">
-      <div class="relative w-full max-w-xl bg-white p-7 shadow-2xl" style="border-radius: 20px 20px 64px 20px">
+      <div class="relative w-full max-w-2xl bg-white p-7 shadow-2xl" style="border-radius: 20px 20px 64px 20px">
         <button
           type="button"
           class="absolute right-5 top-5 grid h-9 w-9 place-items-center rounded-brand-sm bg-[#f2fbfe]"
@@ -94,7 +94,7 @@ const toggleLive = (name: string) => {
         />
         <button
           type="button"
-          class="mt-6 inline-flex items-center gap-2 rounded-brand bg-[#1a1a28] px-6 py-3 text-sm font-extrabold text-white"
+          class="mt-6 inline-flex items-center gap-2 rounded-brand bg-[#1aa8d6] hover:bg-[#1592bb] transition px-6 py-3 text-sm font-extrabold text-white"
           @click="showComposer = false"
         >
           <PhSparkle :size="16" />Save draft

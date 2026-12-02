@@ -197,7 +197,7 @@ const inputClass =
   'w-full pl-10 pr-4 py-3 border border-gray-200 focus:border-[#33C4F0] focus:ring-2 focus:ring-[#33C4F0]/20 transition-all text-[#2A2A3A] text-sm bg-white';
 const inputStyle = { borderRadius: '14px 14px 32px 14px' };
 const primaryButtonClass =
-  'px-8 py-3.5 bg-[#33C4F0] hover:bg-[#1AB0DC] text-white font-bold shadow-md hover:shadow-lg transition-all text-sm flex items-center gap-2';
+  'px-8 py-3.5 bg-[#1aa8d6] hover:bg-[#1592bb] text-white font-bold shadow-md hover:shadow-lg transition-all text-sm flex items-center gap-2';
 const backButtonClass =
   'px-5 py-2.5 text-[#717182] hover:text-[#2A2A3A] font-semibold text-xs sm:text-sm flex items-center gap-2 transition-colors';
 const isIndividualSelected = computed(() => planCategory.value === 'individual' && orgSize.value === 'just-me');
@@ -291,7 +291,7 @@ const isIndividualSelected = computed(() => planCategory.value === 'individual' 
           </div>
 
           <button
-            class="px-8 py-3.5 bg-[#33C4F0] hover:bg-[#1AB0DC] text-white font-bold shadow-md hover:shadow-lg transition-all text-sm inline-flex items-center gap-2"
+            class="px-8 py-3.5 bg-[#1aa8d6] hover:bg-[#1592bb] text-white font-bold shadow-md hover:shadow-lg transition-all text-sm inline-flex items-center gap-2"
             style="border-radius: 14px 14px 36px 14px"
             @click="navigateTo('/dashboard')"
           >
@@ -363,7 +363,7 @@ const isIndividualSelected = computed(() => planCategory.value === 'individual' 
             <div class="pt-6 flex justify-center">
               <button
                 type="submit"
-                class="w-full sm:w-auto px-8 py-3.5 bg-[#33C4F0] hover:bg-[#1AB0DC] text-white font-bold shadow-md hover:shadow-lg transition-all text-sm flex items-center justify-center gap-2"
+                class="w-full sm:w-auto px-8 py-3.5 bg-[#1aa8d6] hover:bg-[#1592bb] text-white font-bold shadow-md hover:shadow-lg transition-all text-sm flex items-center justify-center gap-2"
                 style="border-radius: 14px 14px 36px 14px"
               >
                 Continue to Team Scale
@@ -402,7 +402,7 @@ const isIndividualSelected = computed(() => planCategory.value === 'individual' 
                   <div
                     :class="[
                       'w-6 h-6 rounded-full border flex items-center justify-center transition-colors',
-                      isIndividualSelected ? 'border-[#33C4F0] bg-[#33C4F0] text-white' : 'border-gray-300 bg-white',
+                      isIndividualSelected ? 'border-[#33C4F0] bg-[#1aa8d6] text-white' : 'border-gray-300 bg-white',
                     ]"
                   >
                     <PhCheck v-if="isIndividualSelected" :size="14" weight="bold" />
@@ -439,7 +439,7 @@ const isIndividualSelected = computed(() => planCategory.value === 'individual' 
                   <div
                     :class="[
                       'w-6 h-6 rounded-full border flex items-center justify-center transition-colors',
-                      planCategory === 'corporate' ? 'border-[#33C4F0] bg-[#33C4F0] text-white' : 'border-gray-300 bg-white',
+                      planCategory === 'corporate' ? 'border-[#33C4F0] bg-[#1aa8d6] text-white' : 'border-gray-300 bg-white',
                     ]"
                   >
                     <PhCheck v-if="planCategory === 'corporate'" :size="14" weight="bold" />
@@ -473,7 +473,7 @@ const isIndividualSelected = computed(() => planCategory.value === 'individual' 
                 :class="[
                   'py-2 px-3 text-xs font-semibold transition-all border',
                   orgSize === opt.id
-                    ? 'bg-[#33C4F0] text-white border-[#33C4F0] shadow-sm'
+                    ? 'bg-[#1aa8d6] text-white border-[#33C4F0] shadow-sm'
                     : 'bg-gray-50 text-[#2A2A3A] border-gray-200 hover:bg-gray-100',
                 ]"
                 style="border-radius: 12px 12px 28px 12px"
@@ -587,7 +587,7 @@ const isIndividualSelected = computed(() => planCategory.value === 'individual' 
                 type="button"
                 :class="[
                   'px-5 py-2 text-xs font-bold transition-all',
-                  planCategory === cat ? 'bg-[#33C4F0] text-white shadow-sm' : 'text-[#717182] hover:text-[#2A2A3A]',
+                  planCategory === cat ? 'bg-[#1aa8d6] text-white shadow-sm' : 'text-[#717182] hover:text-[#2A2A3A]',
                 ]"
                 style="border-radius: 16px 16px 36px 16px"
                 @click="planCategory = cat"
@@ -618,7 +618,7 @@ const isIndividualSelected = computed(() => planCategory.value === 'individual' 
                 <!-- Header Row: Icon Badge + Popular Tag -->
                 <div class="flex items-center justify-between mb-4 pt-1">
                   <div
-                    class="w-11 h-11 rounded-2xl flex items-center justify-center shadow-xs transition-transform group-hover:scale-105"
+                    class="w-11 h-11 rounded-brand flex items-center justify-center shadow-xs transition-transform group-hover:scale-105"
                     :style="{ backgroundColor: `${plan.color}15`, color: plan.color }"
                   >
                     <component :is="plan.icon" :size="22" weight="bold" />
@@ -650,7 +650,7 @@ const isIndividualSelected = computed(() => planCategory.value === 'individual' 
 
                 <!-- Tagline Container -->
                 <div
-                  class="p-2.5 rounded-xl border text-[11px] font-medium leading-relaxed mb-4"
+                  class="p-2.5 rounded-brand-sm border text-[11px] font-medium leading-relaxed mb-4"
                   :style="{
                     backgroundColor: selectedPlanId === plan.id ? `${plan.color}12` : `${plan.color}08`,
                     borderColor: `${plan.color}25`,
@@ -688,8 +688,8 @@ const isIndividualSelected = computed(() => planCategory.value === 'individual' 
                 :class="[
                   'w-full py-3.5 font-extrabold text-xs transition-all flex items-center justify-center gap-2 shadow-sm',
                   selectedPlanId === plan.id
-                    ? 'bg-[#33C4F0] text-white shadow-md hover:bg-[#1AB0DC]'
-                    : 'bg-gray-100/90 text-[#2A2A3A] hover:bg-[#33C4F0] hover:text-white',
+                    ? 'bg-[#1aa8d6] text-white shadow-md hover:bg-[#1592bb]'
+                    : 'bg-gray-100/90 text-[#2A2A3A] hover:bg-[#1aa8d6] hover:text-white',
                 ]"
                 style="border-radius: 12px 12px 24px 12px"
                 @click.stop="selectedPlanId = plan.id"

@@ -36,7 +36,7 @@ export interface VendorCorporateBooking {
 
 export const vendorServices: VendorService[] = [
   { name: "Watercolour without perfection", format: "90 min · Team workshop", price: "From £420", views: 264, bookings: 8, color: "#EF4444", emoji: "🎨", live: true, image: "https://images.unsplash.com/photo-1510832842230-87253f48d74f?auto=format&fit=crop&w=800&q=80" },
-  { name: "Colour as a way to reset", format: "60 min · Pop-up session", price: "From £310", views: 187, bookings: 5, color: "#F59E0B", emoji: "🖌️", live: true, image: "https://images.unsplash.com/photo-1579783902614-a3fb3927b675?auto=format&fit=crop&w=800&q=80" },
+  { name: "Colour as a way to reset", format: "60 min · Pop-up session", price: "From £310", views: 187, bookings: 5, color: "#F59E0B", emoji: "🖌️", live: true, image: "https://images.unsplash.com/photo-1541961017774-22349e4a1262?auto=format&fit=crop&w=800&q=80" },
   { name: "Playful portrait workshop", format: "75 min · Team workshop", price: "From £380", views: 0, bookings: 0, color: "#8B5CF6", emoji: "✨", live: false, image: "https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=800&q=80" },
 ];
 

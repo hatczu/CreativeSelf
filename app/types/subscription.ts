@@ -25,6 +25,10 @@ export interface ActivityItem {
   requirements?: string[];
   whatToBring?: string[];
   included?: string[];
+  /** Session picked when the service was added to the month. */
+  session?: { id: string; date: string; time: string };
+  /** How many people are attending (corporate plans). */
+  teamSize?: number;
 }
 
 export interface EmployeeInvite {

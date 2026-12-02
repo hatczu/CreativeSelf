@@ -122,14 +122,8 @@ const handleFinalConfirm = () => {
   emit('close');
 };
 
-const dayClass = (dayNum: number) => [
-  'h-8 rounded-xl flex flex-col items-center justify-center text-xs font-bold transition relative',
-  occupiedDates.includes(dayNum)
-    ? 'bg-rose-50 text-rose-300 border border-rose-100 cursor-not-allowed'
-    : isDateSelected(dayNum)
-      ? 'bg-[#33C4F0] text-white shadow-xs'
-      : 'bg-white text-slate-700 hover:bg-slate-100 border border-slate-100',
-];
+const dayClass = (dayNum: number) =>
+  calendarDayClass({ selected: isDateSelected(dayNum), struck: occupiedDates.includes(dayNum), clickable: true });
 const toggleClass = (active: boolean) => [
   'flex-1 py-1.5 text-xs font-bold rounded-xl transition',
   active ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-500 hover:text-slate-900',
@@ -200,11 +194,11 @@ const toggleClass = (active: boolean) => [
               </div>
             </div>
 
-            <div class="grid grid-cols-7 gap-1 text-center text-[9px] font-extrabold text-slate-400">
-              <span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span>
+            <div class="grid grid-cols-7 gap-1 text-center">
+              <span v-for="(w, i) in CALENDAR_WEEKDAYS" :key="i" :class="CALENDAR_WEEKDAY_CLASS">{{ w }}</span>
             </div>
 
-            <div class="grid grid-cols-7 gap-1">
+            <div class="grid grid-cols-7 gap-y-1.5">
               <button
                 v-for="dayNum in 31"
                 :key="dayNum"
@@ -213,8 +207,7 @@ const toggleClass = (active: boolean) => [
                 :class="dayClass(dayNum)"
                 @click="handleDateClick(dayNum)"
               >
-                <span>{{ dayNum }}</span>
-                <span v-if="occupiedDates.includes(dayNum)" class="w-1 h-1 rounded-full bg-rose-400 absolute bottom-1" />
+                {{ dayNum }}
               </button>
             </div>
           </div>
@@ -348,7 +341,7 @@ const toggleClass = (active: boolean) => [
             <button
               type="button"
               :disabled="!bulkEmailText.trim()"
-              class="w-full py-2 bg-[#1A1A28] text-white text-xs font-extrabold rounded-xl hover:bg-[#33C4F0] hover:text-[#1A1A28] transition disabled:opacity-40"
+              class="w-full py-2 bg-[#1aa8d6] text-white text-xs font-extrabold rounded-xl hover:bg-[#1592bb] transition disabled:opacity-40"
               @click="handleParseBulkEmails"
             >
               + Add Bulk Emails to Roster
@@ -366,7 +359,7 @@ const toggleClass = (active: boolean) => [
             <button
               type="submit"
               :disabled="!singleEmailInput.trim()"
-              class="px-4 py-2 bg-[#33C4F0] text-white text-xs font-extrabold rounded-brand hover:bg-[#1AB0DC] disabled:opacity-40"
+              class="px-4 py-2 bg-[#1aa8d6] text-white text-xs font-extrabold rounded-brand hover:bg-[#1592bb] disabled:opacity-40"
             >
               Add
             </button>
@@ -455,7 +448,7 @@ const toggleClass = (active: boolean) => [
         <button
           v-if="step < 4"
           type="button"
-          class="px-6 py-2.5 rounded-brand-sm bg-[#33C4F0] hover:bg-[#1AB0DC] text-white text-xs font-extrabold shadow-md transition flex items-center gap-1 cursor-pointer ml-auto"
+          class="px-6 py-2.5 rounded-brand-sm bg-[#1aa8d6] hover:bg-[#1592bb] text-white text-xs font-extrabold shadow-md transition flex items-center gap-1 cursor-pointer ml-auto"
           @click="goNext"
         >
           Next <PhCaretRight :size="14" weight="bold" />
@@ -463,7 +456,7 @@ const toggleClass = (active: boolean) => [
         <button
           v-else
           type="button"
-          class="px-6 py-2.5 rounded-brand-sm bg-[#1A1A28] hover:bg-[#33C4F0] hover:text-[#1A1A28] text-white text-xs font-extrabold shadow-md transition flex items-center gap-1.5 cursor-pointer ml-auto"
+          class="px-6 py-2.5 rounded-brand-sm bg-[#1aa8d6] hover:bg-[#1592bb] text-white text-xs font-extrabold shadow-md transition flex items-center gap-1.5 cursor-pointer ml-auto"
           @click="handleFinalConfirm"
         >
           <PhSparkle :size="15" weight="fill" class="text-amber-400" /> Confirm &amp; Complete Booking

@@ -1,19 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
-import {
-  PhX,
-  PhUsers,
-  PhEnvelope,
-  PhUser,
-  PhBuildings,
-  PhCheckCircle,
-  PhPaperPlaneRight,
-  PhCopy,
-  PhCheck,
-  PhTicket,
-  PhUserMinus,
-  PhWarningCircle,
-} from '@phosphor-icons/vue';
+import { PhX, PhCopy, PhCheck, PhUserMinus, PhInfo, PhPaperPlaneRight } from '@phosphor-icons/vue';
 import type { EmployeeInvite } from '~/types/subscription';
 
 const props = defineProps<{ isOpen: boolean; activityId: string; activityName: string }>();
@@ -29,7 +16,11 @@ const copiedCode = ref<string | null>(null);
 
 const currentInvites = computed(() => sub.getInvitesForActivity(props.activityId));
 const activeCount = computed(() => currentInvites.value.length);
-const remainingSlots = computed(() => sub.employeeSlotsPerActivity - activeCount.value);
+/** Seats for this activity: the team size chosen when it was added, else the plan's seats per activity. */
+const capacity = computed(
+  () => sub.selectedActivities.find((a) => a.id === props.activityId)?.teamSize ?? sub.employeeSlotsPerActivity,
+);
+const remainingSlots = computed(() => capacity.value - activeCount.value);
 const isConfirmed = computed(() => sub.isVendorConfirmed(props.activityId));
 
 const handleSendInvite = () => {
@@ -53,241 +44,169 @@ const handleCopyCode = (code: string) => {
   setTimeout(() => (copiedCode.value = null), 2000);
 };
 
-const statusClass = (status: EmployeeInvite['status']) =>
+const percent = computed(() => Math.min(100, Math.round((activeCount.value / Math.max(capacity.value, 1)) * 100)));
+
+/** Text and dot colour for an invite status (same as the Invites page). */
+const statusTone = (status: EmployeeInvite['status']) =>
   status === 'Going'
-    ? 'bg-emerald-100 text-emerald-800'
+    ? { text: 'text-[#059669]', dot: 'bg-[#10b981]' }
     : status === 'Pending'
-      ? 'bg-amber-100 text-amber-800'
-      : 'bg-red-100 text-red-800';
+      ? { text: 'text-[#92590a]', dot: 'bg-[#f59e0b]' }
+      : { text: 'text-[#be123c]', dot: 'bg-[#e11d48]' };
+
+const inputClass =
+  'w-full rounded-brand-sm border border-[#d9e6ea] bg-white px-3 py-2.5 text-sm text-[#1a1a28] outline-none transition placeholder:text-[#a0a4b0] focus:border-[#1aa8d6]';
 </script>
 
 <template>
   <AnimatePresence>
     <div
       v-if="isOpen"
-      class="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 overflow-y-auto"
-      :style="{ background: 'rgba(15, 23, 42, 0.65)', backdropFilter: 'blur(12px)', WebkitBackdropFilter: 'blur(12px)' }"
+      class="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto p-4 sm:p-6"
+      :style="{ background: 'rgba(15, 23, 42, 0.55)', backdropFilter: 'blur(10px)', WebkitBackdropFilter: 'blur(10px)' }"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="invite-modal-title"
+      @click.self="emit('close')"
     >
       <Motion
         :initial="{ opacity: 0, scale: 0.95, y: 20 }"
         :animate="{ opacity: 1, scale: 1, y: 0 }"
         :exit="{ opacity: 0, scale: 0.95, y: 20 }"
-        class="relative w-full max-w-3xl bg-white shadow-2xl overflow-hidden my-8"
-        :style="{ borderRadius: '28px 28px 72px 28px', border: '1px solid rgba(51, 196, 240, 0.25)' }"
+        class="relative my-8 w-full max-w-2xl overflow-hidden bg-white shadow-[0_30px_80px_rgba(0,60,100,.25)]"
+        :style="{ borderRadius: '28px 28px 72px 28px' }"
       >
+        <button
+          type="button"
+          aria-label="Close"
+          class="absolute right-4 top-4 z-10 grid h-9 w-9 place-items-center rounded-brand-sm bg-white/70 text-[#5b6472] backdrop-blur transition hover:bg-white hover:text-[#1a1a28]"
+          @click="emit('close')"
+        >
+          <PhX :size="18" />
+        </button>
+
         <!-- Header -->
-        <div class="px-6 py-5 bg-gradient-to-r from-cyan-50 via-blue-50 to-white border-b border-cyan-100 flex items-center justify-between">
-          <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-full bg-cyan-500 text-white flex items-center justify-center shadow-md shadow-cyan-300/50">
-              <PhUsers :size="20" />
+        <div class="px-6 pb-5 pt-8 sm:px-8" style="background: linear-gradient(160deg, #dff0fa 0%, #e9f6f1 55%, #fff9d9 100%)">
+          <p class="text-[11px] font-semibold uppercase tracking-[.14em] text-[#147c9e]">Invite your team</p>
+          <h3 id="invite-modal-title" class="mt-0.5 pr-10 text-lg font-extrabold leading-snug text-[#1a1a28]">{{ activityName }}</h3>
+
+          <div class="mt-4">
+            <div class="flex items-baseline justify-between text-xs">
+              <span class="text-[#3f5a66]"><span class="font-semibold text-[#1a1a28]">{{ activeCount }}</span> of {{ capacity }} seats filled</span>
+              <span class="text-[#5b6472]">{{ remainingSlots > 0 ? `${remainingSlots} left` : 'All seats filled' }}</span>
             </div>
-            <div>
-              <h3 class="font-extrabold text-gray-900 text-lg">Manage Corporate Employee Slots</h3>
-              <p class="text-xs font-semibold text-cyan-700">{{ activityName }} • {{ sub.planName }}</p>
+            <div class="mt-1.5 h-1.5 overflow-hidden rounded-full bg-white">
+              <div class="h-full rounded-full bg-[#1aa8d6] transition-all" :style="{ width: `${percent}%` }" />
             </div>
           </div>
-          <button
-            class="w-9 h-9 rounded-brand-sm flex items-center justify-center text-gray-400 hover:text-gray-700 hover:bg-gray-100 transition-colors"
-            @click="emit('close')"
-          >
-            <PhX :size="20" />
-          </button>
         </div>
 
-        <div class="p-6 sm:p-8 max-h-[80vh] overflow-y-auto space-y-6">
-          <!-- Slot Counter Banner -->
-          <div
-            class="bg-gradient-to-r from-gray-900 to-slate-800 text-white p-5 flex flex-wrap items-center justify-between gap-4 shadow-lg"
-            style="border-radius: 20px 20px 48px 20px"
-          >
-            <div>
-              <span class="text-[10px] uppercase font-bold tracking-widest text-cyan-400">Employee Slot Entitlement</span>
-              <h4 class="text-xl font-black text-white mt-0.5">
-                {{ activeCount }} / {{ sub.employeeSlotsPerActivity }} Slots Allocated
-              </h4>
-              <p class="text-xs text-gray-300 mt-1">
-                {{
-                  remainingSlots > 0
-                    ? `You can invite ${remainingSlots} more employee(s) to this activity.`
-                    : 'All slots for this activity are currently assigned!'
-                }}
-              </p>
+        <div class="max-h-[70vh] space-y-6 overflow-y-auto px-6 pb-8 pt-6 sm:px-8">
+          <!-- Locked until the brand confirms -->
+          <p v-if="!isConfirmed" class="flex gap-2 bg-[#fffaeb] p-4 text-xs leading-5 text-[#8a6a2f]" style="border-radius: 14px 14px 30px 14px">
+            <PhInfo :size="15" weight="bold" class="mt-0.5 shrink-0" />
+            Invites open once the brand confirms this booking.
+          </p>
+
+          <!-- Invite form -->
+          <form v-else-if="remainingSlots > 0" class="space-y-3" @submit.prevent="handleSendInvite">
+            <div class="grid gap-3 sm:grid-cols-3">
+              <label class="block">
+                <span class="mb-1 block text-[11px] text-[#717182]">Name</span>
+                <input v-model="employeeName" type="text" required placeholder="Jordan Lee" :class="inputClass" />
+              </label>
+              <label class="block">
+                <span class="mb-1 block text-[11px] text-[#717182]">Work email</span>
+                <input v-model="employeeEmail" type="email" required placeholder="jordan@company.com" :class="inputClass" />
+              </label>
+              <label class="block">
+                <span class="mb-1 block text-[11px] text-[#717182]">Department</span>
+                <input v-model="department" type="text" placeholder="Engineering" :class="inputClass" />
+              </label>
             </div>
-            <div class="flex items-center gap-2">
-              <div class="px-3.5 py-1.5 rounded-brand-sm bg-cyan-400/20 text-cyan-300 font-extrabold text-xs border border-cyan-400/30 flex items-center gap-1.5">
-                <PhTicket :size="14" />
-                {{ remainingSlots }} Available
-              </div>
-            </div>
-          </div>
-
-          <!-- Vendor Confirmation Warning Banner if Pending -->
-          <div
-            v-if="!isConfirmed"
-            class="bg-amber-50 border border-amber-200 p-4 rounded-2xl flex items-start gap-3 text-xs text-amber-900 font-medium"
-          >
-            <PhWarningCircle :size="18" class="text-amber-600 shrink-0 mt-0.5" />
-            <div>
-              <p class="font-extrabold text-amber-900 text-sm">Vendor Confirmation Pending</p>
-              <p class="mt-0.5 leading-relaxed text-amber-800">
-                The provider has not confirmed this session booking request yet. Employee invites are locked and cannot
-                be issued until the vendor confirms the booking in their workspace.
-              </p>
-            </div>
-          </div>
-
-          <!-- Invite Form -->
-          <form
-            v-if="remainingSlots > 0 && isConfirmed"
-            class="bg-cyan-50/50 p-5 rounded-2xl border border-cyan-100 space-y-4"
-            @submit.prevent="handleSendInvite"
-          >
-            <div class="flex items-center justify-between">
-              <h4 class="font-bold text-gray-900 text-sm flex items-center gap-2">
-                <PhPaperPlaneRight :size="16" class="text-cyan-600" />
-                Send Employee Invite Code
-              </h4>
-              <span class="text-[10px] font-bold text-cyan-700 uppercase tracking-wider">Email Notification</span>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              <div>
-                <label class="block text-[11px] font-bold text-gray-700 uppercase tracking-wider mb-1">Employee Name</label>
-                <div class="relative">
-                  <PhUser :size="16" class="absolute left-3 top-3 text-gray-400" />
-                  <input
-                    v-model="employeeName"
-                    type="text"
-                    required
-                    placeholder="e.g. Jordan Lee"
-                    class="w-full pl-9 pr-3 py-2.5 rounded-brand border border-gray-200 focus:border-cyan-500 bg-white text-xs font-medium"
-                  />
-                </div>
-              </div>
-
-              <div>
-                <label class="block text-[11px] font-bold text-gray-700 uppercase tracking-wider mb-1">Work Email</label>
-                <div class="relative">
-                  <PhEnvelope :size="16" class="absolute left-3 top-3 text-gray-400" />
-                  <input
-                    v-model="employeeEmail"
-                    type="email"
-                    required
-                    placeholder="jordan@company.com"
-                    class="w-full pl-9 pr-3 py-2.5 rounded-brand border border-gray-200 focus:border-cyan-500 bg-white text-xs font-medium"
-                  />
-                </div>
-              </div>
-
-              <div>
-                <label class="block text-[11px] font-bold text-gray-700 uppercase tracking-wider mb-1">Department</label>
-                <div class="relative">
-                  <PhBuildings :size="16" class="absolute left-3 top-3 text-gray-400" />
-                  <input
-                    v-model="department"
-                    type="text"
-                    placeholder="e.g. Engineering"
-                    class="w-full pl-9 pr-3 py-2.5 rounded-brand border border-gray-200 focus:border-cyan-500 bg-white text-xs font-medium"
-                  />
-                </div>
-              </div>
-            </div>
-
             <button
               type="submit"
-              class="w-full py-3 bg-gradient-to-r from-cyan-400 to-cyan-600 hover:from-cyan-500 hover:to-cyan-700 text-white font-bold rounded-xl shadow-md shadow-cyan-300/30 text-xs flex items-center justify-center gap-2"
+              class="flex h-11 w-full items-center justify-center gap-2 rounded-brand bg-[#1aa8d6] text-sm font-semibold text-white transition hover:bg-[#1592bb]"
             >
-              <PhPaperPlaneRight :size="14" />
-              Send Email Invitation &amp; Assign Slot
+              <PhPaperPlaneRight :size="15" weight="bold" /> Send invite
             </button>
           </form>
-          <div v-else class="p-4 bg-amber-50 rounded-2xl border border-amber-200 flex items-center gap-3 text-xs text-amber-800 font-medium">
-            <PhWarningCircle class="text-amber-600 shrink-0" :size="18" />
-            <span>
-              You have reached the maximum employee slots for this activity ({{ sub.employeeSlotsPerActivity }} slots).
-              Upgrade your corporate plan or revoke existing invites to free up slots.
+          <p v-else class="flex gap-2 bg-[#f2fbfe] p-4 text-xs leading-5 text-[#3f5a66]" style="border-radius: 14px 14px 30px 14px">
+            <PhInfo :size="15" weight="bold" class="mt-0.5 shrink-0 text-[#1aa8d6]" />
+            All {{ capacity }} seats are filled. Remove someone to free a seat.
+          </p>
+
+          <!-- Just sent -->
+          <div
+            v-if="lastSentInvite"
+            class="flex flex-wrap items-center justify-between gap-3 bg-[#ecfdf5] px-4 py-3 text-xs text-[#065f46]"
+            style="border-radius: 14px 14px 30px 14px"
+          >
+            <span class="flex items-center gap-1.5">
+              <PhCheck :size="14" weight="bold" />
+              Invite sent to {{ lastSentInvite.employeeEmail }}
             </span>
+            <button
+              type="button"
+              class="inline-flex items-center gap-1 font-mono text-[11px] font-semibold transition hover:text-[#047857]"
+              @click="handleCopyCode(lastSentInvite.inviteCode)"
+            >
+              {{ lastSentInvite.inviteCode }}
+              <PhCheck v-if="copiedCode === lastSentInvite.inviteCode" :size="12" />
+              <PhCopy v-else :size="12" />
+            </button>
           </div>
 
-          <!-- Simulated Email Sent Notification -->
-          <Motion
-            v-if="lastSentInvite"
-            :initial="{ opacity: 0, y: 10 }"
-            :animate="{ opacity: 1, y: 0 }"
-            class="bg-emerald-50 border border-emerald-200 p-4 rounded-2xl text-emerald-900 text-xs"
-          >
-            <div class="flex items-center justify-between font-bold text-emerald-800 mb-1">
-              <span class="flex items-center gap-1.5">
-                <PhCheckCircle :size="16" class="text-emerald-600" />
-                Invitation Sent to {{ lastSentInvite.employeeEmail }}!
-              </span>
-              <span class="text-[10px] bg-emerald-200 text-emerald-900 px-2 py-0.5 rounded-brand-sm font-bold">Email Delivered</span>
-            </div>
-            <p class="text-emerald-700 mb-2">
-              An email has been sent to <strong>{{ lastSentInvite.employeeName }}</strong> with their unique invite code:
+          <!-- People invited -->
+          <section>
+            <p class="text-[11px] font-semibold uppercase tracking-[.14em] text-[#147c9e]">Invited ({{ currentInvites.length }})</p>
+            <p v-if="currentInvites.length === 0" class="mt-3 rounded-brand-sm border border-dashed border-[#1aa8d6]/25 px-3 py-5 text-center text-xs text-[#717182]">
+              No one invited yet.
             </p>
-            <div class="bg-white p-2.5 rounded-xl border border-emerald-200 flex items-center justify-between">
-              <code class="font-mono font-bold text-emerald-800 text-sm">{{ lastSentInvite.inviteCode }}</code>
-              <button
-                class="text-xs font-bold text-emerald-600 hover:text-emerald-800 flex items-center gap-1"
-                @click="handleCopyCode(lastSentInvite.inviteCode)"
-              >
-                <PhCheck v-if="copiedCode === lastSentInvite.inviteCode" :size="14" />
-                <PhCopy v-else :size="14" />
-                {{ copiedCode === lastSentInvite.inviteCode ? 'Copied' : 'Copy Code' }}
-              </button>
-            </div>
-          </Motion>
-
-          <!-- Current Invites Table for this Activity -->
-          <div>
-            <h4 class="font-bold text-gray-900 text-sm mb-3">Assigned Employees ({{ currentInvites.length }})</h4>
-            <p v-if="currentInvites.length === 0" class="text-xs text-gray-500 italic py-4 text-center border border-dashed rounded-2xl">
-              No employees invited to this activity yet. Send an invite code above!
-            </p>
-            <div v-else class="space-y-2.5">
-              <div
-                v-for="inv in currentInvites"
-                :key="inv.id"
-                class="p-3.5 rounded-2xl border border-gray-200 bg-white hover:bg-gray-50/50 flex flex-wrap items-center justify-between gap-3 text-xs"
-              >
-                <div class="flex items-center gap-3">
-                  <div class="w-8 h-8 rounded-full bg-cyan-100 text-cyan-800 font-bold flex items-center justify-center">
-                    {{ inv.employeeName.charAt(0) }}
-                  </div>
-                  <div>
-                    <p class="font-bold text-gray-900">{{ inv.employeeName }}</p>
-                    <p class="text-gray-500 text-[11px]">{{ inv.employeeEmail }} • {{ inv.department || 'General' }}</p>
-                  </div>
+            <ul v-else class="mt-2 divide-y divide-[#33c4f0]/10">
+              <li v-for="inv in currentInvites" :key="inv.id" class="flex flex-wrap items-center gap-x-4 gap-y-2 py-3">
+                <span class="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#e8f9ff] text-xs font-extrabold text-[#147c9e]">
+                  {{ inv.employeeName.substring(0, 2).toUpperCase() }}
+                </span>
+                <div class="min-w-0 flex-1 basis-40">
+                  <p class="truncate text-sm font-semibold text-[#1a1a28]">{{ inv.employeeName }}</p>
+                  <p class="truncate text-[11px] text-[#717182]">{{ inv.employeeEmail }}<template v-if="inv.department"> · {{ inv.department }}</template></p>
                 </div>
-
-                <div class="flex items-center gap-2">
-                  <span class="font-mono text-[11px] bg-gray-100 text-gray-700 px-2.5 py-1 rounded-lg border border-gray-200">
-                    {{ inv.inviteCode }}
-                  </span>
-
-                  <!-- Status selector -->
+                <button
+                  type="button"
+                  class="inline-flex shrink-0 items-center gap-1 font-mono text-[11px] text-[#717182] transition hover:text-[#147c9e]"
+                  :title="copiedCode === inv.inviteCode ? 'Copied' : 'Copy invite code'"
+                  @click="handleCopyCode(inv.inviteCode)"
+                >
+                  {{ inv.inviteCode }}
+                  <PhCheck v-if="copiedCode === inv.inviteCode" :size="12" class="text-[#10b981]" />
+                  <PhCopy v-else :size="12" />
+                </button>
+                <label :class="['inline-flex shrink-0 items-center gap-1.5 text-xs font-medium', statusTone(inv.status).text]">
+                  <span :class="['h-2 w-2 rounded-full', statusTone(inv.status).dot]" />
                   <select
                     :value="inv.status"
-                    :class="['text-[11px] font-bold px-2.5 py-1 rounded-brand-sm border border-transparent outline-none', statusClass(inv.status)]"
+                    :aria-label="`Status for ${inv.employeeName}`"
+                    class="cursor-pointer appearance-none bg-transparent outline-none"
                     @change="sub.updateInviteStatus(inv.id, ($event.target as HTMLSelectElement).value as EmployeeInvite['status'])"
                   >
                     <option value="Going">Going</option>
                     <option value="Pending">Pending</option>
-                    <option value="Not Going">Not Going</option>
+                    <option value="Not Going">Declined</option>
                   </select>
-
-                  <button
-                    title="Revoke Invite"
-                    class="text-red-400 hover:text-red-600 p-1 hover:bg-red-50 rounded-lg transition-colors"
-                    @click="sub.cancelEmployeeInvite(inv.id)"
-                  >
-                    <PhUserMinus :size="15" />
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
+                </label>
+                <button
+                  type="button"
+                  class="grid h-8 w-8 shrink-0 place-items-center rounded-brand-sm text-[#a0a4b0] transition hover:bg-[#fff1f4] hover:text-[#e11d48]"
+                  title="Remove from this booking"
+                  :aria-label="`Remove ${inv.employeeName}`"
+                  @click="sub.cancelEmployeeInvite(inv.id)"
+                >
+                  <PhUserMinus :size="16" />
+                </button>
+              </li>
+            </ul>
+          </section>
         </div>
       </Motion>
     </div>

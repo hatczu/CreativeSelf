@@ -48,7 +48,7 @@ const app = useClientMobileApp();
           <p>📍 {{ app.selectedQrPass.location }}</p>
         </div>
 
-        <button class="w-full py-2.5 bg-[#1A1A28] text-white text-xs font-bold rounded-xl" @click="app.selectedQrPass = null">Done</button>
+        <button class="w-full py-2.5 bg-[#1aa8d6] hover:bg-[#1592bb] transition text-white text-xs font-bold rounded-xl" @click="app.selectedQrPass = null">Done</button>
       </Motion>
     </Motion>
   </AnimatePresence>

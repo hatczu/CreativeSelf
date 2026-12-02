@@ -96,14 +96,8 @@ const stripTextClass = (date: number, hasBooking: boolean, base: string, idle: s
   base,
   selectedDateNum.value === date ? 'text-white' : hasBooking ? 'text-[#1AB0DC]' : idle,
 ];
-const gridDayClass = (dayNum: number) => [
-  'h-9 flex flex-col items-center justify-center text-[12px] font-bold transition relative cursor-pointer',
-  selectedDateNum.value === dayNum
-    ? 'bg-[#1AB0DC] text-white shadow-xs'
-    : hasBookingOnDate(dayNum)
-      ? 'bg-[#ECFEFF] text-[#1AB0DC] border border-[#A2F4FD]'
-      : 'bg-white text-[#314158] border border-slate-200/60 hover:bg-slate-100',
-];
+const gridDayClass = (dayNum: number) =>
+  calendarDayClass({ selected: selectedDateNum.value === dayNum, marked: hasBookingOnDate(dayNum), clickable: true });
 </script>
 
 <template>
@@ -165,23 +159,15 @@ const gridDayClass = (dayNum: number) => [
       <!-- INLINE FULL MONTH CALENDAR VIEW -->
       <div v-if="isFullCalendarOpen" class="bg-[#F8FAFC]/80 p-3 border border-[#E2E8F0] space-y-2.5 rounded-2xl animate-in fade-in duration-200">
         <div class="grid grid-cols-7 gap-1 text-center">
-          <span
-            v-for="d in ['MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT', 'SUN']"
-            :key="d"
-            class="text-[9px] font-semibold text-[#64748B]"
-            style="font-family: Poppins, sans-serif"
-          >
-            {{ d }}
-          </span>
+          <span v-for="(w, i) in CALENDAR_WEEKDAYS" :key="i" :class="CALENDAR_WEEKDAY_CLASS">{{ w }}</span>
         </div>
 
-        <div class="grid grid-cols-7 gap-1.5">
+        <div class="grid grid-cols-7 gap-y-1.5">
           <button
             v-for="dayNum in 31"
             :key="dayNum"
             type="button"
             :class="gridDayClass(dayNum)"
-            style="border-radius: 10px 10px 22px 10px; font-family: Century Gothic, sans-serif"
             @click="toggleDate(dayNum)"
           >
             {{ dayNum }}
@@ -304,7 +290,7 @@ const gridDayClass = (dayNum: number) => [
             </div>
           </div>
 
-          <span class="text-[11px] font-bold text-[#147C9E] bg-[#E8F9FF] px-2.5 py-1 rounded-brand-sm group-hover:bg-[#33C4F0] group-hover:text-white transition">
+          <span class="text-[11px] font-bold text-[#147C9E] bg-[#E8F9FF] px-2.5 py-1 rounded-brand-sm group-hover:bg-[#1aa8d6] group-hover:text-white transition">
             View Details →
           </span>
         </div>
@@ -394,7 +380,7 @@ const gridDayClass = (dayNum: number) => [
           </button>
           <button
             type="button"
-            class="flex-1 h-[36px] bg-[#33C4F0] text-white text-[12px] font-semibold flex items-center justify-center gap-1.5 transition hover:opacity-90 shadow-xs cursor-pointer"
+            class="flex-1 h-[36px] bg-[#1aa8d6] text-white text-[12px] font-semibold flex items-center justify-center gap-1.5 transition hover:opacity-90 shadow-xs cursor-pointer"
             style="border-radius: 20px 20px 48px 20px; font-family: Century Gothic, sans-serif"
             @click.stop="app.selectedQrPass = bk"
           >
@@ -423,7 +409,7 @@ const gridDayClass = (dayNum: number) => [
         </div>
         <button
           type="button"
-          class="px-6 py-2.5 bg-[#33C4F0] text-white text-xs font-semibold hover:opacity-90 transition shadow-xs inline-flex items-center gap-1.5"
+          class="px-6 py-2.5 bg-[#1aa8d6] text-white text-xs font-semibold hover:opacity-90 transition shadow-xs inline-flex items-center gap-1.5"
           style="border-radius: 20px 20px 48px 20px; font-family: Century Gothic, sans-serif"
           @click="resetAndDiscover"
         >

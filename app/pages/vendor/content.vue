@@ -5,7 +5,7 @@ import { samplePostsData, type PostData } from '~/data/postsData';
 
 const sampleImages = [
   'https://images.unsplash.com/photo-1510832842230-87253f48d74f?auto=format&fit=crop&w=800&q=80',
-  'https://images.unsplash.com/photo-1579783902614-a3fb3927b675?auto=format&fit=crop&w=800&q=80',
+  'https://images.unsplash.com/photo-1499892477393-f675706cbe6e?auto=format&fit=crop&w=800&q=80',
   'https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=800&q=80',
   'https://images.unsplash.com/photo-1545205597-3d9d02c29597?auto=format&fit=crop&w=800&q=80',
   'https://images.unsplash.com/photo-1460661419201-fd4cecdf8a8b?auto=format&fit=crop&w=800&q=80',
@@ -73,23 +73,23 @@ const openPost = (id: string) => navigateTo(`/vendor/posts/${id}`);
     <VendorRail active="content" />
 
     <div
-      class="mx-auto grid max-w-[1320px] gap-6 px-5 pt-6 pb-28 sm:px-8 sm:pt-8 lg:gap-8 lg:py-10 lg:pb-14 lg:pl-[104px] lg:pr-10 lg:grid-cols-[200px_minmax(0,1fr)] xl:grid-cols-[200px_minmax(0,1fr)_260px] 2xl:max-w-[1550px] 2xl:gap-7 2xl:py-12 2xl:grid-cols-[220px_minmax(0,1fr)_280px]"
+      class="mx-auto grid max-w-[1320px] gap-6 px-5 pt-6 pb-28 sm:px-8 sm:pt-8 lg:gap-8 lg:py-10 lg:pb-14 lg:pl-[104px] lg:pr-10 lg:grid-cols-[200px_minmax(0,1fr)] xl:grid-cols-[200px_minmax(0,1fr)_260px] 2xl:max-w-[1600px] 2xl:gap-7 2xl:py-12 2xl:grid-cols-[280px_minmax(0,1fr)_280px]"
     >
       <aside class="hidden lg:block">
-        <div class="sticky top-8 overflow-hidden bg-[#15343d] p-5 text-white shadow-[0_12px_36px_rgba(28,118,155,.12)]" style="border-radius: 20px 20px 64px 20px">
-          <p class="text-xs font-bold uppercase tracking-[.14em] text-white/45">Studio Lumen</p>
+        <div class="sticky top-8 overflow-hidden [text-shadow:0_1px_2px_rgba(0,70,110,.28)] p-5 text-white shadow-[0_16px_40px_rgba(26,150,212,.20)]" style="border-radius: 20px 20px 64px 20px; background: radial-gradient(270px circle at calc(100% + 30px) calc(100% + 30px), rgba(255,247,174,1) 0%, rgba(255,247,174,.6) 35%, rgba(255,247,174,.2) 65%, rgba(255,247,174,0) 100%), linear-gradient(150deg, #1a96d4 0%, #2fa3c8 50%, #3aa8b0 100%)">
+          <p class="text-xs font-bold uppercase tracking-[.14em] text-white/95">Studio Lumen</p>
           <div class="mt-5 grid h-16 w-16 place-items-center rounded-[22px_22px_32px_22px] bg-[#ef4444] text-3xl">🎨</div>
           <p class="mt-5 text-2xl font-extrabold">Content studio</p>
-          <p class="mt-3 text-sm leading-6 text-white/65">The stories, images, and invitations clients discover in their wellbeing feed.</p>
+          <p class="mt-3 text-sm leading-6 text-white">The stories, images, and invitations clients discover in their wellbeing feed.</p>
           <button
             type="button"
-            class="mt-7 flex w-full items-center justify-center gap-2 rounded-brand-sm bg-white px-4 py-3 text-xs font-extrabold text-[#1a1a28]"
+            class="mt-7 flex w-full items-center justify-center gap-2 rounded-brand-sm bg-white px-4 py-3 text-xs font-extrabold text-[#007cbe] [text-shadow:none] transition hover:bg-[#f2fbfe]"
             @click="openComposer"
           >
             <PhPlus :size="15" />Create post
           </button>
-          <div class="mt-7 border-t border-white/10 pt-5">
-            <p class="text-xs font-bold text-white/45">POSTING RHYTHM</p>
+          <div class="mt-7 border-t border-white/20 pt-5">
+            <p class="text-xs font-bold text-white/95">POSTING RHYTHM</p>
             <p class="mt-2 text-sm font-bold">2 posts ready this week</p>
           </div>
         </div>
@@ -105,23 +105,23 @@ const openPost = (id: string) => navigateTo(`/vendor/posts/${id}`);
                 Create the posts, media, and service stories that appear in your client discovery feed.
               </p>
             </div>
-            <button type="button" class="inline-flex items-center gap-2 rounded-brand-sm bg-[#1a1a28] px-4 py-3 text-xs font-extrabold text-white" @click="openComposer">
+            <button type="button" class="inline-flex items-center gap-2 rounded-brand-sm bg-[#1aa8d6] hover:bg-[#1592bb] transition px-4 py-3 text-xs font-extrabold text-white" @click="openComposer">
               <PhPlus :size="16" />New post
             </button>
           </div>
         </header>
 
-        <section class="mt-6 overflow-hidden bg-[#1a1a28] p-5 text-white shadow-[0_16px_42px_rgba(28,118,155,.14)]" style="border-radius: 20px 20px 64px 20px">
+        <section class="mt-6 overflow-hidden border border-white/70 p-5 text-[#1a1a28] shadow-[0_16px_42px_rgba(0,124,190,.10)]" style="border-radius: 20px 20px 64px 20px; background: linear-gradient(120deg, #dff0fa 0%, #e9f6f1 55%, #fff9d9 100%)">
           <div class="flex flex-wrap items-start justify-between gap-4">
             <div>
-              <p class="text-xs font-bold uppercase tracking-[.16em] text-white/45">Feed impact</p>
+              <p class="text-xs font-bold uppercase tracking-[.16em] text-[#147c9e]">Feed impact</p>
               <p class="mt-1 text-lg font-extrabold">Your stories are helping teams discover you.</p>
             </div>
-            <span class="rounded-brand-sm bg-[#33c4f0] px-3 py-2 text-xs font-extrabold text-[#1a1a28]">Last 30 days</span>
+            <span class="rounded-brand-sm bg-[#1aa8d6] px-3 py-2 text-xs font-extrabold text-white">Last 30 days</span>
           </div>
           <div class="mt-5 grid gap-3 sm:grid-cols-3">
-            <div v-for="stat in feedImpact" :key="stat.label" class="rounded-[20px_20px_64px_20px] border border-white/10 bg-white/[.07] p-4">
-              <p class="text-2xl font-extrabold text-[#33c4f0]">{{ stat.value }}</p>
+            <div v-for="(stat, i) in feedImpact" :key="stat.label" class="rounded-[20px_20px_64px_20px] border border-white bg-white/80 shadow-[0_6px_18px_rgba(28,118,155,.06)] p-4">
+              <p class="text-2xl font-extrabold" :style="{ color: ['#1aa8d6', '#d6336c', '#7c4dff'][i % 3] }">{{ stat.value }}</p>
               <p class="mt-1 text-xs font-bold">{{ stat.label }}</p>
             </div>
           </div>
@@ -152,7 +152,7 @@ const openPost = (id: string) => navigateTo(`/vendor/posts/${id}`);
                     class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                   <div class="absolute inset-0 bg-gradient-to-t from-[#1a1a28]/60 via-transparent to-transparent" />
-                  <span class="absolute bottom-2 left-2 grid h-8 w-8 place-items-center rounded-xl bg-white/90 text-lg shadow-sm backdrop-blur">
+                  <span class="absolute bottom-2 left-2 grid h-8 w-8 place-items-center rounded-brand-sm bg-white/90 text-lg shadow-sm backdrop-blur">
                     {{ post.emoji }}
                   </span>
                   <span
@@ -184,7 +184,7 @@ const openPost = (id: string) => navigateTo(`/vendor/posts/${id}`);
                     <button
                       v-if="post.label === 'Draft'"
                       type="button"
-                      class="rounded-brand-sm bg-[#1a1a28] px-4 py-2 text-xs font-extrabold text-white transition hover:bg-[#33c4f0] hover:text-[#1a1a28]"
+                      class="rounded-brand-sm bg-[#1aa8d6] px-4 py-2 text-xs font-extrabold text-white transition hover:bg-[#1592bb]"
                       @click.stop="publishDraft(post.id)"
                     >
                       Schedule post
@@ -237,7 +237,7 @@ const openPost = (id: string) => navigateTo(`/vendor/posts/${id}`);
 
     <!-- Composer Modal -->
     <div v-if="composer" class="fixed inset-0 z-50 grid place-items-center bg-[#1a1a28]/45 p-5" role="dialog" aria-modal="true">
-      <div class="relative w-full max-w-xl bg-white p-7 shadow-2xl" style="border-radius: 20px 20px 64px 20px">
+      <div class="relative w-full max-w-2xl bg-white p-7 shadow-2xl" style="border-radius: 20px 20px 64px 20px">
         <button
           type="button"
           class="absolute right-5 top-5 grid h-9 w-9 place-items-center rounded-brand-sm bg-[#f2fbfe]"
@@ -251,7 +251,7 @@ const openPost = (id: string) => navigateTo(`/vendor/posts/${id}`);
           <div class="mx-auto grid h-16 w-16 place-items-center rounded-full bg-[#10b981]/15"><PhCheck class="text-[#10b981]" /></div>
           <h2 class="mt-6 text-3xl font-extrabold">Post saved to your queue.</h2>
           <p class="mt-3 text-sm leading-6 text-[#717182]">It is ready to schedule for the client feed.</p>
-          <button type="button" class="mt-7 rounded-brand bg-[#1a1a28] px-5 py-3 text-sm font-extrabold text-white" @click="composer = false">
+          <button type="button" class="mt-7 rounded-brand bg-[#1aa8d6] hover:bg-[#1592bb] transition px-5 py-3 text-sm font-extrabold text-white" @click="composer = false">
             Back to content
           </button>
         </div>
@@ -279,20 +279,20 @@ const openPost = (id: string) => navigateTo(`/vendor/posts/${id}`);
                 :key="index"
                 type="button"
                 :class="[
-                  'relative h-20 w-28 shrink-0 overflow-hidden rounded-xl border-2 transition',
+                  'relative h-20 w-28 shrink-0 overflow-hidden rounded-brand-sm border-2 transition',
                   selectedImgs.includes(imgUrl) ? 'border-[#33c4f0] scale-105 shadow-md' : 'border-transparent opacity-60 hover:opacity-100',
                 ]"
                 @click="toggleImageSelection(imgUrl)"
               >
                 <ImageWithFallback :src="imgUrl" :alt="`Photo option ${index + 1}`" class="h-full w-full object-cover" />
                 <div v-if="selectedImgs.includes(imgUrl)" class="absolute inset-0 bg-[#33c4f0]/30 grid place-items-center">
-                  <span class="grid h-6 w-6 place-items-center rounded-full bg-[#33c4f0] text-white text-xs font-bold shadow">✓</span>
+                  <span class="grid h-6 w-6 place-items-center rounded-full bg-[#1aa8d6] text-white text-xs font-bold shadow">✓</span>
                 </div>
               </button>
             </div>
           </div>
 
-          <button type="button" class="mt-6 inline-flex items-center gap-2 rounded-brand bg-[#1a1a28] px-6 py-3 text-sm font-extrabold text-white" @click="saveToQueue">
+          <button type="button" class="mt-6 inline-flex items-center gap-2 rounded-brand bg-[#1aa8d6] hover:bg-[#1592bb] transition px-6 py-3 text-sm font-extrabold text-white" @click="saveToQueue">
             <PhPaperPlaneRight :size="16" />
             Save to queue ({{ selectedImgs.length }} photos)
           </button>

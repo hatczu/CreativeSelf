@@ -115,7 +115,7 @@ const showAlert = (message: string) => window.alert(message);
         <!-- Category & Metadata Header -->
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div class="flex flex-wrap items-center gap-3">
-            <span class="grid h-12 w-12 place-items-center rounded-2xl text-2xl shadow-sm" :style="{ background: `${brandColor}18` }">
+            <span class="grid h-12 w-12 place-items-center rounded-brand text-2xl shadow-sm" :style="{ background: `${brandColor}18` }">
               {{ post.emoji }}
             </span>
             <div>
@@ -194,7 +194,7 @@ const showAlert = (message: string) => window.alert(message);
               :key="idx"
               type="button"
               :class="[
-                'relative h-20 w-32 shrink-0 overflow-hidden rounded-2xl border-2 transition',
+                'relative h-20 w-32 shrink-0 overflow-hidden rounded-brand border-2 transition',
                 activeImageIndex === idx ? 'border-[#33C4F0] scale-105 shadow-md' : 'border-transparent opacity-60 hover:opacity-100',
               ]"
               @click="activeImageIndex = idx"
@@ -241,7 +241,7 @@ const showAlert = (message: string) => window.alert(message);
               <div
                 v-for="(highlight, index) in post.highlights"
                 :key="index"
-                class="flex items-start gap-3 rounded-2xl bg-[#F8FCFF] p-4 border border-[#33C4F0]/15"
+                class="flex items-start gap-3 rounded-brand bg-[#F8FCFF] p-4 border border-[#33C4F0]/15"
               >
                 <span class="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-[#10B981]/15 text-[#087E58]">
                   <PhCheck :size="14" />
@@ -265,7 +265,7 @@ const showAlert = (message: string) => window.alert(message);
               <div
                 v-for="(imgUrl, index) in allImages"
                 :key="index"
-                class="group cursor-pointer overflow-hidden rounded-2xl bg-gray-100 h-52 relative"
+                class="group cursor-pointer overflow-hidden rounded-brand bg-gray-100 h-52 relative"
                 @click="activeImageIndex = index"
               >
                 <ImageWithFallback
@@ -328,7 +328,7 @@ const showAlert = (message: string) => window.alert(message);
             <h3 class="text-xl font-extrabold text-[#1A1A28]">Team Discussion ({{ commentsList.length }})</h3>
 
             <div class="space-y-4">
-              <div v-for="comm in commentsList" :key="comm.id" class="flex items-start gap-3 rounded-2xl bg-[#F8FCFF] p-4">
+              <div v-for="comm in commentsList" :key="comm.id" class="flex items-start gap-3 rounded-brand bg-[#F8FCFF] p-4">
                 <span class="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#33C4F0]/15 text-lg">{{ comm.avatar }}</span>
                 <div class="flex-1">
                   <div class="flex items-center justify-between">
@@ -350,7 +350,7 @@ const showAlert = (message: string) => window.alert(message);
               <button
                 type="submit"
                 :disabled="!newComment.trim()"
-                class="rounded-brand-sm bg-[#1A1A28] px-6 py-3 text-xs font-extrabold text-white transition hover:bg-[#33C4F0] hover:text-[#1A1A28] disabled:opacity-40"
+                class="rounded-brand-sm bg-[#1aa8d6] px-6 py-3 text-xs font-extrabold text-white transition hover:bg-[#1592bb] disabled:opacity-40"
               >
                 Post
               </button>
@@ -364,7 +364,7 @@ const showAlert = (message: string) => window.alert(message);
           <div class="bg-white p-6 shadow-[0_12px_36px_rgba(28,118,155,.07)]" style="border-radius: 20px 20px 64px 20px">
             <p class="text-xs font-extrabold uppercase tracking-[.18em] text-[#717182]">Provider Profile</p>
             <div class="mt-4 flex items-center gap-4">
-              <div class="grid h-14 w-14 place-items-center rounded-2xl text-2xl shadow-sm" :style="{ background: `${brandColor}18` }">
+              <div class="grid h-14 w-14 place-items-center rounded-brand text-2xl shadow-sm" :style="{ background: `${brandColor}18` }">
                 {{ post.emoji }}
               </div>
               <div>
@@ -386,29 +386,29 @@ const showAlert = (message: string) => window.alert(message);
           <!-- Action Card: Client Booking or Vendor Management -->
           <div
             v-if="!isVendorView"
-            class="overflow-hidden bg-[#1A1A28] p-6 text-white shadow-2xl border-2 border-[#33C4F0]/40 relative"
-            style="border-radius: 20px 20px 64px 20px"
+            class="relative overflow-hidden p-6 text-white [text-shadow:0_1px_2px_rgba(0,70,110,.28)] shadow-[0_16px_40px_rgba(26,150,212,.25)]"
+            style="border-radius: 20px 20px 64px 20px; background: radial-gradient(270px circle at calc(100% + 30px) calc(100% + 30px), rgba(255,247,174,1) 0%, rgba(255,247,174,.6) 35%, rgba(255,247,174,.2) 65%, rgba(255,247,174,0) 100%), linear-gradient(150deg, #1a96d4 0%, #2fa3c8 50%, #3aa8b0 100%)"
           >
             <div v-if="bookingSent" class="py-6 text-center">
-              <div class="mx-auto grid h-14 w-14 place-items-center rounded-full bg-[#10B981]/20 text-[#10B981]">
+              <div class="mx-auto grid h-14 w-14 place-items-center rounded-full bg-white/25 text-white">
                 <PhCheck :size="28" />
               </div>
               <h3 class="mt-4 text-xl font-extrabold">Booking Request Sent!</h3>
-              <p class="mt-2 text-xs text-white/70">{{ post.provider }} will confirm availability for {{ selectedDate }}.</p>
-              <button type="button" class="mt-5 rounded-brand-sm bg-[#33C4F0] px-5 py-2.5 text-xs font-extrabold text-[#1A1A28]" @click="bookingSent = false">
+              <p class="mt-2 text-xs text-white/90">{{ post.provider }} will confirm availability for {{ selectedDate }}.</p>
+              <button type="button" class="mt-5 rounded-brand-sm bg-white px-5 py-2.5 text-xs font-extrabold text-[#007cbe] [text-shadow:none] transition hover:bg-[#fff7ae]" @click="bookingSent = false">
                 Book Another Slot
               </button>
             </div>
             <template v-else>
               <div class="flex items-center justify-between">
-                <p class="text-xs font-extrabold uppercase tracking-[.18em] text-[#33C4F0]">Book Experience</p>
-                <span class="rounded-brand-sm bg-[#33C4F0]/20 px-3 py-1 text-[10px] font-extrabold text-[#33C4F0]">Instant Request</span>
+                <p class="text-xs font-extrabold uppercase tracking-[.18em] text-white/90">Book Experience</p>
+                <span class="rounded-brand-sm bg-white/20 px-3 py-1 text-[10px] font-extrabold text-white">Instant Request</span>
               </div>
 
               <h3 class="mt-2 text-2xl font-extrabold">Book this session</h3>
-              <p class="mt-1 text-xs text-white/70 leading-relaxed">Select your preferred date &amp; team size to confirm availability.</p>
+              <p class="mt-1 text-xs text-white/90 leading-relaxed">Select your preferred date &amp; team size to confirm availability.</p>
 
-              <label class="mt-5 block text-xs font-extrabold text-white/70">PREFERRED DATE</label>
+              <label class="mt-5 block text-xs font-extrabold text-white/90">PREFERRED DATE</label>
               <div class="mt-2 flex flex-wrap gap-2">
                 <button
                   v-for="d in dates"
@@ -416,8 +416,8 @@ const showAlert = (message: string) => window.alert(message);
                   type="button"
                   class="rounded-brand-sm px-3.5 py-2 text-xs font-bold transition"
                   :style="{
-                    background: selectedDate === d ? brandColor : 'rgba(255,255,255,0.1)',
-                    color: selectedDate === d ? '#1A1A28' : '#ffffff',
+                    background: selectedDate === d ? '#ffffff' : 'rgba(255,255,255,0.18)',
+                    color: selectedDate === d ? '#007cbe' : '#ffffff', textShadow: selectedDate === d ? 'none' : undefined,
                   }"
                   @click="selectedDate = d"
                 >
@@ -425,10 +425,10 @@ const showAlert = (message: string) => window.alert(message);
                 </button>
               </div>
 
-              <label class="mt-4 block text-xs font-extrabold text-white/70">ESTIMATED TEAM SIZE</label>
+              <label class="mt-4 block text-xs font-extrabold text-white/90">ESTIMATED TEAM SIZE</label>
               <select
                 v-model="teamSize"
-                class="mt-2 w-full rounded-brand border border-white/20 bg-white/10 px-4 py-2.5 text-xs font-bold text-white focus:outline-none"
+                class="mt-2 w-full rounded-brand border border-white/35 bg-white/15 px-4 py-2.5 text-xs font-bold text-white focus:outline-none"
               >
                 <option class="text-[#1A1A28]">10 people</option>
                 <option class="text-[#1A1A28]">15 people</option>
@@ -437,8 +437,8 @@ const showAlert = (message: string) => window.alert(message);
 
               <button
                 type="button"
-                class="mt-6 flex w-full items-center justify-center gap-2 rounded-brand py-3.5 text-sm font-extrabold text-white shadow-xl transition hover:scale-[1.02] active:scale-[0.98]"
-                :style="{ background: brandColor }"
+                class="mt-6 flex w-full items-center justify-center gap-2 rounded-brand py-3.5 text-sm font-extrabold shadow-[0_10px_24px_rgba(0,70,110,.18)] transition hover:scale-[1.02] active:scale-[0.98]"
+                :style="{ background: '#ffffff', color: '#007cbe', textShadow: 'none' }"
                 @click="bookingSent = true"
               >
                 <PhPaperPlaneRight :size="18" />
@@ -451,11 +451,11 @@ const showAlert = (message: string) => window.alert(message);
             <h3 class="text-xl font-extrabold text-[#1A1A28]">Provider Stats</h3>
 
             <div class="grid grid-cols-2 gap-3">
-              <div class="rounded-2xl bg-[#F8FCFF] p-3 border border-[#33C4F0]/15">
+              <div class="rounded-brand bg-[#F8FCFF] p-3 border border-[#33C4F0]/15">
                 <div class="flex items-center gap-1.5 text-xs font-bold text-[#717182]"><PhEye :size="14" /> Views</div>
                 <p class="mt-1 text-xl font-extrabold text-[#1A1A28]">342</p>
               </div>
-              <div class="rounded-2xl bg-[#F8FCFF] p-3 border border-[#33C4F0]/15">
+              <div class="rounded-brand bg-[#F8FCFF] p-3 border border-[#33C4F0]/15">
                 <div class="flex items-center gap-1.5 text-xs font-bold text-[#717182]"><PhCursorClick :size="14" /> Taps</div>
                 <p class="mt-1 text-xl font-extrabold text-[#1A1A28]">28</p>
               </div>
@@ -463,7 +463,7 @@ const showAlert = (message: string) => window.alert(message);
 
             <button
               type="button"
-              class="mt-2 w-full rounded-brand-sm bg-[#1A1A28] py-3 text-xs font-extrabold text-white transition hover:bg-[#33C4F0] hover:text-[#1A1A28]"
+              class="mt-2 w-full rounded-brand-sm bg-[#1aa8d6] py-3 text-xs font-extrabold text-white transition hover:bg-[#1592bb]"
               @click="navigateTo('/vendor/content')"
             >
               Manage in Content Studio

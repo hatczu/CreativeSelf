@@ -70,13 +70,13 @@ const tabClass = (value: 'upcoming' | 'past') => [
         <article
           v-for="booking in activeList"
           :key="booking.id"
-          class="bg-white p-6 rounded-3xl border border-gray-100/80 shadow-sm hover:shadow-md transition-all space-y-4"
+          class="bg-white p-6 rounded-brand-lg border border-gray-100/80 shadow-sm hover:shadow-md transition-all space-y-4"
         >
           <!-- Main Info Row -->
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div class="flex items-center gap-4">
               <div
-                class="grid h-12 w-12 shrink-0 place-items-center rounded-2xl text-2xl shadow-sm border border-gray-100"
+                class="grid h-12 w-12 shrink-0 place-items-center rounded-brand text-2xl shadow-sm border border-gray-100"
                 :style="{ background: `${booking.color}12` }"
               >
                 {{ booking.emoji }}
@@ -105,7 +105,7 @@ const tabClass = (value: 'upcoming' | 'past') => [
               <button
                 v-if="statusOf(booking) === 'Needs response'"
                 type="button"
-                class="rounded-brand-sm bg-[#1a1a28] hover:bg-[#33c4f0] hover:text-[#1a1a28] px-4 py-1.5 text-xs font-extrabold text-white transition shadow-sm"
+                class="rounded-brand-sm bg-[#1aa8d6] hover:bg-[#1592bb] px-4 py-1.5 text-xs font-extrabold text-white transition shadow-sm"
                 @click="confirmBooking(booking)"
               >
                 Confirm Booking
@@ -149,7 +149,7 @@ const tabClass = (value: 'upcoming' | 'past') => [
         role="dialog"
         aria-modal="true"
       >
-        <div class="relative w-full max-w-2xl bg-white p-6 sm:p-8 shadow-2xl space-y-6" style="border-radius: 20px 20px 64px 20px">
+        <div class="relative w-full max-w-3xl bg-white p-6 sm:p-8 shadow-2xl space-y-6" style="border-radius: 20px 20px 64px 20px">
           <button
             type="button"
             class="absolute right-5 top-5 grid h-9 w-9 place-items-center rounded-brand-sm bg-gray-100 hover:bg-gray-200 transition"
@@ -169,22 +169,22 @@ const tabClass = (value: 'upcoming' | 'past') => [
 
           <!-- Metrics Header -->
           <div class="grid grid-cols-3 gap-3">
-            <div class="p-3 bg-gray-50 rounded-2xl border border-gray-100 text-center">
+            <div class="p-3 bg-gray-50 rounded-brand border border-gray-100 text-center">
               <p class="text-xl font-extrabold text-[#1a1a28]">{{ activeRosterBooking.slotsAllocated }}</p>
               <p class="text-[10px] font-bold text-gray-500 uppercase">Allocated Slots</p>
             </div>
-            <div class="p-3 bg-emerald-50 rounded-2xl border border-emerald-100 text-center">
+            <div class="p-3 bg-emerald-50 rounded-brand border border-emerald-100 text-center">
               <p class="text-xl font-extrabold text-emerald-700">{{ countWithStatus(activeRosterBooking, 'Going') }}</p>
               <p class="text-[10px] font-bold text-emerald-700 uppercase">Confirmed Going</p>
             </div>
-            <div class="p-3 bg-amber-50 rounded-2xl border border-amber-100 text-center">
+            <div class="p-3 bg-amber-50 rounded-brand border border-amber-100 text-center">
               <p class="text-xl font-extrabold text-amber-700">{{ countWithStatus(activeRosterBooking, 'Pending') }}</p>
               <p class="text-[10px] font-bold text-amber-700 uppercase">Pending RSVP</p>
             </div>
           </div>
 
           <!-- Attendees Table -->
-          <div class="overflow-x-auto border border-gray-200 rounded-2xl">
+          <div class="overflow-x-auto border border-gray-200 rounded-brand">
             <table class="w-full text-left text-xs">
               <thead>
                 <tr class="bg-gray-50 border-b border-gray-200 text-gray-500 font-bold uppercase">
@@ -219,7 +219,7 @@ const tabClass = (value: 'upcoming' | 'past') => [
           <div class="flex items-center justify-between pt-2">
             <button
               type="button"
-              class="inline-flex items-center gap-2 rounded-brand-sm bg-[#1a1a28] px-5 py-2.5 text-xs font-extrabold text-white hover:bg-[#33c4f0] hover:text-[#1a1a28] transition"
+              class="inline-flex items-center gap-2 rounded-brand-sm bg-[#1aa8d6] px-5 py-2.5 text-xs font-extrabold text-white hover:bg-[#1592bb] transition"
               @click="downloadRosterCsv(activeRosterBooking)"
             >
               <PhDownloadSimple :size="14" /> Download Roster CSV

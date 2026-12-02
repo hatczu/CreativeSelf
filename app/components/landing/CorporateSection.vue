@@ -294,7 +294,7 @@ const showReadMoreModal = ref(false);
           :initial="{ opacity: 0, scale: 0.9, y: 20 }"
           :animate="{ opacity: 1, scale: 1, y: 0 }"
           :exit="{ opacity: 0, scale: 0.9, y: 20 }"
-          class="bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl border border-slate-200 relative overflow-hidden max-h-[90vh] overflow-y-auto"
+          class="bg-white rounded-3xl max-w-3xl w-full p-6 sm:p-8 shadow-2xl border border-slate-200 relative overflow-hidden max-h-[90vh] overflow-y-auto"
         >
           <button
             class="absolute top-5 right-5 w-10 h-10 rounded-brand-sm bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 transition"

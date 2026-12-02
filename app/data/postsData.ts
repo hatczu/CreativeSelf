@@ -85,7 +85,7 @@ export const samplePostsData: PostData[] = [
     image: "https://images.unsplash.com/photo-1510832842230-87253f48d74f?w=900&h=480&fit=crop&auto=format",
     images: [
       "https://images.unsplash.com/photo-1510832842230-87253f48d74f?w=900&h=480&fit=crop&auto=format",
-      "https://images.unsplash.com/photo-1579783902614-a3fb3927b675?w=900&h=480&fit=crop&auto=format",
+      "https://images.unsplash.com/photo-1499892477393-f675706cbe6e?w=900&h=480&fit=crop&auto=format",
       "https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=900&h=480&fit=crop&auto=format",
       "https://images.unsplash.com/photo-1460661419201-fd4cecdf8a8b?w=900&h=480&fit=crop&auto=format",
     ],
@@ -194,7 +194,7 @@ export const samplePostsData: PostData[] = [
     image: "https://images.unsplash.com/photo-1510832842230-87253f48d74f?w=800&h=800&fit=crop&auto=format",
     images: [
       "https://images.unsplash.com/photo-1510832842230-87253f48d74f?w=800&h=800&fit=crop&auto=format",
-      "https://images.unsplash.com/photo-1579783902614-a3fb3927b675?w=800&h=800&fit=crop&auto=format",
+      "https://images.unsplash.com/photo-1499892477393-f675706cbe6e?w=800&h=800&fit=crop&auto=format",
       "https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=800&h=800&fit=crop&auto=format",
     ],
     service: "Watercolour without perfection",
@@ -216,9 +216,9 @@ export const samplePostsData: PostData[] = [
     emoji: "🖌️",
     likes: 19,
     comments: 3,
-    image: "https://images.unsplash.com/photo-1579783902614-a3fb3927b675?w=800&h=800&fit=crop&auto=format",
+    image: "https://images.unsplash.com/photo-1499892477393-f675706cbe6e?w=800&h=800&fit=crop&auto=format",
     images: [
-      "https://images.unsplash.com/photo-1579783902614-a3fb3927b675?w=800&h=800&fit=crop&auto=format",
+      "https://images.unsplash.com/photo-1499892477393-f675706cbe6e?w=800&h=800&fit=crop&auto=format",
       "https://images.unsplash.com/photo-1545205597-3d9d02c29597?w=800&h=800&fit=crop&auto=format",
       "https://images.unsplash.com/photo-1460661419201-fd4cecdf8a8b?w=800&h=800&fit=crop&auto=format",
     ],

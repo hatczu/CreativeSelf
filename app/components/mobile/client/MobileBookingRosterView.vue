@@ -152,7 +152,7 @@ const inputClass = 'w-full px-3.5 py-2.5 bg-slate-100 rounded-xl text-xs text-sl
           <button
             v-if="vacantCount > 0"
             type="button"
-            class="w-full py-2.5 bg-[#33C4F0] hover:bg-[#1AB0DC] text-[#1A1A28] text-xs font-extrabold rounded-brand-sm transition flex items-center justify-center gap-1.5 cursor-pointer mt-2"
+            class="w-full py-2.5 bg-[#1aa8d6] hover:bg-[#1592bb] text-white text-xs font-extrabold rounded-brand-sm transition flex items-center justify-center gap-1.5 cursor-pointer mt-2"
             @click="showInviteModal = true"
           >
             <PhUserPlus :size="16" weight="bold" /> Assign Vacant Slot ({{ vacantCount }} Available)
@@ -170,7 +170,7 @@ const inputClass = 'w-full px-3.5 py-2.5 bg-slate-100 rounded-xl text-xs text-sl
             <button
               v-if="vacantCount > 0"
               type="button"
-              class="text-xs font-extrabold text-[#33C4F0] bg-[#E8F9FF] px-3 py-1 rounded-brand-sm hover:bg-[#33C4F0] hover:text-white transition flex items-center gap-1 cursor-pointer"
+              class="text-xs font-extrabold text-[#33C4F0] bg-[#E8F9FF] px-3 py-1 rounded-brand-sm hover:bg-[#1aa8d6] hover:text-white transition flex items-center gap-1 cursor-pointer"
               @click="showInviteModal = true"
             >
               <PhPlus :size="14" weight="bold" /> Invite
@@ -262,7 +262,7 @@ const inputClass = 'w-full px-3.5 py-2.5 bg-slate-100 rounded-xl text-xs text-sl
 
             <button
               type="submit"
-              class="w-full py-3 bg-[#33C4F0] hover:bg-[#1AB0DC] text-[#1A1A28] font-extrabold text-xs rounded-brand-sm shadow-md transition flex items-center justify-center gap-1.5 cursor-pointer mt-2"
+              class="w-full py-3 bg-[#1aa8d6] hover:bg-[#1592bb] text-white font-extrabold text-xs rounded-brand-sm shadow-md transition flex items-center justify-center gap-1.5 cursor-pointer mt-2"
             >
               <PhUserPlus :size="16" weight="bold" /> Send Invite &amp; Assign Slot
             </button>

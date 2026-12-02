@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
-import { PhCaretLeft, PhClock, PhMapPin, PhUsers, PhCheck, PhXCircle, PhPlus, PhLock, PhInfo } from '@phosphor-icons/vue';
+import { PhCaretLeft, PhCheck, PhClock, PhUsers } from '@phosphor-icons/vue';
 import { mockActivities } from '~/data/subscriptionData';
 import type { ActivityItem } from '~/types/subscription';
 
@@ -48,8 +48,11 @@ const activity = computed<ActivityItem>(
 
 const actId = computed(() => activity.value.id);
 const isConfirmed = computed(() => sub.isVendorConfirmed(actId.value));
+/** This page is for one of your booked services (so it can be cancelled). */
+const isBooked = computed(() => sub.isActivitySelected(actId.value));
 const invites = computed(() => sub.getInvitesForActivity(actId.value));
-const capacity = computed(() => sub.employeeSlotsPerActivity || 8);
+// The team size chosen when the service was added, else the plan's seats per activity.
+const capacity = computed(() => activity.value.teamSize ?? (sub.employeeSlotsPerActivity || 8));
 const usedCount = computed(() => invites.value.length);
 const percent = computed(() => Math.min(100, Math.round((usedCount.value / capacity.value) * 100)));
 const goingCount = computed(() => invites.value.filter((i) => i.status === 'Going').length);
@@ -62,299 +65,197 @@ const pendingCount = computed(() => invites.value.filter((i) => i.status === 'Pe
 
     <EmployeeSlotManagerModal :is-open="isSlotModalOpen" :activity-id="actId" :activity-name="activity.name" @close="isSlotModalOpen = false" />
 
-    <div class="mx-auto grid max-w-[1320px] gap-6 px-5 pt-6 pb-28 sm:px-8 sm:pt-8 lg:gap-8 lg:py-10 lg:pb-14 lg:pl-[104px] lg:pr-10 lg:grid-cols-[200px_minmax(0,1fr)] xl:grid-cols-[200px_minmax(0,1fr)_300px] 2xl:max-w-[1600px] 2xl:gap-7 2xl:py-12 2xl:grid-cols-[280px_minmax(0,1fr)_280px]">
-      <!-- Left Sidebar Navigation -->
-      <aside class="hidden lg:block">
-        <SubscriptionEntitlementHeader variant="sidebar" :show-logo="true" :hide-counters="true">
-          <template #top>
-            <div class="mt-3.5 space-y-1.5 border-t border-white/10 pt-3">
-              <NuxtLink
-                to="/bookings"
-                class="flex w-full items-center gap-2 rounded-brand bg-white/10 px-3 py-2.5 text-xs font-bold text-white transition hover:bg-white/20"
-              >
-                <PhCaretLeft :size="16" /> Back to Bookings
-              </NuxtLink>
-            </div>
-          </template>
-        </SubscriptionEntitlementHeader>
-      </aside>
+    <div class="mx-auto grid max-w-[1320px] gap-6 px-5 pt-6 pb-28 sm:px-8 sm:pt-8 lg:gap-8 lg:py-10 lg:pb-14 lg:pl-[104px] lg:pr-10 lg:grid-cols-[minmax(0,1fr)_260px] 2xl:max-w-[1600px] 2xl:gap-7 2xl:py-12 2xl:grid-cols-[minmax(0,1fr)_280px]">
+      <!-- Back -->
+      <NuxtLink
+        to="/bookings"
+        class="col-span-full -mb-2 inline-flex w-fit items-center gap-1.5 py-1.5 pr-3 text-sm font-semibold text-[#147c9e] no-underline transition hover:text-[#1a1a28]"
+      >
+        <PhCaretLeft :size="16" weight="bold" /> My bookings
+      </NuxtLink>
 
-      <!-- Main Content Area -->
-      <main class="min-w-0 space-y-6">
-        <!-- Breadcrumb & Navigation -->
-        <div class="flex items-center justify-between">
-          <div class="flex items-center gap-2 text-xs font-bold text-gray-500">
-            <NuxtLink to="/bookings" class="hover:text-cyan-600 transition flex items-center gap-1"> <PhCaretLeft :size="14" /> Bookings </NuxtLink>
-            <span>/</span>
-            <span class="text-gray-900 font-extrabold truncate max-w-[280px] sm:max-w-md">{{ activity.name }}</span>
-          </div>
-
-          <!-- Vendor Status Badge -->
-          <span
-            v-if="isConfirmed"
-            class="inline-flex items-center gap-1.5 rounded-brand-sm bg-emerald-50 border border-emerald-200 px-3.5 py-1 text-xs font-extrabold text-emerald-700 shadow-sm"
-          >
-            <PhCheck :size="14" /> Confirmed by Vendor
-          </span>
-          <span
-            v-else
-            class="inline-flex items-center gap-1.5 rounded-brand-sm bg-amber-50 border border-amber-200 px-3.5 py-1 text-xs font-extrabold text-amber-800 shadow-sm"
-          >
-            <PhClock :size="14" /> Awaiting Vendor Confirmation
-          </span>
-        </div>
-
-        <!-- Hero Banner Card -->
-        <div class="overflow-hidden bg-white shadow-[0_16px_42px_rgba(28,118,155,.08)] border border-gray-100/80" style="border-radius: 24px 24px 64px 24px">
-          <div v-if="activity.image" class="relative h-56 sm:h-72 w-full overflow-hidden bg-gray-900">
-            <ImageWithFallback :src="activity.image" :alt="activity.name" class="h-full w-full object-cover opacity-90" />
-            <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
-            <div class="absolute bottom-6 left-6 right-6 flex items-end justify-between gap-4">
+      <main class="min-w-0">
+        <article class="overflow-hidden bg-white shadow-[0_16px_42px_rgba(28,118,155,.08)]" style="border-radius: 20px 20px 64px 20px">
+          <!-- Photo -->
+          <div v-if="activity.image" class="relative h-56 w-full overflow-hidden bg-[#e8f9ff] sm:h-72">
+            <ImageWithFallback :src="activity.image" :alt="activity.name" class="h-full w-full object-cover" />
+            <span class="absolute left-4 top-4 rounded-brand-sm bg-white/90 px-2.5 py-1 text-[11px] font-semibold text-[#147c9e] backdrop-blur">
+              {{ activity.symbol || '🎨' }} {{ activity.category }}
+            </span>
+            <div class="absolute right-4 top-4">
               <span
-                class="inline-flex items-center gap-1.5 rounded-brand-sm px-3 py-1 text-xs font-extrabold text-white shadow-md backdrop-blur-md"
-                :style="{ backgroundColor: `${activity.color || '#33c4f0'}` }"
+                :class="[
+                  'inline-flex items-center gap-1.5 rounded-brand-sm px-3 py-1.5 text-xs font-bold shadow-sm',
+                  isConfirmed ? 'bg-[#ecfdf5] text-[#047857]' : 'bg-[#fffaeb] text-[#92590a]',
+                ]"
               >
-                <span>{{ activity.symbol || '🎨' }}</span> {{ activity.category }}
-              </span>
-              <span class="rounded-brand-sm bg-white/90 backdrop-blur-md px-3.5 py-1 text-xs font-extrabold text-gray-900 shadow-md">
-                Included in {{ sub.planName }}
+                <PhCheck v-if="isConfirmed" :size="13" weight="bold" />
+                <PhClock v-else :size="13" weight="bold" />
+                {{ isConfirmed ? 'Confirmed' : 'Awaiting confirmation' }}
               </span>
             </div>
           </div>
 
           <div class="p-6 sm:p-8">
-            <p class="text-xs font-extrabold uppercase tracking-[.18em] text-[#33c4f0]">{{ activity.vendorName }}</p>
-            <h1 class="mt-1 text-2xl sm:text-3xl font-extrabold text-[#1a1a28] leading-tight">{{ activity.name }}</h1>
-
-            <!-- Quick Info Grid -->
-            <div class="mt-5 grid grid-cols-2 sm:grid-cols-3 gap-3 border-y border-gray-100 py-4 text-xs font-medium text-gray-600">
-              <div class="flex items-center gap-2">
-                <div class="p-2 rounded-xl bg-cyan-50 text-[#33c4f0]"><PhClock :size="16" /></div>
-                <div>
-                  <span class="block text-[10px] font-extrabold uppercase text-gray-400">Duration</span>
-                  <span class="font-extrabold text-gray-800">{{ activity.duration }}</span>
-                </div>
-              </div>
-
-              <div class="flex items-center gap-2">
-                <div class="p-2 rounded-xl bg-cyan-50 text-[#33c4f0]"><PhMapPin :size="16" /></div>
-                <div>
-                  <span class="block text-[10px] font-extrabold uppercase text-gray-400">Location</span>
-                  <span class="font-extrabold text-gray-800">{{ activity.location }}</span>
-                </div>
-              </div>
-
-              <div class="col-span-2 sm:col-span-1 flex items-center gap-2">
-                <div class="p-2 rounded-xl bg-cyan-50 text-[#33c4f0]"><PhUsers :size="16" /></div>
-                <div>
-                  <span class="block text-[10px] font-extrabold uppercase text-gray-400">Capacity</span>
-                  <span class="font-extrabold text-gray-800">{{ usedCount }}/{{ capacity }} Corporate Slots</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- Description -->
-            <div class="mt-6 space-y-4">
-              <h3 class="text-sm font-extrabold uppercase tracking-wider text-gray-900">About This Experience</h3>
-              <p class="text-sm leading-relaxed text-[#717182]">{{ activity.description }}</p>
-            </div>
-
-            <!-- Highlights -->
-            <div v-if="activity.highlights && activity.highlights.length > 0" class="mt-6 space-y-3">
-              <h4 class="text-xs font-extrabold uppercase tracking-wider text-gray-900">Session Highlights</h4>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                <div
-                  v-for="(item, idx) in activity.highlights"
-                  :key="idx"
-                  class="flex items-start gap-2 text-xs font-semibold text-gray-700 bg-cyan-50/50 p-2.5 rounded-xl border border-cyan-100/60"
+            <div class="flex items-center justify-between gap-3">
+              <p class="text-[11px] font-semibold uppercase tracking-[.14em] text-[#147c9e]">{{ activity.vendorName }}</p>
+              <template v-if="!activity.image">
+                <span
+                  :class="[
+                    'inline-flex items-center gap-1.5 rounded-brand-sm px-3 py-1.5 text-xs font-bold shadow-sm',
+                    isConfirmed ? 'bg-[#ecfdf5] text-[#047857]' : 'bg-[#fffaeb] text-[#92590a]',
+                  ]"
                 >
-                  <PhCheck :size="14" class="text-cyan-600 shrink-0 mt-0.5" />
-                  <span>{{ item }}</span>
+                  <PhCheck v-if="isConfirmed" :size="13" weight="bold" />
+                  <PhClock v-else :size="13" weight="bold" />
+                  {{ isConfirmed ? 'Confirmed' : 'Awaiting confirmation' }}
+                </span>
+              </template>
+            </div>
+            <h1 class="mt-1 text-2xl font-extrabold leading-tight text-[#1a1a28] sm:text-3xl">{{ activity.name }}</h1>
+
+            <!-- Key details -->
+            <dl class="mt-6 grid grid-cols-2 gap-x-6 gap-y-4 border-y border-[#33c4f0]/12 py-5 sm:grid-cols-4">
+              <div>
+                <dt class="text-[10px] font-bold uppercase tracking-[.12em] text-[#8a93a0]">When</dt>
+                <dd :class="['mt-1 text-sm font-semibold', activity.session ? 'text-[#1a1a28]' : 'text-[#92590a]']">
+                  {{ activity.session ? activity.session.date : 'To be arranged' }}
+                </dd>
+                <dd v-if="activity.session" class="text-xs font-medium text-[#5b6472]">{{ activity.session.time }}</dd>
+              </div>
+              <div>
+                <dt class="text-[10px] font-bold uppercase tracking-[.12em] text-[#8a93a0]">Duration</dt>
+                <dd class="mt-1 text-sm font-semibold text-[#1a1a28]">{{ activity.duration }}</dd>
+              </div>
+              <div>
+                <dt class="text-[10px] font-bold uppercase tracking-[.12em] text-[#8a93a0]">Location</dt>
+                <dd class="mt-1 text-sm font-semibold text-[#1a1a28]">{{ activity.location }}</dd>
+              </div>
+              <div v-if="sub.planType === 'corporate'">
+                <dt class="text-[10px] font-bold uppercase tracking-[.12em] text-[#8a93a0]">Team</dt>
+                <dd class="mt-1 text-sm font-semibold text-[#1a1a28]">{{ capacity }} people</dd>
+              </div>
+            </dl>
+
+            <!-- About -->
+            <section class="mt-6">
+              <h2 class="text-[11px] font-bold uppercase tracking-[.14em] text-[#147c9e]">About this experience</h2>
+              <p class="mt-2 text-sm font-medium leading-6 text-[#414153]">{{ activity.description }}</p>
+              <ul v-if="activity.highlights?.length" class="mt-4 grid gap-2 sm:grid-cols-2">
+                <li v-for="(item, idx) in activity.highlights" :key="idx" class="flex items-start gap-2 text-sm font-medium text-[#414153]">
+                  <PhCheck :size="15" weight="bold" class="mt-0.5 shrink-0 text-[#1aa8d6]" />
+                  {{ item }}
+                </li>
+              </ul>
+            </section>
+
+            <!-- What to expect -->
+            <section v-if="activity.whatToExpect?.length" class="mt-8 border-t border-[#33c4f0]/12 pt-6">
+              <h2 class="text-[11px] font-bold uppercase tracking-[.14em] text-[#147c9e]">What to expect</h2>
+              <div class="mt-3 space-y-2.5">
+                <div v-for="(step, i) in activity.whatToExpect" :key="i" class="flex gap-4 rounded-brand bg-[#f8fdff] p-4">
+                  <span
+                    class="inline-flex h-8 min-w-[108px] shrink-0 items-center justify-center self-center rounded-brand-sm bg-[#33c4f0]/20 px-3 text-xs font-extrabold leading-none tabular-nums text-[#147c9e]"
+                  >
+                    {{ step.time }}
+                  </span>
+                  <div class="min-w-0">
+                    <h3 class="text-sm font-semibold text-[#1a1a28]">{{ step.title }}</h3>
+                    <p class="mt-0.5 text-xs font-medium text-[#5b6472]">{{ step.detail }}</p>
+                  </div>
                 </div>
               </div>
-            </div>
-          </div>
-        </div>
+            </section>
 
-        <!-- Timeline / What to Expect -->
-        <div v-if="activity.whatToExpect && activity.whatToExpect.length > 0" class="bg-white p-6 sm:p-8 rounded-3xl border border-gray-100/80 shadow-sm space-y-4">
-          <h3 class="text-base font-extrabold text-[#1a1a28] flex items-center gap-2">
-            <PhClock :size="18" class="text-[#33c4f0]" />
-            What to Expect During the Session
-          </h3>
-          <div class="space-y-3 pt-2">
-            <div v-for="(step, i) in activity.whatToExpect" :key="i" class="flex items-start gap-4 p-3.5 rounded-2xl bg-gray-50/80 border border-gray-100">
-              <span class="shrink-0 rounded-lg bg-cyan-100 px-2.5 py-1 font-mono text-xs font-bold text-cyan-800">{{ step.time }}</span>
-              <div>
-                <h4 class="text-xs font-extrabold text-gray-900">{{ step.title }}</h4>
-                <p class="text-xs text-gray-600 mt-0.5">{{ step.detail }}</p>
-              </div>
-            </div>
+            <!-- Good to know -->
+            <section class="mt-8 border-t border-[#33c4f0]/12 pt-6">
+              <h2 class="text-[11px] font-bold uppercase tracking-[.14em] text-[#147c9e]">Good to know</h2>
+              <ul class="mt-2 space-y-1.5 text-sm font-medium text-[#414153]">
+                <template v-if="activity.whatToBring?.length">
+                  <li v-for="(item, idx) in activity.whatToBring" :key="idx" class="flex gap-2">
+                    <span class="mt-2 h-1 w-1 shrink-0 rounded-full bg-[#1aa8d6]" />{{ item }}
+                  </li>
+                </template>
+                <li v-else class="flex gap-2"><span class="mt-2 h-1 w-1 shrink-0 rounded-full bg-[#1aa8d6]" />All materials are supplied by the studio.</li>
+                <li class="flex gap-2">
+                  <span class="mt-2 h-1 w-1 shrink-0 rounded-full bg-[#1aa8d6]" />Arrive 10 minutes early and show your booking or invite code at check-in.
+                </li>
+              </ul>
+            </section>
           </div>
-        </div>
-
-        <!-- Requirements & Venue -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-          <div class="bg-[#ffffff] p-6 rounded-3xl border border-gray-100/80 shadow-sm space-y-3">
-            <h3 class="text-sm font-extrabold text-[#1a1a28] flex items-center gap-2">
-              <PhInfo :size="16" class="text-[#33c4f0]" />
-              What to Bring
-            </h3>
-            <ul class="text-xs text-gray-600 space-y-2 list-disc pl-4">
-              <template v-if="activity.whatToBring && activity.whatToBring.length > 0">
-                <li v-for="(item, idx) in activity.whatToBring" :key="idx">{{ item }}</li>
-              </template>
-              <li v-else>All materials and gear are fully supplied by the host studio.</li>
-            </ul>
-          </div>
-
-          <div class="bg-white p-6 rounded-3xl border border-gray-100/80 shadow-sm space-y-3">
-            <h3 class="text-sm font-extrabold text-[#1a1a28] flex items-center gap-2">
-              <PhMapPin :size="16" class="text-[#33c4f0]" />
-              Venue &amp; Location
-            </h3>
-            <p class="text-xs font-bold text-gray-900">{{ activity.location }}</p>
-            <p class="text-xs text-gray-500">
-              Please arrive 10 minutes prior to session start time. Present your booking confirmation or invite code upon
-              check-in.
-            </p>
-          </div>
-        </div>
+        </article>
       </main>
 
-      <!-- Right Card: Members & Invites Status -->
-      <aside class="min-w-0 space-y-6 lg:col-start-2 xl:col-start-auto">
-        <div
-          class="bg-white p-6 shadow-[0_16px_42px_rgba(28,118,155,.08)] border border-gray-100/80 space-y-5 sticky top-8"
-          style="border-radius: 24px 24px 64px 24px"
-        >
-          <!-- Right Card Header -->
-          <div>
-            <div class="flex items-center justify-between">
-              <span class="text-[10px] font-extrabold uppercase tracking-widest text-[#33c4f0]">Team Invites Roster</span>
-              <span class="rounded-brand-sm bg-cyan-50 px-2.5 py-0.5 text-[10px] font-black text-[#147c9e]">
-                {{ sub.planType === 'corporate' ? 'Corporate Slots' : 'Personal Slot' }}
-              </span>
-            </div>
-            <h3 class="text-lg font-extrabold text-[#1a1a28] mt-1">Invited Members &amp; Status</h3>
-          </div>
-
-          <!-- Corporate Slot Capacity Progress Bar -->
-          <div v-if="sub.planType === 'corporate'" class="p-4 rounded-2xl bg-[#f4fbfe] border border-cyan-100/80 space-y-2">
-            <div class="flex items-center justify-between text-xs font-extrabold">
-              <span class="text-gray-800 flex items-center gap-1.5">
-                <PhUsers :size="15" class="text-[#147c9e]" />
-                Slots Allocated
-              </span>
-              <span class="text-[#147c9e]">{{ usedCount }} / {{ capacity }}</span>
-            </div>
-
-            <div class="h-2 w-full bg-gray-200 rounded-full overflow-hidden">
-              <div
-                :class="[
-                  'h-full rounded-full transition-all',
-                  !isConfirmed ? 'bg-gray-300' : percent >= 100 ? 'bg-amber-500' : 'bg-gradient-to-r from-[#33c4f0] to-[#10b981]',
-                ]"
-                :style="{ width: `${percent}%` }"
-              />
-            </div>
-
-            <div class="flex items-center justify-between text-[11px] font-bold text-gray-500 pt-0.5">
-              <span class="text-emerald-700 font-extrabold">✓ {{ goingCount }} Confirmed</span>
-              <span class="text-amber-700 font-extrabold">⌛ {{ pendingCount }} Pending</span>
-            </div>
-          </div>
-
-          <!-- Member List with Confirmation Status -->
-          <div>
-            <div class="flex items-center justify-between mb-3">
-              <h4 class="text-xs font-extrabold uppercase tracking-wider text-gray-700">Assigned Team ({{ invites.length }})</h4>
-            </div>
-
-            <div v-if="invites.length === 0" class="p-5 text-center bg-gray-50/80 border border-dashed border-gray-200 rounded-2xl space-y-2">
-              <PhUsers :size="24" class="mx-auto text-gray-400" />
-              <p class="text-xs font-bold text-gray-700">No members invited yet</p>
-              <p class="text-[11px] text-gray-500">
-                Invite colleagues from your corporate account to fill your allocated slots for this activity.
-              </p>
-            </div>
-            <div v-else class="space-y-3 max-h-[380px] overflow-y-auto pr-1">
-              <div
-                v-for="inv in invites"
-                :key="inv.id"
-                class="p-3.5 rounded-2xl border border-gray-100 bg-white hover:border-cyan-200/80 hover:shadow-sm transition-all space-y-2"
-              >
-                <div class="flex items-start justify-between gap-2">
-                  <div class="flex items-center gap-2.5">
-                    <div
-                      class="w-8 h-8 rounded-full bg-gradient-to-br from-cyan-100 to-blue-200 text-[#147c9e] font-extrabold text-xs flex items-center justify-center shrink-0 border border-cyan-200/50"
-                    >
-                      {{ inv.employeeName.charAt(0) }}
-                    </div>
-                    <div>
-                      <p class="text-xs font-extrabold text-gray-900 leading-tight">{{ inv.employeeName }}</p>
-                      <p class="text-[10px] text-gray-500 truncate max-w-[140px]">{{ inv.employeeEmail }}</p>
-                    </div>
-                  </div>
-
-                  <!-- Explicit Confirmation Status Badge -->
-                  <span
-                    v-if="inv.status === 'Going'"
-                    class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-brand-sm text-[10px] font-extrabold bg-emerald-50 text-emerald-700 border border-emerald-200 shrink-0"
-                  >
-                    <PhCheck :size="11" /> Confirmed
-                  </span>
-                  <span
-                    v-else-if="inv.status === 'Pending'"
-                    class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-brand-sm text-[10px] font-extrabold bg-amber-50 text-amber-800 border border-amber-200 shrink-0"
-                  >
-                    <PhClock :size="11" /> Pending
-                  </span>
-                  <span
-                    v-else
-                    class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-brand-sm text-[10px] font-extrabold bg-rose-50 text-rose-700 border border-rose-200 shrink-0"
-                  >
-                    <PhXCircle :size="11" /> Declined
-                  </span>
-                </div>
-
-                <!-- Additional Info Row -->
-                <div class="flex items-center justify-between text-[10px] text-gray-500 pt-1 border-t border-gray-100">
-                  <span class="font-medium">{{ inv.department || 'Corporate Member' }}</span>
-                  <code class="bg-gray-100 px-1.5 py-0.5 rounded text-[9px] font-mono text-gray-700">{{ inv.inviteCode }}</code>
-                </div>
+      <!-- Right: team + actions -->
+      <aside class="min-w-0">
+        <div class="sticky top-8 space-y-3">
+          <div class="bg-white p-5 shadow-[0_16px_42px_rgba(28,118,155,.08)]" style="border-radius: 20px 20px 64px 20px">
+            <template v-if="sub.planType === 'corporate'">
+              <div class="flex items-baseline justify-between">
+                <p class="text-[11px] font-semibold uppercase tracking-[.14em] text-[#147c9e]">Your team</p>
+                <p class="text-sm text-[#5b6472]"><span class="font-semibold text-[#1a1a28]">{{ usedCount }}</span> of {{ capacity }} seats</p>
               </div>
-            </div>
+              <div class="mt-2 h-1.5 overflow-hidden rounded-full bg-[#e8f9ff]">
+                <div class="h-full rounded-full bg-[#1aa8d6] transition-all" :style="{ width: `${percent}%` }" />
+              </div>
+              <p class="mt-2 text-xs font-medium text-[#5b6472]">{{ goingCount }} going · {{ pendingCount }} waiting for a reply</p>
+
+              <ul v-if="invites.length" class="mt-4 max-h-[340px] space-y-1 overflow-y-auto">
+                <li v-for="inv in invites" :key="inv.id" class="flex items-center gap-3 rounded-brand-sm py-2">
+                  <span class="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#e8f9ff] text-xs font-extrabold text-[#147c9e]">
+                    {{ inv.employeeName.substring(0, 2).toUpperCase() }}
+                  </span>
+                  <span class="min-w-0 flex-1">
+                    <span class="block truncate text-sm font-semibold text-[#1a1a28]">{{ inv.employeeName }}</span>
+                    <span class="block truncate text-[11px] text-[#717182]">{{ inv.department || inv.employeeEmail }}</span>
+                  </span>
+                  <span
+                    :class="[
+                      'flex shrink-0 items-center gap-1.5 text-xs font-medium',
+                      inv.status === 'Going' ? 'text-[#059669]' : inv.status === 'Pending' ? 'text-[#92590a]' : 'text-[#be123c]',
+                    ]"
+                  >
+                    <span
+                      :class="[
+                        'h-2 w-2 rounded-full',
+                        inv.status === 'Going' ? 'bg-[#10b981]' : inv.status === 'Pending' ? 'bg-[#f59e0b]' : 'bg-[#e11d48]',
+                      ]"
+                    />
+                    {{ inv.status === 'Going' ? 'Going' : inv.status === 'Pending' ? 'Pending' : 'Declined' }}
+                  </span>
+                </li>
+              </ul>
+              <p v-else class="mt-4 rounded-brand-sm border border-dashed border-[#1aa8d6]/25 px-3 py-4 text-center text-sm text-[#717182]">
+                No one invited yet.
+              </p>
+
+              <HintTooltip :text="isConfirmed ? null : 'Invites open once the brand confirms.'" align="center" class="w-full">
+                <button
+                  type="button"
+                  :disabled="!isConfirmed"
+                  class="mt-4 flex h-11 w-full items-center justify-center gap-2 rounded-brand bg-[#1aa8d6] px-4 text-sm font-semibold text-white transition hover:bg-[#1592bb] disabled:cursor-not-allowed disabled:bg-[#eef2f5] disabled:text-[#a0a4b0]"
+                  @click="isSlotModalOpen = true"
+                >
+                  <PhUsers :size="16" weight="bold" /> Invite team
+                </button>
+              </HintTooltip>
+            </template>
+
+            <template v-else>
+              <p class="text-[11px] font-semibold uppercase tracking-[.14em] text-[#147c9e]">Your booking</p>
+              <p class="mt-1 text-sm font-semibold text-[#1a1a28]">{{ activity.session ? activity.session.date : 'Date to be arranged' }}</p>
+              <p v-if="activity.session" class="text-xs text-[#5b6472]">{{ activity.session.time }}</p>
+            </template>
           </div>
 
-          <!-- Manage Invites Button -->
-          <div class="pt-2 border-t border-gray-100">
-            <button
-              v-if="isConfirmed"
-              type="button"
-              class="w-full py-3 px-4 rounded-brand bg-gradient-to-r from-[#33c4f0] to-[#147c9e] hover:from-[#2ab2dc] hover:to-[#0f6885] text-white font-extrabold text-xs shadow-md shadow-cyan-300/30 transition flex items-center justify-center gap-2"
-              @click="isSlotModalOpen = true"
-            >
-              <PhPlus :size="16" />
-              Manage Invites ({{ usedCount }}/{{ capacity }})
-            </button>
-            <button
-              v-else
-              type="button"
-              class="w-full py-3 px-4 rounded-brand bg-gray-100 hover:bg-gray-200 text-gray-700 font-extrabold text-xs border border-gray-200 transition flex items-center justify-center gap-2"
-              @click="isSlotModalOpen = true"
-            >
-              <PhLock :size="15" class="text-amber-600" />
-              Manage Invites (Pending Vendor)
-            </button>
-            <p class="text-[10px] text-center text-gray-400 mt-2 font-medium">
-              {{
-                isConfirmed
-                  ? 'Send email invitations or re-assign available corporate slots.'
-                  : 'Invites are locked until the vendor confirms session availability.'
-              }}
-            </p>
-          </div>
+          <button
+            v-if="isBooked"
+            type="button"
+            class="w-full py-2 text-center text-xs font-medium text-[#717182] transition hover:text-[#e11d48]"
+            @click="sub.requestUnselectActivity(actId)"
+          >
+            Cancel booking
+          </button>
         </div>
       </aside>
     </div>

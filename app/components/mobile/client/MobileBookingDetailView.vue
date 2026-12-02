@@ -138,7 +138,7 @@ const confirmCancel = () => {
 
             <button
               type="button"
-              class="w-full py-2.5 bg-[#33C4F0] hover:bg-[#1AB0DC] text-white text-xs font-extrabold rounded-brand-sm shadow-xs transition flex items-center justify-center gap-2 cursor-pointer"
+              class="w-full py-2.5 bg-[#1aa8d6] hover:bg-[#1592bb] text-white text-xs font-extrabold rounded-brand-sm shadow-xs transition flex items-center justify-center gap-2 cursor-pointer"
               @click="app.selectedQrPass = booking"
             >
               <PhQrCode :size="16" weight="bold" /> Present QR Ticket at Venue
@@ -159,7 +159,7 @@ const confirmCancel = () => {
                 <h3 class="text-sm font-extrabold text-slate-900 mt-0.5">Occupied &amp; Vacant Slots</h3>
               </div>
               <span
-                class="text-xs font-extrabold text-[#33C4F0] bg-[#E8F9FF] px-3 py-1 rounded-brand-sm group-hover:bg-[#33C4F0] group-hover:text-white transition flex items-center gap-1"
+                class="text-xs font-extrabold text-[#33C4F0] bg-[#E8F9FF] px-3 py-1 rounded-brand-sm group-hover:bg-[#1aa8d6] group-hover:text-white transition flex items-center gap-1"
               >
                 Manage Roster <PhCaretRight :size="12" weight="bold" />
               </span>
@@ -249,7 +249,7 @@ const confirmCancel = () => {
         <div class="p-4 space-y-2.5">
           <button
             type="button"
-            class="w-full py-3 bg-[#1A1A28] text-white hover:bg-black text-xs font-extrabold rounded-brand-sm shadow-xs transition flex items-center justify-center gap-2 cursor-pointer"
+            class="w-full py-3 bg-[#1aa8d6] text-white hover:bg-[#1592bb] text-xs font-extrabold rounded-brand-sm shadow-xs transition flex items-center justify-center gap-2 cursor-pointer"
             @click="showToast('📅 Added session to your calendar!')"
           >
             <PhCalendarPlus :size="16" weight="bold" /> Add to Phone Calendar

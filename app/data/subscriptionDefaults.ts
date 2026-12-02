@@ -34,7 +34,7 @@ export const DEFAULT_ACTIVITIES: ActivityItem[] = [
     description: 'Express yourself through color gradients and gentle brushstrokes.',
     color: '#8B5CF6',
     symbol: '🎨',
-    image: 'https://images.unsplash.com/photo-1579783902614-a3fb3927b675?w=800&auto=format&fit=crop&q=60',
+    image: 'https://images.unsplash.com/photo-1499892477393-f675706cbe6e?w=800&auto=format&fit=crop&q=60',
   },
   {
     id: 'watercolour-without-perfection',

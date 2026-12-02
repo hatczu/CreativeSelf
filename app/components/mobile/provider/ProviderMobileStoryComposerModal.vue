@@ -59,14 +59,14 @@ const handlePublish = () => {
           <div class="absolute inset-0 bg-slate-900/40 flex items-center justify-center gap-3 text-white">
             <button
               type="button"
-              :class="['px-3 py-1.5 rounded-brand-sm text-xs font-extrabold flex items-center gap-1', mediaType === 'image' ? 'bg-[#33C4F0] text-[#1A1A28]' : 'bg-black/50']"
+              :class="['px-3 py-1.5 rounded-brand-sm text-xs font-extrabold flex items-center gap-1', mediaType === 'image' ? 'bg-[#1aa8d6] text-white' : 'bg-black/50']"
               @click="mediaType = 'image'"
             >
               <PhImage :size="14" /> Photo
             </button>
             <button
               type="button"
-              :class="['px-3 py-1.5 rounded-brand-sm text-xs font-extrabold flex items-center gap-1', mediaType === 'video' ? 'bg-[#33C4F0] text-[#1A1A28]' : 'bg-black/50']"
+              :class="['px-3 py-1.5 rounded-brand-sm text-xs font-extrabold flex items-center gap-1', mediaType === 'video' ? 'bg-[#1aa8d6] text-white' : 'bg-black/50']"
               @click="mediaType = 'video'"
             >
               <PhVideo :size="14" /> Video
@@ -88,7 +88,7 @@ const handlePublish = () => {
 
         <button
           type="submit"
-          class="w-full py-3.5 bg-[#1A1A28] hover:bg-[#33C4F0] hover:text-[#1A1A28] text-white text-xs font-extrabold transition flex items-center justify-center gap-2 cursor-pointer shadow-md"
+          class="w-full py-3.5 bg-[#1aa8d6] hover:bg-[#1592bb] text-white text-xs font-extrabold transition flex items-center justify-center gap-2 cursor-pointer shadow-md"
           style="border-radius: 14px 14px 28px 14px"
         >
           <PhPaperPlaneRight :size="16" weight="fill" />

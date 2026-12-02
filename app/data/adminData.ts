@@ -83,7 +83,7 @@ export const initialContentRows: ContentItem[] = [
     color: '#8B5CF6',
     image: 'https://images.unsplash.com/photo-1510832842230-87253f48d74f?w=800&h=500&fit=crop&auto=format',
     additionalImages: [
-      'https://images.unsplash.com/photo-1579783902614-a3fb3927b675?w=800&h=500&fit=crop&auto=format'
+      'https://images.unsplash.com/photo-1499892477393-f675706cbe6e?w=800&h=500&fit=crop&auto=format'
     ],
     likes: 64,
     comments: 9

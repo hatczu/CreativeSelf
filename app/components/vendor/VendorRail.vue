@@ -15,7 +15,7 @@ const items = [
 
 const iconClass = (isActive: boolean) => [
   'grid h-10 w-10 shrink-0 place-items-center rounded-brand-sm transition',
-  isActive ? 'bg-[#33c4f0] text-[#1a1a28]' : 'text-[#717182] hover:bg-[#e8f9ff] hover:text-[#1a1a28]',
+  isActive ? 'bg-[#1aa8d6] text-white' : 'text-[#717182] hover:bg-[#e8f9ff] hover:text-[#1a1a28]',
 ];
 </script>
 
@@ -44,7 +44,7 @@ const iconClass = (isActive: boolean) => [
         to="/"
         title="Log out"
         aria-label="Log out"
-        class="grid h-10 w-10 shrink-0 place-items-center rounded-brand-sm text-[#717182] transition hover:bg-[#1a1a28] hover:text-white"
+        class="grid h-10 w-10 shrink-0 place-items-center rounded-brand-sm text-[#717182] transition hover:bg-[#1aa8d6] hover:text-white"
       >
         <PhSignOut :size="18" />
       </NuxtLink>
