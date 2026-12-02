@@ -73,7 +73,7 @@ const openPost = (id: string) => navigateTo(`/vendor/posts/${id}`);
     <VendorRail active="content" />
 
     <div
-      class="mx-auto grid max-w-[1320px] gap-6 px-5 pt-6 pb-28 sm:px-8 sm:pt-8 lg:gap-8 lg:py-10 lg:pb-14 lg:pl-[104px] lg:pr-10 lg:grid-cols-[200px_minmax(0,1fr)] xl:grid-cols-[200px_minmax(0,1fr)_260px]"
+      class="mx-auto grid max-w-[1320px] gap-6 px-5 pt-6 pb-28 sm:px-8 sm:pt-8 lg:gap-8 lg:py-10 lg:pb-14 lg:pl-[104px] lg:pr-10 lg:grid-cols-[200px_minmax(0,1fr)] xl:grid-cols-[200px_minmax(0,1fr)_260px] 2xl:max-w-[1550px] 2xl:gap-7 2xl:py-12 2xl:grid-cols-[220px_minmax(0,1fr)_280px]"
     >
       <aside class="hidden lg:block">
         <div class="sticky top-8 overflow-hidden bg-[#15343d] p-5 text-white shadow-[0_12px_36px_rgba(28,118,155,.12)]" style="border-radius: 20px 20px 64px 20px">

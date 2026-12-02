@@ -46,7 +46,7 @@ const adminCue = computed(() =>
   <div class="min-h-screen bg-[#f3f5f6] text-[#19242a]" style="font-family: 'Century Gothic', CenturyGothic, AppleGothic, sans-serif">
     <AdminRail :section="section" />
 
-    <div class="mx-auto grid max-w-[1320px] gap-6 px-5 pt-6 pb-28 sm:px-8 sm:pt-8 lg:gap-8 lg:py-10 lg:pb-14 lg:pl-[104px] lg:pr-10 xl:grid-cols-[minmax(0,1fr)_280px]">
+    <div class="mx-auto grid max-w-[1320px] gap-6 px-5 pt-6 pb-28 sm:px-8 sm:pt-8 lg:gap-8 lg:py-10 lg:pb-14 lg:pl-[104px] lg:pr-10 xl:grid-cols-[minmax(0,1fr)_280px] 2xl:max-w-[1300px] 2xl:py-12">
       <main class="min-w-0">
         <header class="border border-[#dfe5e7] bg-white p-6 shadow-[0_8px_24px_rgba(25,36,42,.05)]" style="border-radius: 20px 20px 64px 20px">
           <p class="text-xs font-extrabold uppercase tracking-[.18em] text-[#5f6d73]">Platform operations</p>
@@ -124,7 +124,7 @@ const adminCue = computed(() =>
         <template v-else-if="section === 'reports'">
           <section class="mt-7 grid gap-4 sm:grid-cols-3">
             <AdminStat label="Monthly bookings" value="1,842" detail="+16% from July" />
-            <AdminStat label="Booking value" value="£126k" detail="+11% from July" />
+            <AdminStat label="Booking value" value="$126k" detail="+11% from July" />
             <AdminStat label="Engaged users" value="4,286" detail="61% of active base" />
           </section>
           <section class="mt-7 bg-white p-6 shadow-[0_12px_36px_rgba(28,118,155,.07)]" style="border-radius: 20px 20px 64px 20px">

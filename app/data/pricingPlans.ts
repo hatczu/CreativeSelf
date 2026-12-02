@@ -13,8 +13,8 @@ export const individualPlans: PricingPlan[] = [
   {
     id: 'basic-creative',
     name: 'Basic Creative',
-    price: 'Free',
-    sub: 'Forever',
+    price: '$7',
+    sub: 'per month',
     features: ['1 service brand', '2 activities per month', 'Creative Personality Assessment', 'Acumen AI recommendations'],
     cta: 'Select Basic',
     highlighted: false,
@@ -23,7 +23,7 @@ export const individualPlans: PricingPlan[] = [
   {
     id: 'advanced-creative',
     name: 'Advanced Creative',
-    price: '$49',
+    price: '$18',
     sub: 'per month',
     features: ['2 service brands', '4 activities per month', 'Full Acumen AI analysis', 'Personalized learning plan', 'Priority reservations'],
     cta: 'Select Advanced',
@@ -33,7 +33,7 @@ export const individualPlans: PricingPlan[] = [
   {
     id: 'elite-creative',
     name: 'Elite Creative',
-    price: '$99',
+    price: '$30',
     sub: 'per month',
     features: ['3 service brands', '6 activities per month', 'Unlimited Acumen AI', 'Custom learning journeys', 'Exclusive experiences'],
     cta: 'Select Elite',
@@ -46,7 +46,7 @@ export const individualPlans: PricingPlan[] = [
     price: 'Custom',
     sub: 'pricing',
     features: ['Custom consulting and coaching fees apply.', 'Personal creative coaching', 'Direct expert access', 'Flexible scheduling'],
-    cta: 'Apply One-on-One',
+    cta: 'Contact Us',
     highlighted: false,
     color: '#F59E0B',
   },

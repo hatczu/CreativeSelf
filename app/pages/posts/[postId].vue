@@ -91,7 +91,7 @@ const showAlert = (message: string) => window.alert(message);
   <div class="min-h-screen bg-[#F8FCFF] text-[#1A1A28]" style="font-family: 'Century Gothic', CenturyGothic, AppleGothic, sans-serif">
     <UniversalSidebar />
 
-    <div class="mx-auto max-w-[1200px] px-5 pt-6 pb-28 sm:px-8 sm:pt-8 lg:py-10 lg:pb-16 lg:pl-[104px] lg:pr-10">
+    <div class="mx-auto max-w-[1200px] px-5 pt-6 pb-28 sm:px-8 sm:pt-8 lg:py-10 lg:pb-16 lg:pl-[104px] lg:pr-10 2xl:max-w-[1304px] 2xl:py-12">
       <!-- Top Back Navigation Bar -->
       <div class="mb-6 flex flex-wrap items-center justify-between gap-4">
         <button
@@ -111,7 +111,7 @@ const showAlert = (message: string) => window.alert(message);
       </div>
 
       <!-- Hero Section -->
-      <div class="relative overflow-hidden bg-white p-6 shadow-[0_16px_48px_rgba(28,118,155,.08)] sm:p-8 lg:p-10" style="border-radius: 24px 24px 64px 24px">
+      <div class="relative overflow-hidden bg-white p-6 shadow-[0_16px_48px_rgba(28,118,155,.08)]" style="border-radius: 20px 20px 64px 20px">
         <!-- Category & Metadata Header -->
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div class="flex flex-wrap items-center gap-3">
@@ -145,11 +145,11 @@ const showAlert = (message: string) => window.alert(message);
           </div>
         </div>
 
-        <h1 class="mt-6 text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#1A1A28] leading-tight">{{ post.title }}</h1>
+        <h1 class="mt-4 text-2xl sm:text-3xl font-extrabold text-[#1A1A28] leading-tight">{{ post.title }}</h1>
 
         <!-- Featured Multi-Photo Interactive Carousel -->
-        <div v-if="allImages.length > 0" class="mt-8">
-          <div class="relative h-[340px] sm:h-[460px] lg:h-[540px] w-full overflow-hidden bg-gray-100 shadow-lg" style="border-radius: 20px 20px 48px 20px">
+        <div v-if="allImages.length > 0" class="mt-4">
+          <div class="relative h-[340px] sm:h-[420px] lg:h-[500px] w-full overflow-hidden bg-gray-100 shadow-lg" style="border-radius: 20px 20px 48px 20px">
             <ImageWithFallback
               :src="allImages[activeImageIndex]"
               :alt="`${post.title} photo ${activeImageIndex + 1}`"
@@ -206,7 +206,7 @@ const showAlert = (message: string) => window.alert(message);
       </div>
 
       <!-- Main Content Layout Grid -->
-      <div class="mt-8 grid gap-8 lg:grid-cols-[1fr_380px]">
+      <div class="mt-7 grid gap-7 lg:grid-cols-[1fr_350px]">
         <!-- Left Column: Post Story & Album -->
         <div class="space-y-8">
           <!-- Story Card -->

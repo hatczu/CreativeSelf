@@ -47,8 +47,8 @@ const individualPlans: RegisterPlan[] = [
     name: 'Basic Creative',
     tagline: '1 Service Brand, 2 Activities Per Month',
     features: ['1 Service Brand', '2 Activities Per Month', 'Creative Personality Assessment', 'Acumen AI recommendations'],
-    price: 'Free',
-    period: 'forever',
+    price: '$7',
+    period: 'per month',
     highlighted: false,
     color: '#3B82F6',
     icon: PhSparkle,
@@ -58,7 +58,7 @@ const individualPlans: RegisterPlan[] = [
     name: 'Advanced Creative',
     tagline: '2 Service Brands, 4 Activities Per Month',
     features: ['2 Service Brands', '4 Activities Per Month', 'Deep Acumen AI Insights', 'Personalized Learning Track', 'Priority Reservations'],
-    price: '$49',
+    price: '$18',
     period: 'per month',
     highlighted: true,
     color: '#33C4F0',
@@ -69,7 +69,7 @@ const individualPlans: RegisterPlan[] = [
     name: 'Elite Creative',
     tagline: '3 Service Brands and 6 Activities Per Month',
     features: ['3 Service Brands', '6 Activities Per Month', 'Unlimited Acumen AI Consultation', 'Exclusive Masterclasses', 'VIP Community Perks'],
-    price: '$99',
+    price: '$30',
     period: 'per month',
     highlighted: false,
     color: '#8B5CF6',
@@ -211,22 +211,14 @@ const isIndividualSelected = computed(() => planCategory.value === 'individual' 
     <ImageWithFallback
       :src="images.kaleidoscopeDrop"
       alt=""
-      class="absolute -right-32 top-10 w-[500px] h-auto opacity-[0.06] pointer-events-none"
+      class="absolute left-1/2 ml-[204px] top-10 w-[500px] h-auto opacity-[0.06] pointer-events-none"
     />
-    <div class="absolute -left-20 bottom-20 w-96 h-96 rounded-full bg-[#33C4F0]/10 blur-3xl pointer-events-none" />
+    <div class="absolute -left-20 top-[278px] w-96 h-96 rounded-full bg-[#33C4F0]/10 blur-3xl pointer-events-none" />
 
     <!-- Top Header Bar -->
-    <header class="w-full max-w-6xl mx-auto px-6 sm:px-10 lg:px-16 py-6 flex items-center justify-between relative z-10">
-      <NuxtLink to="/" class="flex items-center gap-2.5 no-underline">
-        <div class="w-9 h-9 rounded-brand-sm bg-[#33C4F0] p-1.5 flex items-center justify-center shadow-sm">
-          <ImageWithFallback :src="images.logo" alt="CreativeSelf" class="w-full h-full object-contain brightness-200" />
-        </div>
-        <span class="font-extrabold text-[#2A2A3A] text-xl tracking-tight">creativeSelf</span>
-        <span
-          class="hidden sm:inline-block text-[10px] font-bold uppercase tracking-wider text-[#33C4F0] px-2.5 py-0.5 rounded-brand-sm bg-[#33C4F0]/10 border border-[#33C4F0]/25 ml-1"
-        >
-          Be Anything But Square
-        </span>
+    <header class="w-full max-w-6xl mx-auto px-6 py-6 flex items-center justify-between relative z-10">
+      <NuxtLink to="/" class="flex items-center no-underline">
+        <ImageWithFallback :src="images.logoWordmark" alt="CreativeSelf" class="w-11 h-11 object-contain" />
       </NuxtLink>
 
       <div class="flex items-center gap-4 text-xs font-medium text-[#717182]">
@@ -242,7 +234,7 @@ const isIndividualSelected = computed(() => planCategory.value === 'individual' 
     </header>
 
     <!-- Main Page Container (Open Page Onboarding Style) -->
-    <main class="w-full max-w-6xl mx-auto px-6 sm:px-10 lg:px-16 py-6 sm:py-10 flex-1 flex flex-col justify-center relative z-10">
+    <main class="w-full max-w-6xl mx-auto px-6 py-6 sm:py-10 flex-1 flex flex-col justify-start relative z-10">
       <!-- Segmented Progress Indicator Bar -->
       <div v-if="!isCompleted" class="w-full max-w-md mx-auto mb-8">
         <div class="flex items-center gap-2 mb-2">
@@ -737,7 +729,7 @@ const isIndividualSelected = computed(() => planCategory.value === 'individual' 
 
     <!-- Page Footer -->
     <footer
-      class="w-full max-w-6xl mx-auto px-6 sm:px-10 lg:px-16 py-6 border-t border-gray-200/80 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#717182] relative z-10"
+      class="w-full max-w-6xl mx-auto px-6 py-6 border-t border-gray-200/80 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#717182] relative z-10"
     >
       <p>© 2026 CreativeSelf. All rights reserved.</p>
       <div class="flex items-center gap-4">

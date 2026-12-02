@@ -11,9 +11,12 @@ const isSignedInHome = computed(() => {
   const p = route.path;
   return (
     p === '/dashboard' ||
-    p === '/corporate' ||
+    p.startsWith('/corporate') ||
     p.startsWith('/discover') ||
-    p === '/bookings' ||
+    p.startsWith('/bookings') ||
+    p.startsWith('/posts') ||
+    p.startsWith('/dashboard/posts') ||
+    p === '/invites' ||
     p.startsWith('/vendor') ||
     p.startsWith('/admin') ||
     p === '/register' ||

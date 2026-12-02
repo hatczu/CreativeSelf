@@ -36,11 +36,12 @@ const handleNavClick = (e: MouseEvent, href: string) => {
 const desktopLinkStyle = (href: string) => ({
   padding: '0.5rem 1rem',
   borderRadius: 'var(--radius-brand)',
+  fontFamily: "'Century Gothic', CenturyGothic, AppleGothic, sans-serif",
   fontSize: '0.9rem',
-  fontWeight: 600,
+  fontWeight: 700,
   color: route.path === href ? '#1AB0DC' : '#2A2A3A',
   textDecoration: 'none',
-  background: route.path === href ? 'rgba(51,196,240,0.1)' : 'transparent',
+  background: route.path === href ? 'rgba(51,196,240,0.12)' : 'transparent',
   transition: 'all 0.2s ease',
 });
 
@@ -69,13 +70,13 @@ const openRegister = () => {
 <template>
   <Motion
     as="header"
-    class="fixed top-0 left-0 right-0 z-50 flex justify-center px-4 pt-4 sm:px-10 lg:px-16"
+    class="fixed top-0 left-0 right-0 z-50 flex justify-center px-4 pt-4"
     :initial="{ y: -100, opacity: 0 }"
     :animate="{ y: 0, opacity: 1 }"
     :transition="{ duration: 0.6, ease: 'easeOut' }"
   >
     <div
-      class="w-full max-w-5xl flex items-center justify-between px-4 py-2.5 sm:px-5"
+      class="w-full max-w-6xl flex items-center justify-between px-4 py-3 sm:px-5"
       :style="{
         background: scrolled ? 'rgba(255,255,255,0.92)' : 'rgba(255,255,255,0.75)',
         backdropFilter: 'blur(20px)',
@@ -93,12 +94,12 @@ const openRegister = () => {
         <ImageWithFallback
           :src="images.logoWordmark"
           alt="CreativeSelf"
-          style="height: 36px; width: auto; object-fit: contain"
+          style="height: 44px; width: 44px; object-fit: contain"
         />
       </NuxtLink>
 
       <!-- Desktop Nav -->
-      <nav class="hidden xl:flex items-center gap-0.5 whitespace-nowrap">
+      <nav class="hidden xl:flex items-center gap-1 whitespace-nowrap">
         <template v-for="link in navLinks" :key="link.label">
           <a
             v-if="link.href.startsWith('#')"
@@ -124,37 +125,15 @@ const openRegister = () => {
       </nav>
 
       <!-- Desktop Action Buttons -->
-      <div class="hidden xl:flex items-center gap-2 whitespace-nowrap">
-        <NuxtLink
-          to="/mobile"
-          style="
-            padding: 0.5rem 1.1rem;
-            border-radius: var(--radius-brand);
-            font-size: 0.875rem;
-            font-weight: 700;
-            color: #147c9e;
-            text-decoration: none;
-            background: rgba(51, 196, 240, 0.1);
-            border: 1.5px solid rgba(51, 196, 240, 0.3);
-            display: flex;
-            align-items: center;
-            gap: 0.4rem;
-            transition: all 0.2s ease;
-          "
-          @mouseenter="applyStyles($event, { background: 'rgba(51,196,240,0.2)', transform: 'translateY(-1px)' })"
-          @mouseleave="applyStyles($event, { background: 'rgba(51,196,240,0.1)', transform: 'translateY(0)' })"
-        >
-          <PhDeviceMobile :size="18" weight="bold" />
-          Mobile App
-        </NuxtLink>
-
+      <div class="hidden xl:flex items-center gap-3 whitespace-nowrap">
         <NuxtLink
           to="/dashboard"
           style="
             padding: 0.5rem 1.1rem;
             border-radius: var(--radius-brand);
+            font-family: 'Century Gothic', CenturyGothic, AppleGothic, sans-serif;
             font-size: 0.875rem;
-            font-weight: 600;
+            font-weight: 700;
             color: #2a2a3a;
             text-decoration: none;
             border: 1.5px solid rgba(42, 42, 58, 0.2);
@@ -170,6 +149,7 @@ const openRegister = () => {
           style="
             padding: 0.5rem 1.35rem;
             border-radius: var(--radius-brand);
+            font-family: 'Century Gothic', CenturyGothic, AppleGothic, sans-serif;
             font-size: 0.875rem;
             font-weight: 700;
             color: #ffffff;
