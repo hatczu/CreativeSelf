@@ -226,15 +226,15 @@ const toggleComposer = () => {
           </button>
         </div>
 
-        <div class="space-y-6">
+        <div class="space-y-5">
           <article
             v-for="post in feed"
             :key="post.id"
             class="cursor-pointer group overflow-hidden bg-white shadow-[0_12px_36px_rgba(28,118,155,.07)] transition duration-300 hover:shadow-[0_18px_48px_rgba(28,118,155,.14)] hover:-translate-y-0.5"
-            :style="{ borderRadius: post.featured ? '20px 20px 96px 20px' : '20px 20px 52px 20px' }"
+            :style="{ borderRadius: post.featured ? '20px 20px 64px 20px' : '20px 20px 48px 20px' }"
             @click="navigateToPostDetail(post.id)"
           >
-            <div class="flex items-center justify-between px-6 pt-6">
+            <div class="flex items-center justify-between px-5 pt-5">
               <div class="flex items-center gap-3">
                 <span class="grid h-11 w-11 place-items-center rounded-full text-xl" :style="{ background: `${post.color}18` }">
                   {{ post.emoji }}
@@ -257,7 +257,7 @@ const toggleComposer = () => {
 
             <div
               v-if="postImages(post)[0] || post.image"
-              class="relative mx-6 mt-5 h-44 overflow-hidden bg-[#edf8fb] sm:h-52"
+              class="relative mx-5 mt-4 h-44 overflow-hidden bg-[#edf8fb] sm:h-52"
               style="border-radius: 20px 20px 48px 20px"
             >
               <img
@@ -274,20 +274,20 @@ const toggleComposer = () => {
               </div>
             </div>
 
-            <div class="px-6 pb-8 pt-5">
+            <div class="px-5 pb-5 pt-4">
               <p class="text-xs font-extrabold uppercase tracking-[.15em]" :style="{ color: post.color }">{{ post.date }}</p>
-              <h2 class="mt-2 text-2xl font-extrabold leading-tight transition group-hover:text-[#147c9e]">{{ post.title }}</h2>
-              <p class="mt-3 text-sm leading-6 text-[#717182] line-clamp-2">{{ post.copy }}</p>
-              <div class="mt-5 flex flex-wrap items-center gap-2 text-xs font-bold text-[#717182]">
-                <span class="rounded-brand-sm bg-[#f2fbfe] px-3 py-2">
+              <h2 class="mt-1 text-xl font-extrabold leading-tight transition group-hover:text-[#147c9e] sm:text-2xl">{{ post.title }}</h2>
+              <p class="mt-1.5 text-sm leading-6 text-[#717182] line-clamp-2">{{ post.copy }}</p>
+              <div class="mt-3 flex flex-wrap items-center gap-2 text-xs font-bold text-[#717182]">
+                <span class="rounded-brand-sm bg-[#f2fbfe] px-2.5 py-1.5">
                   <PhCalendarBlank class="mr-1 inline" :size="14" />
                   {{ post.duration }}
                 </span>
-                <span class="rounded-brand-sm bg-[#f2fbfe] px-3 py-2">{{ post.seats }}</span>
+                <span class="rounded-brand-sm bg-[#f2fbfe] px-2.5 py-1.5">{{ post.seats }}</span>
               </div>
               <div
-                class="mt-6 flex flex-wrap items-center justify-between gap-4"
-                :class="post.featured ? 'pr-10' : 'pr-5'"
+                class="mt-4 flex flex-wrap items-center justify-between gap-4"
+                :class="post.featured ? 'pr-5' : 'pr-2'"
               >
                 <div class="flex items-center gap-4">
                   <button
@@ -310,8 +310,7 @@ const toggleComposer = () => {
                 </div>
                 <button
                   type="button"
-                  class="inline-flex items-center gap-1.5 rounded-brand-sm px-4.5 py-2 text-xs font-extrabold text-white transition hover:scale-105 shadow-md"
-                  :style="{ background: post.color }"
+                  class="inline-flex items-center gap-1.5 rounded-brand-sm bg-[#1aa8d6] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#1592bb]"
                   @click.stop="navigateToPostDetail(post.id)"
                 >
                   View post <PhCaretRight :size="15" />

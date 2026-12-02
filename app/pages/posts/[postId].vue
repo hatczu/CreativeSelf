@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue';
 import {
-  PhArrowLeft,
   PhCheck,
   PhCaretLeft,
   PhCaretRight,
@@ -79,7 +78,7 @@ const handleAddComment = () => {
 
 const backUrl = computed(() => (isVendorView.value ? '/vendor/content' : isCorporateView.value ? '/corporate' : '/dashboard'));
 const backLabel = computed(() =>
-  isVendorView.value ? 'Back to Content Studio' : isCorporateView.value ? 'Back to Team Marketplace' : 'Back to Wellbeing Feed',
+  isVendorView.value ? 'Content studio' : isCorporateView.value ? 'Team marketplace' : 'Wellbeing feed',
 );
 
 const labelColor = (label: string) => (label === 'Published' ? '#10b981' : label === 'Scheduled' ? '#33c4f0' : '#f59e0b');
@@ -93,22 +92,12 @@ const showAlert = (message: string) => window.alert(message);
 
     <div class="mx-auto max-w-[1200px] px-5 pt-6 pb-28 sm:px-8 sm:pt-8 lg:py-10 lg:pb-16 lg:pl-[104px] lg:pr-10 2xl:max-w-[1304px] 2xl:py-12">
       <!-- Top Back Navigation Bar -->
-      <div class="mb-6 flex flex-wrap items-center justify-between gap-4">
-        <button
-          type="button"
-          class="inline-flex items-center gap-2 rounded-brand-sm border border-[#33C4F0]/25 bg-white px-5 py-2.5 text-xs font-extrabold text-[#1A1A28] shadow-sm transition hover:bg-[#E8F9FF] hover:border-[#33C4F0]"
-          @click="navigateTo(backUrl)"
-        >
-          <PhArrowLeft :size="16" />
-          {{ backLabel }}
-        </button>
-
-        <div class="flex items-center gap-2 text-xs font-bold text-[#717182]">
-          <span>Feed Post</span>
-          <span>/</span>
-          <span :style="{ color: brandColor }">{{ post.category }}</span>
-        </div>
-      </div>
+      <NuxtLink
+        :to="backUrl"
+        class="mb-4 inline-flex w-fit items-center gap-1.5 py-1.5 pr-3 text-sm font-semibold text-[#147c9e] no-underline transition hover:text-[#1a1a28]"
+      >
+        <PhCaretLeft :size="16" weight="bold" /> {{ backLabel }}
+      </NuxtLink>
 
       <!-- Hero Section -->
       <div class="relative overflow-hidden bg-white p-6 shadow-[0_16px_48px_rgba(28,118,155,.08)]" style="border-radius: 20px 20px 64px 20px">

@@ -251,13 +251,6 @@ const handleSelectToggle = () => {
                     {{ sub.isBrandSelected(activity.vendorId) ? 'No activities left' : 'Add this brand first' }}
                   </button>
                 </HintTooltip>
-                <button
-                  type="button"
-                  class="flex h-10 w-full items-center justify-center rounded-brand border border-[#d9e6ea] text-xs font-semibold text-[#414153] transition hover:border-[#1aa8d6] hover:text-[#147c9e]"
-                  @click="navigateTo(sub.isBrandSelected(activity.vendorId) ? '/bookings' : `/discover/providers/${activity.vendorId}`)"
-                >
-                  {{ sub.isBrandSelected(activity.vendorId) ? 'View my bookings' : `Go to ${activity.vendorName}` }}
-                </button>
               </template>
               <button
                 v-else
